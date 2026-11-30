@@ -1,6 +1,6 @@
 ---
 apartado: mazmorras-y-bandas
-orden: 1
+orden: 14
 slug: bandas
 titulo: "Las bandas del 9 de diciembre"
 resumen: "Las tres primeras bandas de WoW Forever: cuándo abren, para cuántos jugadores, dónde están y qué hace falta para entrar en la Guarida de Onyxia."

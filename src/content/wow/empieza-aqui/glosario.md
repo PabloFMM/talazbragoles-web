@@ -65,6 +65,26 @@ fuentes:
     url: "https://warcraft.wiki.gg/wiki/Rest"
     que: "Qué es estar descansado y la experiencia extra."
     consultado: 2026-11-30
+  - titulo: "Warcraft Wiki: Instance attunement"
+    url: "https://warcraft.wiki.gg/wiki/Instance_attunement"
+    que: "Qué es una armonización (permiso permanente para entrar en una instancia tras una misión o un objeto)."
+    consultado: 2026-11-30
+  - titulo: "Warcraft Wiki: Rare mob"
+    url: "https://warcraft.wiki.gg/wiki/Rare_mob"
+    que: "Qué es un enemigo raro y cómo se reconoce (estrella o dragón plateado en el retrato)."
+    consultado: 2026-11-30
+  - titulo: "Warcraft Wiki: Interrupt"
+    url: "https://warcraft.wiki.gg/wiki/Interrupt"
+    que: "Qué es interrumpir un hechizo."
+    consultado: 2026-11-30
+  - titulo: "Warcraft Wiki: Zeppelin"
+    url: "https://warcraft.wiki.gg/wiki/Zeppelin"
+    que: "Qué es un zepelín (transporte goblin con pasajeros)."
+    consultado: 2026-11-30
+  - titulo: "Warcraft Wiki: Quest chain"
+    url: "https://warcraft.wiki.gg/wiki/Quest_chain"
+    que: "Qué es una cadena de misiones."
+    consultado: 2026-11-30
 ---
 
 ## Cómo usar este glosario
@@ -115,6 +135,14 @@ Lo que en Forever sustituye a los reinos: Normal, JcJ, Juego de rol o Juego de r
 
 **Jugador contra jugador**: luchar contra personajes de la otra facción, no contra monstruos. En el chat: *PvP*. Lo contrario, luchar contra monstruos, es *PvE* (Blizzard).
 
+### Armonización
+
+El **permiso para entrar** en una banda o mazmorra que lo pide: se gana con una misión o una cadena de misiones, o llevando un objeto (una llave, un amuleto). Una vez armonizado, sirve para siempre. Blizzard usa la palabra al hablar del amuleto Pirodraco de la Guarida de Onyxia. En el chat: *attunement* (Blizzard; Warcraft Wiki).
+
+### Raro
+
+Un enemigo **especial que aparece pocas veces**, a veces en sitios distintos. Su retrato lleva una estrella o un dragón plateado; suele dar mejor botín. En el chat: *rare* (Warcraft Wiki). No confundir con la calidad «rara» (azul) de un objeto.
+
 ## Combate
 
 ### Aggro
@@ -164,6 +192,10 @@ Lo que tarda una facultad en **poder volver a usarse**. En el chat: *cooldown* o
 ### Wipe
 
 Cuando **muere todo el grupo** o toda la banda. Es normal mientras se aprende un jefe (Warcraft Wiki).
+
+### Interrumpir
+
+**Cortar un hechizo** del enemigo mientras lo lanza, con una facultad pensada para ello: el hechizo no sale. Algunos jefes tienen hechizos peligrosos que conviene interrumpir siempre. En el chat: *interrupt*, *kick* o «cortar» (Warcraft Wiki).
 
 ## Botín y objetos
 
@@ -218,6 +250,20 @@ Objeto que **te devuelve a la posada** donde la vinculaste. Un tabernero la vinc
 ### Legado
 
 Sistema de Forever: progreso de **toda la cuenta** con desafíos, puntos para gastar en ventajas de profesiones, aventura e ingenio, y recompensas de aspecto (Blizzard).
+
+## Viajar y misiones
+
+### Maestro de vuelo
+
+El personaje que te **lleva volando** de un pueblo a otro a lomos de una montura voladora, a cambio de dinero. Primero hay que hablar con el de cada pueblo para **aprender esa ruta**; Blizzard aconseja hacerlo para ahorrarse los viajes largos (Blizzard).
+
+### Zepelín
+
+Un globo de los goblins que **lleva pasajeros** entre continentes. Se espera en la torre de amarre y se sube cuando llega (Warcraft Wiki). Rutas en Forever: ver [Del 20 al 30](/mmo/wow-forever/subir-de-nivel/ruta-20-30/).
+
+### Cadena de misiones
+
+Varias **misiones seguidas**: al terminar una se abre la siguiente. Las largas suelen acabar con una buena recompensa o con un permiso para entrar en algún sitio (ver [armonización](/mmo/wow-forever/empieza-aqui/glosario/#armonización)) (Warcraft Wiki).
 
 ## Chat
 

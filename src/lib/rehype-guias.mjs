@@ -48,6 +48,12 @@ function tabla(t) {
       hijos(tr, "td").forEach((td, i) => {
         td.properties = { ...td.properties, role: "cell" };
         if (cabeceras[i]) td.properties.dataEtiqueta = cabeceras[i];
+        // Apilada en caja media, la celda es una rejilla (etiqueta | contenido): sin envoltorio,
+        // cada trozo (texto, enlace, texto) sería un elemento de rejilla aparte y el enlace
+        // dejaría de ir «en línea» (se partía la celda y el enlace contaba como botón < 48 px).
+        if (cabeceras[i] && (td.children || []).some((h) => h.type === "element")) {
+          td.children = [{ type: "element", tagName: "span", properties: {}, children: td.children }];
+        }
       });
     }
   }
