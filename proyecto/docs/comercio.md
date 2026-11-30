@@ -6,7 +6,7 @@
 - Comisión al vender: 5 % en la subasta de la Horda, 15 % en la neutral (Blackwater). Fuente: ForeverDB, tabla del cliente del lanzamiento (2026-11-03); ni Blizzard ni Wowhead dan cifra. Antes: EpicCarry. Comprobado: 2026-11-30.
 - **Depósito (corregido el 2026-11-30, MMO 5/6):** al salir el juego el mínimo era 1 de plata (Wowhead, Icy Veins 8-11). Blizzard anunció 1 cobre el 10-11 y lo pasó al mantenimiento del 17-11 (18-11 en Europa); Wowhead (Squishei, 18-11) lo da en el juego: **mínimo 1 cobre**. Depósito en subasta de facción: 5 %, 20 % o 60 % del precio de venta al vendedor para 2, 8 o 24 h (Wowhead 18-11). Lo de que Blizzard «What's New» hablara de 1 cobre era falso: ese artículo no habla de la subasta.
 - El depósito se devuelve si se vende; se pierde si caduca o se cancela (Wowhead, ~7-11).
-- **Pendiente en el asesor:** sigue con 1 de plata por defecto en «Las reglas de la subasta» y en el texto de «Oportunidades» (`web/index.html`). Tarjeta aparte; el usuario puede cambiar el valor en la página.
+- **Asesor (2026-11-30, t_24d8a024):** depósito por defecto 0,01 plata = 1 cobre (`defS().sub.dep`), con su fuente en «Las reglas de la subasta», «Oportunidades» y Fuentes. Decisión (reversible): un estado guardado con `dep` exactamente 1 (el viejo defecto, casi seguro sin tocar) pasa UNA vez a 0,01 al cargar; queda marcado `sub.depV: 2` y desde entonces se respeta cualquier valor, también 1 si alguien lo vuelve a poner. Cualquier otro valor guardado no se toca. El campo es el mínimo: en objetos caros el depósito real es un % del precio de vendedor (ver arriba) y el usuario debe ponerlo él.
 - Guía publicada: `/mmo/wow-forever/profesiones-y-oro/usar-la-subasta/`.
 - Los dos valores se pueden cambiar en la página («Las reglas de la subasta»).
 

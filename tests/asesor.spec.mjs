@@ -106,6 +106,36 @@ test("almacén, montura y libro: totales", async ({ page }) => {
   expect(await page.locator("#libro-total").innerText()).toContain("Balance: 5 pl. 58 cobre");
 });
 
+test("depósito de la subasta: 1 cobre por defecto; el viejo defecto migra una vez y lo elegido a mano se respeta", async ({ page }) => {
+  const r = await page.evaluate(() => [
+    defS().sub.dep,
+    norm({ sub: { com: 5, dep: 1 } }).sub.dep,             // viejo defecto sin migrar → 1 cobre
+    norm({ sub: { com: 5, dep: 0.5 } }).sub.dep,           // elegido a mano → se queda
+    norm({ sub: { com: 5, dep: 1, depV: 2 } }).sub.dep,    // 1 plata elegido tras la migración → se queda
+    norm({ sub: { com: 5, dep: 0.5 } }).sub.depV,
+  ]);
+  expect(r).toEqual([0.01, 0.01, 0.5, 1, 2]);
+  await page.locator("#wt-subasta").click();
+  await expect(page.locator("#su-dep")).toHaveValue("0.01");
+  await expect(page.locator("#wp-subasta")).toContainText("Depósito mínimo de 1 cobre desde el mantenimiento del 18-11-2026");
+  await page.fill("#ca-s", "1"); await page.fill("#ca-v", "0.5");
+  await page.evaluate(() => calcSubasta());
+  await expect(page.locator("#wp-subasta")).toContainText("pierdes el depósito de 1 cobre");
+});
+
+test("montura del 40: fuente posterior al lanzamiento y misión de clase para la bruja", async ({ page }) => {
+  await page.locator("#wt-oro").click();
+  const oro = page.locator("#wp-oro");
+  await expect(oro).toContainText("Aprendiz jinete cuesta 100 de oro");
+  await expect(oro).toContainText("La primera montura de tu raza es gratis");
+  await expect(oro).toContainText("Wowhead, «Learning to Ride» · 2026-11-21");
+  await expect(oro).not.toContainText("Dato de beta");
+  await page.evaluate(() => { S.yo = "mortem"; F().oro = [{ f: "2026-11-30", g: 2500, n: "" }]; save(); pintaTodo(); });
+  await page.locator("#wt-oro").click();
+  await expect(oro).toContainText("Mortem consigue la montura del nivel 40 con una misión de clase de bruja");
+  expect(await page.evaluate(() => textoMeta())).toBe("Último apunte (2026-11-30): 25 oro. Llevas el 50% y te faltan 25 oro.");
+});
+
 test("norm(): estado raro no rompe; usuario nuevo empieza sin datos inventados", async ({ page }) => {
   const s = await page.evaluate(() => norm({ pj: { nivel: 14 }, skill: { "Minería": 70 }, alm: { "Mineral de cobre": 5 }, tablon: "hola", sec: "zzz", tab: "nope", ahs: "x", fichas: "x", yo: "nadie" }));
   expect([s.fichas.fissel.nivel, s.fichas.fissel.s1, s.fichas.fissel.s2, s.fichas.fissel.alm["Mineral de cobre"], s.tablon, Array.isArray(s.ahs), s.sub.com, s.yo])
@@ -148,7 +178,12 @@ test("migración: un estado de antes del 2026-11-30 no pierde nada y cada dato a
   await expect(page.locator("#quien-lista button")).toHaveCount(4);
   // Los campos viejos siguen guardados tal cual (no se borra nada).
   const guardado = await page.evaluate(() => JSON.parse(localStorage.getItem("wowf-chaman-v1")));
-  for (const k of ["pj", "skill", "alm", "oro", "diario", "compis", "tablon", "sub"]) expect(guardado[k], k).toEqual(ESTADO_VIEJO[k]);
+  for (const k of ["pj", "skill", "alm", "oro", "diario", "compis", "tablon"]) expect(guardado[k], k).toEqual(ESTADO_VIEJO[k]);
+  // sub: todo igual salvo el depósito, que era el viejo defecto (1 plata) y pasa una vez a 1 cobre (Wowhead, 18-11-2026).
+  const { dep: _d, depV: _v, ...subGuardado } = guardado.sub;
+  const { dep: _d0, ...subViejo } = ESTADO_VIEJO.sub;
+  expect(subGuardado).toEqual(subViejo);
+  expect(await page.evaluate(() => [S.sub.dep, S.sub.depV])).toEqual([0.01, 2]);
 
   // Fissel: lo de S.pj, S.skill, almacén, oro y diario.
   await page.locator("#quien-lista button", { hasText: "Fissel Kasteaya" }).click();

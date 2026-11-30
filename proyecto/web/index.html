@@ -498,9 +498,9 @@ li::marker{color:var(--tinta-2)}
       </div>
       <div class="card">
         <h3>Meta de la montura</h3>
-        <p>Montura de nivel 40: 100 de oro. <span class="pill pill-warn">Dato de beta</span></p>
+        <div id="oro-montura"></div>
         <p id="oro-meta"></p>
-        <p class="fuente">EpicCarry · 2026-11-13.</p>
+        <p class="fuente" id="oro-montura-f"></p>
       </div>
       <div class="card">
         <h3>Registro de oro de <span class="pj-nombre"></span></h3>
@@ -522,11 +522,11 @@ li::marker{color:var(--tinta-2)}
         <h3>Las reglas de la subasta</h3>
         <div class="grid g2">
           <div><label for="su-com">Comisión al vender (%)</label><input id="su-com" type="number" min="0" max="100" step="0.1" onchange="subReglaSave()"></div>
-          <div><label for="su-dep">Depósito por anuncio (plata)</label><input id="su-dep" type="number" min="0" step="0.01" onchange="subReglaSave()"></div>
+          <div><label for="su-dep">Depósito por anuncio (plata; 0,01 = 1 cobre)</label><input id="su-dep" type="number" min="0" step="0.01" onchange="subReglaSave()"></div>
           <div><label for="su-pres">Tengo para invertir (plata)</label><input id="su-pres" type="number" min="0" step="0.01" onchange="subReglaSave()"></div>
           <div><label for="su-pu">Precio por unidad (plata)</label><input id="su-pu" type="number" min="0" step="0.01" onchange="subReglaSave()"></div>
         </div>
-        <p class="peq">Comisión del 5 %: EpicCarry · 2026-11-13. Depósito mínimo de 1 plata: EpicCarry, Icy Veins · 2026-11-13. Si no se vende, la web cuenta que el depósito se pierde (criterio prudente; las fuentes no coinciden). Blizzard estudia bajar el mínimo a 1 cobre, sin fecha (Icy Veins).</p>
+        <p class="peq">Comisión del 5 % en la subasta de la Horda: ForeverDB (tabla del cliente, 2026-11-03) · comprobado 2026-11-30. Depósito mínimo de 1 cobre desde el mantenimiento del 18-11-2026 (antes, 1 de plata): Wowhead · 2026-11-18. Por encima del mínimo, el depósito es un 5, 20 o 60 % de lo que pagaría el vendedor, para 2, 8 o 24 horas (Wowhead · 2026-11-18): en objetos caros pon tú la cifra. Si se vende te lo devuelven; si caduca o lo cancelas, se pierde (Wowhead).</p>
       </div>
 
       <div class="card">
@@ -581,7 +581,7 @@ li::marker{color:var(--tinta-2)}
           <option value="mio">Lo que te importa</option>
         </select>
         <div id="opor-salida"></div>
-        <p class="peq">«Revender a» es el más bajo de los precios de las subidas anteriores (prudente: un anuncio caro aislado no cuenta). «Comprarlo todo» es un mínimo: la exportación solo da el precio más bajo, y los demás anuncios pueden costar más. No incluye el depósito (1 pl. por anuncio). La exportación no dice quién vende ni cuánto se vende: las unidades que desaparecen mezclan ventas y anuncios caducados. Con más subidas (2 o 3 al día) el cálculo es más fiable.</p>
+        <p class="peq">«Revender a» es el más bajo de los precios de las subidas anteriores (prudente: un anuncio caro aislado no cuenta). «Comprarlo todo» es un mínimo: la exportación solo da el precio más bajo, y los demás anuncios pueden costar más. No incluye el depósito (desde 1 cobre por anuncio; Wowhead · 2026-11-18). La exportación no dice quién vende ni cuánto se vende: las unidades que desaparecen mezclan ventas y anuncios caducados. Con más subidas (2 o 3 al día) el cálculo es más fiable.</p>
       </div>
 
       <div class="card">
@@ -882,8 +882,11 @@ li::marker{color:var(--tinta-2)}
           <li><a href="https://rankedboost.com/world-of-warcraft/forever/professions/">RankedBoost — Profesiones</a></li>
           <li><a href="https://www.icy-veins.com/wow-forever/news/this-wow-forever-campfire-system-makes-every-profession-worth-leveling/">Icy Veins — Campamentos de profesión</a></li>
           <li><a href="https://www.zockify.com/forever/professions/">Zockify — Profesiones</a></li>
-          <li><a href="https://epiccarry.com/blogs/?p=44687">EpicCarry — Economía y montura</a></li>
-          <li><a href="https://www.icy-veins.com/wow-forever/news/wow-forever-players-are-getting-a-99-cheaper-auction-house-deposit/">Icy Veins — Depósito de la subasta</a></li>
+          <li><a href="https://www.wowhead.com/forever/news/auction-house-minimum-deposit-reduced-to-1-copper-in-wow-forever-383917">Wowhead — Depósito mínimo de la subasta: 1 cobre (18-11-2026)</a></li>
+          <li><a href="https://foreverdb.net/guide/making-money">ForeverDB — Ganar dinero: comisión de la subasta (tabla del cliente)</a></li>
+          <li><a href="https://www.wowhead.com/forever/guide/unlocking-riding-skill-mounts">Wowhead — Montar y monturas (21-11-2026)</a></li>
+          <li><a href="https://epiccarry.com/blogs/?p=44687">EpicCarry — Economía (datos de beta)</a></li>
+          <li><a href="https://www.icy-veins.com/wow-forever/news/wow-forever-players-are-getting-a-99-cheaper-auction-house-deposit/">Icy Veins — Depósito de la subasta (anuncio, 8-11-2026)</a></li>
           <li><a href="https://overgear.com/guides/wow-forever/earning-gold/">Overgear — Ganar oro</a></li>
           <li><a href="https://lfcarry.com/guides/wow-forever-gold-economy">LFCarry — Economía del oro</a></li>
           <li><a href="https://accountshark.net/blog/phantom-armory-wow-forever-update">AccountShark — Phantom Armory (no probado)</a></li>
@@ -942,7 +945,7 @@ li::marker{color:var(--tinta-2)}
     <ul>
       <li>Blizzard — lanzamiento de Forever el 4-nov-2026; bandas del 9-dic-2026; nivel 60.</li>
       <li>Method, Warcraft Tavern, Mobalytics — guía de chamán y bandas.</li>
-      <li>EpicCarry, Icy Veins — comisión y depósito de la subasta; montura de beta.</li>
+      <li>Wowhead, ForeverDB — depósito (1 cobre desde el 18-11-2026) y comisión de la subasta; montura del 40 (Wowhead, 21-11-2026).</li>
       <li>Listado completo de enlaces: pestaña «Fuentes» dentro de MMO.</li>
     </ul>
   </div>
@@ -1146,7 +1149,8 @@ function defS(){
   alm:{},oro:[],diario:[],
   compis:{tower:compiDef(''),mortem:compiDef(''),woldrik:compiDef('Woldrik Wulf')},
   tablon:'',
-  sub:{com:5,dep:1,pres:25,pu:20,libro:[]},
+  /* dep en plata: 0.01 = 1 cobre, mínimo desde el 18-11-2026 (Wowhead). depV:2 = ya migrado del viejo defecto de 1 plata. */
+  sub:{com:5,dep:0.01,depV:2,pres:25,pu:20,libro:[]},
   ahs:[],fs:1,fsUser:1,tab:'hoy',sec:'inicio'
  };
 }
@@ -1175,6 +1179,9 @@ function norm(raw){
  });
  S.tablon=typeof raw.tablon==='string'?raw.tablon:'';
  S.sub=Object.assign({},d.sub,(raw.sub&&typeof raw.sub==='object')?raw.sub:{});
+ /* 2026-11-30: el depósito mínimo bajó de 1 plata a 1 cobre (Wowhead, 18-11). Si lo guardado es justo el viejo defecto (1)
+    y aún no se migró, pasa una vez a 0.01; un valor elegido a mano (otro número, o 1 tras la migración) se respeta. */
+ if(raw.sub&&typeof raw.sub==='object'&&raw.sub.depV!==2){ if(Number(raw.sub.dep)===1) S.sub.dep=0.01; S.sub.depV=2; }
  S.sub.libro=Array.isArray(S.sub.libro)?S.sub.libro:[];
  S.ahs=Array.isArray(raw.ahs)?raw.ahs.slice(-6):[];
  S.fs=typeof raw.fs==='number'?raw.fs:1;
@@ -1580,7 +1587,7 @@ function renderHoy(){
  else txtP='Con '+fmtC(P2.presupuesto)+': '+P2.pasos.map(function(x){ return 'fabricar '+(x.u*x.rec.c)+' × '+esc(x.rec.r); }).join(', ')+'. Inviertes '+fmtC(P2.inv)+' y ganas <strong>'+fmtC(P2.cob-P2.inv)+'</strong>.';
  html+='<div class="card"><h3>Plan de inversión</h3><p>'+txtP+'</p>'+
        '<p><button class="btn" onclick="showTab(\'subasta\')">Ver el plan en Comercio</button></p><p class="fuente">Calculado con la subida del '+fmtTS(ah.ts)+badgeEdad(ah)+'. Reglas: comercio.md.</p></div>';
- html+='<div class="card"><h3>Meta de la montura</h3><p>Montura de nivel 40: 100 de oro. <span class="pill pill-warn">Dato de beta</span></p><p>'+esc(textoMeta())+'</p><p class="fuente">EpicCarry · 2026-11-13.</p></div>';
+ html+='<div class="card"><h3>Meta de la montura</h3>'+montaHTML()+'<p>'+esc(textoMeta())+'</p><p class="fuente">'+MONTA_F+'</p></div>';
  var fl=faltan();
  if(fl.length){
    html+='<div class="card"><h3>Datos que faltan por apuntar</h3><p class="peq">Sin estos datos el asesor no puede afinar. No se inventa nada: apunta solo lo que sepas.</p><ul>';
@@ -1768,16 +1775,28 @@ function ultimoOro(){
  var u=null; FD().oro.forEach(function(o){ if(u===null||String(o.f||'')>=String(u.f||'')) u=o; });
  return u;
 }
+/* Montura del 40 según la clase del personaje elegido. Fuente: Wowhead «Learning to Ride» (21-11-2026); doble especialización: Wowhead (hacia el 12-11-2026). */
+function esBrujo(){ var p=P(); return !!(p&&p.clase==='brujo'); }
+function montaHTML(){
+ var h;
+ if(esBrujo()) h='<p>'+esc(P().corto)+' consigue la montura del nivel 40 con una <strong>misión de clase de bruja</strong>: no paga los 100 de oro de Aprendiz jinete. Su meta de oro es la doble especialización: 50 de oro al 40.</p>';
+ else h='<p>Montura del nivel 40: Aprendiz jinete cuesta <strong>100 de oro</strong>. La primera montura de tu raza es gratis (las demás, 20 de oro) y con reputación Honorable con tu facción cuesta un 10 % menos. Brujas y brujos la consiguen con una misión de clase.</p>'+
+     '<p>Al 40 también llega la doble especialización: 50 de oro (con la montura, 150).</p>';
+ return h;
+}
+var MONTA_F='Wowhead, «Learning to Ride» · 2026-11-21; doble especialización: Wowhead · hacia el 2026-11-12. Comprobado en el juego: no. Más en la guía <a href="/mmo/wow-forever/profesiones-y-oro/ganar-oro/">Ganar oro</a>.';
 function textoMeta(){
- var u=ultimoOro();
+ var u=ultimoOro(), bru=esBrujo();
  if(!u) return 'Apunta tu plata en la pestaña Oro para ver cuánto te falta.';
- var g=num(u.g), meta=10000, pc=Math.min(100,Math.floor(g/meta*100));
- if(g>=meta) return sinDoble('Último apunte ('+(u.f||'sin fecha')+'): '+fmtC(g*100)+'. Ya tienes los 100 de oro.');
+ var g=num(u.g), meta=bru?5000:10000, pc=Math.min(100,Math.floor(g/meta*100));
+ if(g>=meta) return sinDoble('Último apunte ('+(u.f||'sin fecha')+'): '+fmtC(g*100)+'. Ya tienes los '+(bru?'50 de oro de la doble especialización':'100 de oro')+'.');
  return sinDoble('Último apunte ('+(u.f||'sin fecha')+'): '+fmtC(g*100)+'. Llevas el '+pc+'% y te faltan '+fmtC((meta-g)*100)+'.');
 }
 function renderOro(){
  var h='';
  var om=document.getElementById('oro-meta'); if(om) om.textContent=textoMeta();
+ var omt=document.getElementById('oro-montura'); if(omt) omt.innerHTML=montaHTML();
+ var omf=document.getElementById('oro-montura-f'); if(omf) omf.innerHTML=MONTA_F;
  if(!FD().oro.length) h='<p class="peq">Sin registros de oro todavía.</p>';
  else{
    h='<div class="tscroll"><table><thead><tr><th>Fecha</th><th>Plata</th><th>Nota</th><th>Acción</th></tr></thead><tbody>';
