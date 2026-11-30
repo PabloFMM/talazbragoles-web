@@ -100,7 +100,7 @@ const mensajes = [
                   {lista.map((g) => <li><a href={hrefGuiaWow(g.data.apartado, g.data.slug)}><span class="tz-puerta-nombre">{g.data.titulo}</span><span aria-hidden="true">›</span></a></li>)}
                   <li><a href={hrefApartadoWow(id)}><span class="tz-puerta-nombre">Todo «{a.titulo}»</span><span class="tz-puerta-cifra">{lista.length}</span><span aria-hidden="true">›</span></a></li>
                 </ul>
-                <p class="tz-wow-previsto" style="padding:0;margin-top:var(--e-4)"><strong>En preparación:</strong> {a.previsto.join(" · ")}.</p>
+                {a.previsto.length > 0 && <p class="tz-wow-previsto" style="padding:0;margin-top:var(--e-4)"><strong>En preparación:</strong> {a.previsto.join(" · ")}.</p>}
               </>
             ) : (
               <div class="tz-wow-preparacion">
@@ -130,10 +130,10 @@ const mensajes = [
       <Titulo id="s-hermandad" numero="10">La hermandad</Titulo>
       <p class="tz-medida" style="margin:0 0 var(--e-5)">Somos cuatro y vamos por el nivel 23-25. Nos falta un quinto para las mazmorras de cinco jugadores.</p>
       <dl class="tz-datos tz-datos--ancho tz-medida">
-        <div><dt>Fissel Kasteaya</dt><dd>Chamán orco. En grupo, sanador (rama Restauración). Minería e Ingeniería.</dd></div>
-        <div><dt>Woldrik Wulf</dt><dd>Pícaro trol, rama Combate. En grupo, daño. Profesiones: <Pendiente /></dd></div>
-        <div><dt>Mortem Freeman</dt><dd>Bruja no-muerta. En grupo, daño. Rama y profesiones: <Pendiente /></dd></div>
-        <div><dt>Towerbrünnen Hightower</dt><dd>Guerrero tauren. En grupo, tanque (rama Protección). Profesiones: <Pendiente /></dd></div>
+        <div><dt>Fissel Kasteaya</dt><dd>Chamán orco. En grupo, sanador (rama Restauración). Minería e Ingeniería. Guía: <a href="/mmo/wow-forever/tu-personaje/chaman-restauracion/">Chamán sanador</a>.</dd></div>
+        <div><dt>Woldrik Wulf</dt><dd>Pícaro trol, rama Combate. En grupo, daño. Profesiones: <Pendiente />. Guía: <a href="/mmo/wow-forever/tu-personaje/picaro-combate/">Pícaro de Combate</a>.</dd></div>
+        <div><dt>Mortem Freeman</dt><dd>Bruja no-muerta. En grupo, daño. Rama y profesiones: <Pendiente />. Guía: <a href="/mmo/wow-forever/tu-personaje/brujo/">Bruja o brujo</a>.</dd></div>
+        <div><dt>Towerbrünnen Hightower</dt><dd>Guerrero tauren. En grupo, tanque (rama Protección). Profesiones: <Pendiente />. Guía: <a href="/mmo/wow-forever/tu-personaje/guerrero-proteccion/">Guerrero tanque</a>.</dd></div>
       </dl>
       <p class="tz-ref" style="margin:var(--e-3) 0 0">Datos dados por los jugadores el 30 de noviembre de 2026.</p>
 
