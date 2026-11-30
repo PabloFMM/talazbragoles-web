@@ -609,7 +609,8 @@ const campanas = defineCollection({
          *  de otros textos (se dice de cuáles en `quePaso`); pendiente = sin texto aún. */
         estado: z.enum(["documentado", "deducido", "pendiente"]),
         /** Imágenes de PNJ y criaturas en la sesión en que aparecen por primera vez (decisión 60). */
-        imagenes: z.array(z.object({ archivo: image(), alt: z.string().min(20), pie: z.string() }).strict()).default([]),
+        /** `clave`: en `quePaso`, un párrafo «[[clave]]» marca dónde va la imagen (donde aparece el personaje). */
+        imagenes: z.array(z.object({ clave: z.string().regex(/^[a-z0-9-]+$/), archivo: image(), alt: z.string().min(20), pie: z.string() }).strict()).default([]),
       }).strict()
     ).default([]),
     aportaciones: z.array(aportacion).default([]),

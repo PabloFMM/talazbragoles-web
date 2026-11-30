@@ -66,6 +66,21 @@ const formaSesion: Record<(typeof d.sesiones)[number]["estado"], EstadoDocumenta
   deducido: "parcial",
   pendiente: "pendiente",
 };
+// Párrafos de «quePaso» (separados por línea en blanco); «[[clave]]» pone ahí la imagen de esa clave.
+// Las imágenes que el texto no cita van al final, para que ninguna se pierda.
+type ImagenSesion = (typeof d.sesiones)[number]["imagenes"][number];
+const bloques = (texto: string, imgs: ImagenSesion[]): (string | ImagenSesion)[] => {
+  const usadas = new Set<string>();
+  const out: (string | ImagenSesion)[] = texto.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean).flatMap((p): (string | ImagenSesion)[] => {
+    const m = /^\[\[([a-z0-9-]+)\]\]$/.exec(p);
+    if (!m) return [p];
+    const im = imgs.find((i) => i.clave === m[1]);
+    if (!im) throw new Error(`Imagen [[${m[1]}]] sin entrada en imagenes`);
+    usadas.add(im.clave);
+    return [im];
+  });
+  return [...out, ...imgs.filter((i) => !usadas.has(i.clave))];
+};
 const quePasoPendiente = (t?: string) => !t || /^pendiente\b/i.test(t.trim());
 
 const datosAportacion = (a: (typeof d.aportaciones)[number]): Dato[] => [
@@ -156,17 +171,14 @@ const datosAportacion = (a: (typeof d.aportaciones)[number]): Dato[] => [
             {quePasoPendiente(j.quePaso) ? (
               <p class="tz-sesion-texto"><Pendiente />{j.quePaso ? <>: {j.quePaso.trim().replace(/^pendiente\s*/i, "").replace(/^\((.*)\)\.?/, "$1.")}</> : "."}</p>
             ) : (
-              <p class="tz-sesion-texto">{j.quePaso}</p>
-            )}
-            {j.imagenes.length > 0 && (
-              <div class="tz-sesion-imagenes">
-                {j.imagenes.map((im) => (
-                  <figure class="tz-modulo-imagen tz-sesion-imagen">
-                    <Picture src={im.archivo} alt={im.alt} formats={["avif", "webp"]} fallbackFormat="jpg" widths={[320, 480, 720]} sizes="(min-width: 48rem) 15rem, calc(100vw - 2rem)" quality={60} loading="lazy" decoding="async" />
-                    <figcaption>{im.pie}</figcaption>
-                  </figure>
-                ))}
-              </div>
+              bloques(j.quePaso!, j.imagenes).map((b) => typeof b === "string" ? (
+                <p class="tz-sesion-texto">{b}</p>
+              ) : (
+                <figure class={`tz-modulo-imagen tz-sesion-imagen${b.archivo.width < b.archivo.height ? " tz-sesion-imagen--retrato" : ""}`}>
+                  <Picture src={b.archivo} alt={b.alt} formats={["avif", "webp"]} fallbackFormat="jpg" widths={[480, 720, 1080]} sizes="(min-width: 48rem) 36rem, calc(100vw - 2rem)" quality={60} loading="lazy" decoding="async" />
+                  <figcaption>{b.pie}</figcaption>
+                </figure>
+              ))
             )}
           </li>
         ))}
