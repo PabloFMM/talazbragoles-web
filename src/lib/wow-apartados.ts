@@ -45,13 +45,13 @@ export const APARTADOS: Record<IdApartadoWow, ApartadoWow> = {
     id: "subir-de-nivel",
     titulo: "Subir de nivel",
     texto: "La ruta de zonas de la Horda por tramos y las mazmorras de cada tramo. Primero del 20 al 40, que es donde estamos.",
-    previsto: ["Ruta del 20 al 30", "Ruta del 30 al 40", "Ruta del 40 al 60"],
+    previsto: [],
   },
   "mazmorras-y-bandas": {
     id: "mazmorras-y-bandas",
     titulo: "Mazmorras y bandas",
     texto: "Una ficha por mazmorra: nivel, dónde está, cómo llegar, jefes y misiones que conviene llevar. Y las bandas, con lo que piden.",
-    previsto: ["Fichas de las mazmorras del 20 al 40"],
+    previsto: [],
   },
   "profesiones-y-oro": {
     id: "profesiones-y-oro",
