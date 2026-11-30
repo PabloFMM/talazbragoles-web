@@ -174,7 +174,7 @@ const datosAportacion = (a: (typeof d.aportaciones)[number]): Dato[] => [
               bloques(j.quePaso!, j.imagenes).map((b) => typeof b === "string" ? (
                 <p class="tz-sesion-texto">{b}</p>
               ) : (
-                <figure class={`tz-modulo-imagen tz-sesion-imagen${b.archivo.width < b.archivo.height ? " tz-sesion-imagen--retrato" : ""}`}>
+                <figure class={`tz-modulo-imagen tz-sesion-imagen${b.archivo.width <= b.archivo.height ? " tz-sesion-imagen--retrato" : ""}`}>
                   <Picture src={b.archivo} alt={b.alt} formats={["avif", "webp"]} fallbackFormat="jpg" widths={[480, 720, 1080]} sizes="(min-width: 48rem) 36rem, calc(100vw - 2rem)" quality={60} loading="lazy" decoding="async" />
                   <figcaption>{b.pie}</figcaption>
                 </figure>
