@@ -162,6 +162,6 @@ Documento índice. Pensado para IAs y personas que operen o mantengan la web.
 - Decisión del grupo: «que todas las fichas aparezcan iguales» y «todo el asesor más claro». Antes, Hoy/«Mi chamán»/Equipo/Profesiones/Almacén/Oro/Diario eran de Fissel sin decirlo y Tower/Mortem/Woldrik tenían fichas más pobres.
 - Estado: `S.yo` + `S.fichas.<clave>` (ver `datos.md`). Migración en `norm()`; los campos viejos (`pj`, `skill`, `alm`, `oro`, `diario`, `compis`) se conservan sin tocar.
 - Usuario nuevo: nadie elegido, nivel y profesiones vacíos («pendiente»), ramas del grupo (Restauración, Combate, —, Protección). Ya no arranca con Fissel nivel 12 y «Mejora».
-- Consejos por clase: solo chamán tiene datos con fuente (Method, Mobalytics, Warcraft Tavern, WoWTBC.gg · 2026-11-13); pícaro, bruja y guerrero: «pendiente» hasta la guía «Tu personaje» (MMO 3/6).
+- Consejos por clase (desde 2026-11-30, t_4fc7518a): las cuatro clases tienen datos en `CONSEJOS[clase]`, sacados de las guías «Tu personaje» (`/mmo/wow-forever/tu-personaje/…`) con su misma fuente y fecha: `guia`/`guiaT` (enlace «Guía completa» en Hoy, Personaje y Equipo), `hitos` = `[[nivel, qué llega]]`, `hoy[]`, `pj[]`, `equipo[]` (lista de tarjetas), `armadura`; `sufijos` solo chamán (son de Mejora, `sufijosNota`). Una clase sin entrada sigue saliendo «pendiente» (`pendClase()`).
 - Auditoría 2026-11-30: 0 fallos en 16 anchos × 57 vistas con Fissel elegido y datos; 0 fallos a 320/768/1280 con Mortem (pendientes). Copia previa: `web/index-antes-fichas.html`.
 

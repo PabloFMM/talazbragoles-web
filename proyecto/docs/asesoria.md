@@ -81,7 +81,7 @@ Formato: dato · fuente · fecha de comprobación. Última revisión: 2026-11-13
 - https://accountshark.net/blog/phantom-armory-wow-forever-update
 
 ## Asesor: consejos por clase (2026-11-30)
-- Cada consejo de clase sale solo para esa clase (`CONSEJOS` en `web/index.html`). Con datos: chamán (los de «Chamán», arriba). Pícaro, bruja/brujo y guerrero: «pendiente» en Hoy, Personaje, Equipo y compras por sufijo, hasta que haya fuentes (guía «Tu personaje», MMO 3/6). Nunca consejos de chamán para otra clase.
+- Cada consejo de clase sale solo para esa clase (`CONSEJOS` en `web/index.html`). Desde el 2026-11-30 (t_4fc7518a) las cuatro clases tienen consejos sacados de las guías «Tu personaje» (misma fuente y fecha, «comprobado en el juego: no»), con enlace «Guía completa» a su página: chamán = sanador Restauración (Mejora solo para subir solo; doble especialización al 40), pícaro = Combate (venenos al 20, ligados al recogerlo desde el 25-11), bruja = rama sin decidir (las guías: Aflicción para subir, Destrucción en mazmorras desde el 40), guerrero = Protección también para subir. Los consejos viejos de chamán Mejora del 13-11 (Choque de llamas, hitos de Warcraft Tavern de la beta) se han quitado. Compras por sufijo: solo chamán (sufijos de Mejora, dicho en pantalla); las demás clases, «pendiente». Pendiente: botín concreto del 20-40 de Restauración y de brujo, precio del reinicio de talentos, armas de fuego del pícaro, menú de marcas. Nunca consejos de chamán para otra clase (lo vigila `tests/asesor.spec.mjs`).
 - Fissel: en grupo, sanador (Restauración). Los consejos de subida del chamán son de Mejora (con su fuente) y se presentan así: «para subir en solitario, las guías recomiendan Mejora».
 
 ## Guías por clase (MMO 3/6, 2026-11-30)
