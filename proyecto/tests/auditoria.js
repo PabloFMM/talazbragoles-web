@@ -1,7 +1,9 @@
 /* Auditoría de web/index.html. Se pega en la consola del navegador (o se evalúa con una herramienta)
    con la página servida (python3 -m http.server 8765 --directory web).
-   Recorre los 3 tamaños de letra × 8 secciones × 14 pestañas (63 vistas) y devuelve un JSON:
+   Recorre los 3 tamaños de letra × (7 secciones + 12 pestañas del MMO) (57 vistas) y devuelve un JSON:
      { n: número de fallos, issues: [...], errs: errores de JS, checks: vistas revisadas }
+   Desde el 2026-11-30 las pestañas son TABS: «¿Quién eres?» (quien), 7 del personaje elegido y 4 de todos.
+   Elige antes un personaje (eligePj('fissel')): sin elegir, las 7 personales muestran «¿Quién eres?».
    Comprueba en cada vista: sin scroll horizontal, texto visible >= 16 px, contraste >= 7:1, botones y campos >= 48 px,
    casillas >= 28 px. Solo mide elementos visibles.
    Hay que repetirla en cada ancho: 320, 360, 390, 414, 480, 540, 600, 640, 700, 768, 820, 900, 1024, 1100, 1280, 1440.

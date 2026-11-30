@@ -131,12 +131,15 @@ for (const anchos of GRUPOS_ANCHOS) {
     page.on("pageerror", (e) => errores.push(String(e)));
     await abrirAsesor(page);
     const PESTANAS = await page.evaluate(() => TABS); // las del propio asesor: una pestaña nueva entra sola
-    // Datos de prueba para que las tablas tengan contenido.
+    // Datos de prueba para que las tablas tengan contenido (en la ficha del personaje elegido, Fissel).
     await page.evaluate(() => {
-      S.alm = { "Lingote de cobre": 40, "Cosa d'prueba": 3 };
-      S.oro = [{ f: "2026-11-12", g: 180, n: "ayer" }, { f: "2026-11-13", g: 250, n: "hoy, con una nota larga para probar el ancho" }];
+      const f = F();
+      Object.assign(f, { nivel: 24, nivelF: "2026-11-30", p1: "Minería", s1: 80, p2: "Ingeniería", s2: 90 });
+      f.alm = { "Lingote de cobre": 40, "Cosa d'prueba": 3 };
+      f.oro = [{ f: "2026-11-12", g: 180, n: "ayer" }, { f: "2026-11-13", g: 250, n: "hoy, con una nota larga para probar el ancho" }];
       S.sub.libro = [{ id: "l1", f: "2026-11-13", tipo: "compra", obj: "Piedra basta", cant: 62, pu: 0.1 }];
-      S.diario = [{ id: "d1", f: "2026-11-13", nv: 12, oro: 250, zona: "Los Baldíos", t: "Entrada larga del diario para comprobar el ancho de la tabla en móviles" }];
+      f.diario = [{ id: "d1", f: "2026-11-13", nv: 12, oro: 250, zona: "Los Baldíos", t: "Entrada larga del diario para comprobar el ancho de la tabla en móviles" }];
+      S.fichas.woldrik.nivel = 23; S.fichas.woldrik.nivelF = "2026-11-30"; S.fichas.woldrik.origen = "de su ficha copiada el 2026-11-30";
       save(); pintaTodo();
     });
     const fallos = [];

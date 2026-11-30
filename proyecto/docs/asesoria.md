@@ -11,7 +11,7 @@ Formato: dato · fuente · fecha de comprobación. Última revisión: 2026-11-13
 - Abren tres: Barrow Deeps (10 jugadores, 8 jefes), Hyjal Summit (20, 13 jefes), Guarida de Onyxia (40, 1 jefe) · Blizzard, Method, RankedBoost · 2026-11-13.
 - Las tres piden nivel 60 · Blizzard, allthings.how · 2026-11-13.
 - Onyxia pide el Drakefire Amulet (cadena de misiones) · allthings.how · 2026-11-13.
-- Valoración del asesor: con nivel 12 el 2026-11-13, llegar a 60 el 9 de diciembre es muy difícil. Meta realista: mazmorras de 5 (falta un quinto jugador).
+- Valoración del asesor: con nivel 12 el 2026-11-13, llegar a 60 el 9 de diciembre es muy difícil. Meta realista: mazmorras de 5 (falta un quinto jugador). Desde el 2026-11-30 el asesor la hace con el nivel del grupo (23-25, dato de los jugadores del 2026-11-30).
 - Nombres oficiales en castellano: Cavernas del Túmulo, Cima Hyjal, Guarida de Onyxia; amuleto Pirodraco. Reinicio semanal. Cadena de la Horda: «Sangre y truenos» (Dientegore, Kargath) · Blizzard es-es, artículo 24303009 · 2026-11-30. Publicado en `/mmo/wow-forever/mazmorras-y-bandas/bandas/`. Más datos del juego: `docs/mmo/fuentes-base.md`.
 
 ## Chamán
@@ -79,3 +79,7 @@ Formato: dato · fuente · fecha de comprobación. Última revisión: 2026-11-13
 - https://overgear.com/guides/wow-forever/earning-gold/
 - https://lfcarry.com/guides/wow-forever-gold-economy
 - https://accountshark.net/blog/phantom-armory-wow-forever-update
+
+## Asesor: consejos por clase (2026-11-30)
+- Cada consejo de clase sale solo para esa clase (`CONSEJOS` en `web/index.html`). Con datos: chamán (los de «Chamán», arriba). Pícaro, bruja/brujo y guerrero: «pendiente» en Hoy, Personaje, Equipo y compras por sufijo, hasta que haya fuentes (guía «Tu personaje», MMO 3/6). Nunca consejos de chamán para otra clase.
+- Fissel: en grupo, sanador (Restauración). Los consejos de subida del chamán son de Mejora (con su fuente) y se presentan así: «para subir en solitario, las guías recomiendan Mejora».

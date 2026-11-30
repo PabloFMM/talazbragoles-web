@@ -8,9 +8,20 @@
 
 ## Estado local (objeto `S`)
 - `sec`: sección visible (`inicio`, `archivo`, `rol`, `mmo`, `juegos`, `larp`, `eventos`, `fuentes`). Valor desconocido: se muestra `inicio`.
-- `tab`: última pestaña del MMO. Valor desconocido: se muestra `hoy`.
-- La dirección refleja `sec` y `tab` (`#mmo-subasta`). Al abrir un enlace con `#`, manda el enlace.
+- `tab`: última pestaña del MMO. Valor desconocido: se muestra `hoy`. Las pestañas viejas `tower`/`mortem`/`woldrik` pasan a `pj`.
+- La dirección refleja `sec`, `tab` y `yo`: `#mmo-subasta` (pestaña de todos) o `#woldrik/hoy` (pestaña del personaje). Al abrir un enlace con `#`, manda el enlace (también elige personaje).
+- `yo` (2026-11-30): personaje elegido en «¿Quién eres?»: `''` (nadie), `fissel`, `woldrik`, `mortem` o `tower`.
+- `fichas` (2026-11-30): `{fissel|woldrik|mortem|tower: {rama, nivel, nivelF, p1, s1, p2, s2, pa, coc, pes, eq, huecos, alm, oro, diario, necesita, dar, img, origen}}`. La MISMA forma para los cuatro; las pestañas personales muestran `fichas[yo]`.
+  - Nombre, clase, raza y papel NO se guardan: son fijos (`PJS` en el código, datos del grupo del 2026-11-30).
+  - `nivel` 0 = pendiente; `nivelF` = fecha (AAAA-MM-DD) en que se apuntó (vacía en lo migrado: «sin fecha»).
+  - `p1`/`p2`: profesión principal (desplegable `PROF_PRINC`; un valor viejo escrito a mano se conserva); `s1`/`s2`, `pa`, `coc`, `pes`: habilidad 0-300.
+  - `alm`, `oro`, `diario`: como los viejos de abajo, pero de cada personaje.
+  - `origen`: `''` si se apuntó aquí; «de su ficha copiada el AAAA-MM-DD» si llegó con «Pegar ficha de un compañero».
+  - Usuario nuevo: nivel y profesiones vacíos; rama del grupo (Restauración, Combate, vacía, Protección).
+- Migración (`norm()`, `fichaDeAntes()`): si el estado no trae `fichas`, la de Fissel sale de `pj` (nivel, rama, eq, huecos, img), `skill` (Minería → p1, Ingeniería → p2, Primeros aux., Cocina, Pesca, con los valores por defecto de entonces), `alm`, `oro` y `diario`; la de cada compañero, de `compis.<clave>`. Excepción: rama «Mejora» (el valor por defecto viejo) → «Restauración». Los campos viejos se conservan tal cual (copias aparte). Lo prueba `tests/asesor.spec.mjs` («migración»).
+- Ficha para compartir: `LB-FICHA-1 {json}` tras una línea legible (`textoFicha()`); `leeFicha()` valida (personaje conocido, nivel 0-60, fechas, habilidades 0-300, tipos) y `pegarFicha()` solo cambia los campos de la ficha compartida, nunca `alm`/`oro`/`diario`.
 - `fs`, `fsUser`: tamaño de letra (0 pequeña, 1 normal, 2 grande).
+- CAMPOS DE ANTES DEL 2026-11-30 (se conservan; ya no se usan):
 - `pj`: `{nombre, nivel, raza, rama, oro, img, eq:{hueco:texto}, huecos:{hueco:bool}}`
   - `raza`: índice del desplegable (0 orco, 1 tauren, 2 trol, 3 skyborne, 4 enano).
   - `eq`: equipo puesto por hueco. `huecos`: marcado «Conseguido».
