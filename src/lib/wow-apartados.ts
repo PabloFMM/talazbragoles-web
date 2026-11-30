@@ -57,13 +57,13 @@ export const APARTADOS: Record<IdApartadoWow, ApartadoWow> = {
     id: "profesiones-y-oro",
     titulo: "Profesiones y oro",
     texto: "Las guías de cada profesión, cómo ganar oro sin agobios y cómo usar la subasta, enlazado con el asesor.",
-    previsto: ["Ganar oro sin agobios", "La subasta, paso a paso"],
+    previsto: [],
   },
   accesorios: {
     id: "accesorios",
-    titulo: "Accesorios",
-    texto: "Complementos (addons) que ayudan de verdad, cómo se instalan y qué permite el juego.",
-    previsto: ["Qué complementos permite Forever", "Instalar un complemento", "Los que usamos"],
+    titulo: "Accesorios e interfaz",
+    texto: "Complementos (addons) que ayudan de verdad, qué permite el juego, cómo se instalan y los ajustes del propio juego para ver y leer mejor.",
+    previsto: ["Los complementos que usamos en La Barbarie"],
   },
   "rol-en-azeroth": {
     id: "rol-en-azeroth",
@@ -74,8 +74,8 @@ export const APARTADOS: Record<IdApartadoWow, ApartadoWow> = {
   calendario: {
     id: "calendario",
     titulo: "Calendario",
-    texto: "Parches, apertura de bandas, eventos del juego y quedadas de la hermandad.",
-    previsto: ["Fechas del juego", "Quedadas de la hermandad"],
+    texto: "Fechas anunciadas por Blizzard, correcciones del juego, apertura de bandas, la Feria de la Luna Negra y las festividades. Y, cuando las tengamos, las quedadas de la hermandad.",
+    previsto: ["Quedadas de la hermandad"],
   },
 };
 

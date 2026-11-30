@@ -65,6 +65,10 @@ fuentes:
     que: "El trol brujo es una de las combinaciones nuevas de Forever."
     consultado: 2026-11-30
     oficial: true
+  - titulo: "Wowhead: Dual Spec Costs 50 Gold at Level 40"
+    url: "https://www.wowhead.com/forever/news/dual-spec-costs-50-gold-at-level-40-unlock-secondary-talent-tree-383835"
+    que: "La doble especialización se compra al nivel 40 por 50 de oro en el instructor de clase (noticia de hacia el 12 de noviembre de 2026)."
+    consultado: 2026-11-30
 videos:
   - titulo: "Guía básica de BRUJO para WoW Forever: el Vínculo de alma, los DoTs y la pet en tus manos"
     canal: "Kunen"
@@ -97,7 +101,7 @@ Si aún no has elegido rama, esto es lo que recomiendan las guías:
 - **Para subir en solitario: Aflicción.** Wowhead (Serenal, 24-11-2026): es «muy fuerte» para subir y casi nunca obliga a parar a comer o beber; desde el 27 se puede pasar a Demonología, que despega con la Marca demoníaca. Icy Veins (16-11-2026) recomienda Aflicción o Demonología.
 - **Para mazmorras: Destrucción, mejor desde el 40.** Wowhead (Zephan, 06-11-2026) tiene una versión de Destrucción para quien sube sobre todo en mazmorras, con un [tanque](/mmo/wow-forever/empieza-aqui/glosario/#tanque) que sujeta a los enemigos: daño inmediato y buen daño en área. Icy Veins coincide en que rinde en grupo, pero no la recomienda antes del 40, cuando llegan Sombras y llamas e Incinerar.
 
-Las dos coinciden en que Destrucción es la rama más lenta en solitario. Cambiar de rama obliga a reiniciar los [talentos](/mmo/wow-forever/empieza-aqui/glosario/#talentos): (pendiente: precio del reinicio y si hay doble especialización).
+Las dos coinciden en que Destrucción es la rama más lenta en solitario. Cambiar de rama obliga a reiniciar los [talentos](/mmo/wow-forever/empieza-aqui/glosario/#talentos): (pendiente: precio del reinicio). Desde el nivel 40 se puede comprar la doble especialización (dos juegos de talentos guardados) por 50 de oro, según Wowhead.
 
 ## Talentos por tramos
 
@@ -222,6 +226,6 @@ Correcciones oficiales (hilo «WoW: Forever Hotfixes»):
 - Sacrificio demoníaco: Serenal (24-11) dice diablillo = +15 % de Fuego y súcubo = +15 % de Sombras durante 30 minutos; las guías de rama de Wowhead (14-11) e Icy Veins (16-11), lo contrario y 2 horas.
 - Diablillo: según Serenal lo enseña el instructor; según Icy Veins, una misión.
 - Icy Veins aún describe Arruinar como antes de la corrección del 10-11.
-- Precio del reinicio de talentos y doble especialización.
+- Precio del reinicio de talentos (la doble especialización cuesta 50 de oro, según Wowhead).
 - Botín para brujo de las mazmorras del tramo 20-40.
 - Atributos al 60: calculados con la beta.

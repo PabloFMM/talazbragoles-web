@@ -37,8 +37,11 @@ Formato: dato · fuente · fecha de comprobación. Última revisión: 2026-11-13
 - Objetivos de habilidad por nivel: tabla propia del asesor sobre rangos de Classic. Sin confirmar en Forever. Números: pendientes de traspasar.
 
 ## Oro
-- Montura de nivel 40: 100 de oro. Dato de beta · EpicCarry · 2026-11-13.
-- Cajones saqueados («Waylaid Crates»): caen de enemigos, piden materiales, dan Favor de mercader. Se pueden vender · Overgear, ConquestCapped (venden servicios) · 2026-11-13.
+- Montura de nivel 40: 100 de oro (Aprendiz jinete), la primera montura gratis, 10 % menos con Honorable; brujos y paladines por misión de clase · Wowhead «Learning to Ride», 2026-11-21 · 2026-11-30 (antes: dato de beta, EpicCarry).
+- Doble especialización: nivel 40, 50 de oro · Wowhead (noticia, ~2026-11-12) · 2026-11-30.
+- Cajones saqueados («Waylaid Crates», en el cliente «Cajón saqueado»): caen de enemigos y, desde el 9-11, en mazmorras; piden materiales y dan Favor de mercader (no oro) en el campamento junto a El Cruce · Wowhead «Durotar Supply and Logistics», 2026-11-26 + hilo de correcciones · 2026-11-30. Que se vendan en la subasta: solo según jugadores.
+- Comprar oro: prohibido (Blizzard, artículos de asistencia 269874 y 379634; Kaivax, «Actions Taken Against Botting and RMT», 2026-10-01, específico de Forever) · 2026-11-30.
+- Guías publicadas (MMO 5/6): `/mmo/wow-forever/profesiones-y-oro/ganar-oro/` y `/usar-la-subasta/`.
 - No comprar oro: va contra las normas de Blizzard.
 - Cifras de oro por hora: solo hay datos de beta. No se usan.
 

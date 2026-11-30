@@ -26,10 +26,10 @@ test("no hay enlaces internos rotos", () => {
       if (!existsSync(destino)) { rotos.push(`${archivo}: ${url}`); continue; }
       if (ancla && destino.endsWith(".html")) {
         const otro = readFileSync(destino, "utf-8");
-        // El asesor enruta con «#<personaje>/<pestaña>» (JS): basta con que exista la pestaña.
-        const pj = /^(fissel|woldrik|mortem|tower)\/([a-z]+)$/.exec(ancla);
+        // El asesor enruta con «#<personaje>/<pestaña>» y «#mmo-<pestaña>» (JS): basta con que exista la pestaña.
+        const pj = /^(?:(?:fissel|woldrik|mortem|tower)\/|mmo-)([a-z]+)$/.exec(ancla);
         if (destino === join(DIST, ASESOR, "index.html") && pj) {
-          if (!otro.includes(`id="wp-${pj[2]}"`)) rotos.push(`${archivo}: ${url} (el asesor no tiene esa pestaña)`);
+          if (!otro.includes(`id="wp-${pj[1]}"`)) rotos.push(`${archivo}: ${url} (el asesor no tiene esa pestaña)`);
           continue;
         }
         const id = decodeURIComponent(ancla);
