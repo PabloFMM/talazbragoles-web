@@ -100,6 +100,7 @@ const mensajes = [
                 <ul class="tz-puerta-enlaces" role="list">
                   {lista.map((g) => <li><a href={hrefGuiaWow(g.data.apartado, g.data.slug)}><span class="tz-puerta-nombre">{g.data.titulo}</span><span aria-hidden="true">›</span></a></li>)}
                   <li><a href={hrefApartadoWow(id)}><span class="tz-puerta-nombre">Todo «{a.titulo}»</span><span class="tz-puerta-cifra">{lista.length}</span><span aria-hidden="true">›</span></a></li>
+                  {id === "rol-en-azeroth" && <li><a href="/rol/"><span class="tz-puerta-nombre">Nuestro rol de mesa<span class="tz-puerta-detalle">Sección Rol: los juegos que jugamos y nuestras campañas</span></span><span aria-hidden="true">›</span></a></li>}
                 </ul>
                 {a.previsto.length > 0 && <p class="tz-wow-previsto" style="padding:0;margin-top:var(--e-4)"><strong>En preparación:</strong> {a.previsto.join(" · ")}.</p>}
               </>

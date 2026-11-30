@@ -40,10 +40,11 @@ Las direcciones que ya existen no cambian.
 | `/cronologia/` | Línea temporal | publicado |
 | `/personas/`, `/sistemas/` | Personas y sistemas de rol | publicado, vacío |
 | `/fuentes/` | Fuentes del Archivo | publicado (2) · +2 en rama |
-| `/mmo/` | Portada de MMO | hecho en rama |
-| `/mmo/wow-forever/` | La Barbarie: asesor, guías, bandas, miembros | hecho en rama |
-| `/mmo/wow-forever/guias/` y `/guias/<slug>/` | Guías de profesiones (HTML estático, colección `guides`) | hecho en rama (10 guías) |
-| `/mmo/wow-forever/asesor/` | El asesor interactivo (generado desde `web/index.html`) | hecho en rama |
+| `/mmo/` | Portada de MMO | publicado |
+| `/mmo/wow-forever/` | La Barbarie: 01 asesor, 02 Empieza aquí, 03-08 un bloque por apartado, 09 Calendario, 10 La hermandad | publicado (MMO 1/6-6/6, PR #32-#40) |
+| `/mmo/wow-forever/<apartado>/` y `/<apartado>/<slug>/` | Guías de WoW Forever (colección `wow`, `src/content/wow/<apartado>/<slug>.md`): empieza-aqui (6, con glosario), tu-personaje (4), subir-de-nivel (5), mazmorras-y-bandas (14), profesiones-y-oro (2 + las 10 de profesiones), accesorios (4), rol-en-azeroth (4), calendario (2) | publicado 2026-11-30 (41 guías) |
+| `/mmo/wow-forever/guias/` y `/guias/<slug>/` | Guías de profesiones (HTML estático, colección `guides`) | publicado (10 guías) |
+| `/mmo/wow-forever/asesor/` | El asesor interactivo (generado desde `web/index.html`), por personaje | publicado |
 | `/rol/` | Registro de juegos de rol del grupo: lo que hemos jugado, accesos, «Crónicas de mesa: en preparación» (fase 2) | publicado 2026-11-23 (PR #7) |
 | `/rol/juegos/`, `/rol/juegos/<slug>/` | Catálogo con bloque «Filtrar» y 13 fichas de juego (ediciones, licencias, descargas oficiales, fuentes) | publicado 2026-11-23 |
 | `/rol/juegos/{licencia,sistema,genero,modo,formato}/<valor>/`, `/rol/juegos/descargables/`, `/rol/juegos/en-castellano/` | Buscador sin JS: 23 páginas ya filtradas | publicado 2026-11-23 |

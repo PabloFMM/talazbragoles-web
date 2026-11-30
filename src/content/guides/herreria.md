@@ -188,5 +188,4 @@ Todas abiertas el 2026-11-14.
 - wowforever.gg (en español) — https://wowforever.gg/es/profesiones/blacksmithing/ — nombres en español de instructores y zonas, rangos, ruta alternativa.
 - classicwowforever.com (en español) — https://classicwowforever.com/es/professions/blacksmithing/ — cambios respecto a Classic, Favor de mercader, origen del Plano: yunque, ruta alternativa.
 
-No cargaron (error 404): www.wowhead.com/forever/guide/professions/blacksmithing, su versión /es/ y www.icy-veins.com/wow-forever/blacksmithing-guide. Se sustituyeron por las direcciones de arriba.
 Ninguna de las fuentes usadas se presenta como vendedora de servicios de subida o de oro en las páginas abiertas.
