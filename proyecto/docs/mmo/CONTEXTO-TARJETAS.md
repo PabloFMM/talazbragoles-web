@@ -1,0 +1,115 @@
+# MMO · WoW Forever: contenido de La Barbarie — contexto para las tarjetas
+
+Lo leen PRIMERO todas las tarjetas «MMO n/6». Manda sobre el cuerpo de las tarjetas. Si llega una decisión nueva del grupo, se añade aquí (sección 6) y como comentario en las tarjetas abiertas.
+
+## 1. Encargo (2026-11-30)
+
+Llenar de contenido `/mmo/wow-forever/` con guías, vídeos y material útil, con esta estructura (aprobada: «Me parece muy bien lo que propones: pues empieza a integrar todo esto»):
+
+1. **Empieza aquí**: qué es WoW Forever, instalar, crear personaje de la Horda, interfaz y controles, chat y canales, **glosario**.
+2. **Tu personaje**: guía corta por clase de los miembros (talentos, qué pulsar y en qué orden, atributos, equipo por tramos).
+3. **Subir de nivel**: ruta de zonas de la Horda por tramos y mazmorras de cada tramo.
+4. **Mazmorras y bandas**: ficha por mazmorra (nivel, sitio, cómo llegar, jefes, botín destacado, misiones que llevar); bandas con sus requisitos (ya hay bloque de bandas en la portada: se mueve aquí).
+5. **Profesiones, oro y subasta**: las 10 guías que ya existen + ganar oro sin agobios + uso de la subasta, enlazado con el asesor.
+6. **Accesorios e interfaz**: complementos (addons) útiles, cómo instalarlos, si el servidor los permite.
+7. **Rol en Azeroth**: historia de la Horda en corto, normas básicas de rol en el juego, ideas para dar vida al personaje; enlace a `/rol/`.
+8. **Calendario**: parches, apertura de bandas, eventos del juego, quedadas (horario de la hermandad: pendiente).
+9. **La hermandad**: lo que ya hay (miembros, propósito, mensajes para reclutar, cómo unirse).
+
+Orden en la portada `/mmo/wow-forever/`: arriba DOS accesos grandes (el asesor y «Empieza aquí»); debajo bloques grandes con titular y enlaces anchos (Tu personaje · Subir de nivel · Mazmorras y bandas · Profesiones y oro · Accesorios · Rol en Azeroth); al final Calendario y La hermandad. Cada guía en su página, con índice interno, fuentes al pie y anterior/siguiente.
+
+## 2. La hermandad (datos del grupo, 2026-11-30)
+
+Todos van por el **nivel 23-25**.
+
+| Personaje | Clase y raza | Papel en grupo |
+|---|---|---|
+| Fissel Kasteaya | Chamán orco | **Sanador** (healer) → rama Restauración (antes figuraba «Mejora»: corregir en la web y en el asesor si lo muestra; para SUBIR de nivel solo puede convenir otra rama: decirlo con fuente) |
+| Woldrik Wulf | Pícaro trol, Combate | Daño (DPS) |
+| Mortem Freeman | **Bruja no-muerta** (brujo/bruja) | Daño (DPS); rama: pendiente (proponer la que las fuentes den para subir y para mazmorras, sin afirmarla como la suya) |
+| Towerbrünnen | **Guerrero tauren** | **Tanque**; rama de tanque = Protección; apellido: pendiente |
+
+Grupo de 4: falta un quinto para mazmorras de 5 (ya decía la portada). Prioridad de contenido por niveles: **20-40** primero (ruta, mazmorras de ese tramo), luego 40-60.
+
+## 3. Reglas (no saltarse)
+
+- Leer antes: `repo-mmo/CLAUDE.md`, skill `talazbragoles-web` (y su `references/fuentes-wow-forever.md`: ORDEN DE CONFIANZA de fuentes), `docs/asesoria.md` (datos ya comprobados), `docs/guias/_REGLAS.md` (cómo se escriben las guías).
+- **Solo lo que vale para WoW Forever** (salió el 2026-11-04; no es Classic Era ni Retail). Fuente de otra versión = no se usa, o se marca «dato de Classic, sin confirmar en Forever». Lo publicado tras el lanzamiento manda sobre la beta.
+- Cada guía: fuente y fecha en cada dato, y «comprobado en el juego: no» (salvo que el grupo lo confirme). Nada inventado: lo que falta, «pendiente».
+- Castellano llano, sin jerga; cada término del juego enlaza o remite al **glosario**. Nombres de zonas, PNJ, hechizos: en castellano del cliente español si la fuente lo da (Wowhead tiene `/es/`); si no, el inglés entre comillas y «nombre en español: pendiente».
+- **Vídeos: SOLO enlaces, nunca incrustados** (sin iframes, sin JS de terceros). Cada vídeo: título, canal, idioma, duración, fecha, una línea de qué enseña, y la versión del juego que muestra. Primero los de castellano. Solo canales con trayectoria; nada de webs/canales que venden oro o servicios como única fuente.
+- **Imágenes**: ninguna por ahora (no capturas de Blizzard; el grupo puede aportar ilustraciones propias más adelante). Bloques solo tipográficos. Pendiente preguntar.
+- Diseño: «Papel y tinta» (`proyecto/docs/diseno.md`); portadas e índices llamativos (bloques grandes, titulares grandes, enlaces anchos con recuento; títulos con nombre propio, nunca «Por dónde seguir»). Hay una PROPUESTA aparte de rediseño visual de la sección (pergamino, `docs/mmo/propuesta-wow-v4/`), NO aprobada: no la apliques; escribe el contenido en Markdown/colecciones para que sobreviva a un cambio de estilo.
+- Accesibilidad: texto ≥16 px, toques ≥48 px, contraste ≥7:1, sin animaciones, sin JS de cliente (salvo el asesor). Probar 320/360/390/768/1024/1280 y zoom de texto 200 %.
+- Asesor: NO tocar `public/mmo/wow-forever/asesor/` a mano ni la clave `wowf-chaman-v1`. Si hay que cambiar datos del asesor (rama de Fissel), es en `web/index.html` + `tools/sync-repo.py` (ver skill); si no es imprescindible, déjalo anotado como pendiente.
+- Nunca nombrar a PabloFM en lo publicado.
+
+## 4. Dónde se trabaja
+
+- Worktree `repo-mmo/` (rama base `hermes/mmo-contenido`, desde origin/main 56d3c04; `node_modules` enlazado a `repo-rediseno/`). Cada tarjeta: `git fetch` con la App y `git checkout -B hermes/mmo-<n>-<tema> origin/main`, trabaja, `npm test` (o `npx playwright test -g "mmo"` + `node --test`), PR, checks `build` en verde (el «Workers Builds» de una rama que no es main falla en 0 s: no cuenta), fusiona, verifica producción (curl 200 + check «Workers Builds» de main en success). Receta exacta en la skill («Publicación y Kanban»).
+- Comandos prohibidos: `pkill -f`, `kill $(pgrep …)` (matan la propia shell). Parar servidores por PID.
+- Arquitectura de contenido (la decide MMO 1/6 y la documenta aquí, sección 5): probablemente una colección nueva `wow` (Markdown, `src/content/wow/<apartado>/<slug>.md`) con frontmatter `apartado`, `orden`, `titulo`, `resumen`, `comprobado`, `fuentes[]` (url, que, consultado), `videos[]` (titulo, canal, url, idioma, duracion, fecha, que, version); y páginas `src/pages/mmo/wow-forever/[apartado]/index.astro` y `[apartado]/[slug].astro`. Las guías de profesiones existentes (`guides`) se quedan donde están (rutas no cambian).
+
+## 5. Arquitectura decidida (la rellena MMO 1/6)
+
+Decidida y publicada por MMO 1/6 (2026-11-30, rama `hermes/mmo-1-portada`). Las demás tarjetas **solo añaden archivos `.md`**; no hace falta tocar páginas ni esquema salvo para algo nuevo.
+
+**Fuentes de datos del juego:** `docs/mmo/fuentes-base.md` (qué es Forever, parches, hoja de ruta, nombres oficiales en castellano de mazmorras y bandas, fuentes fiables por tipo y vídeos ya localizados). Leerlo antes de redactar.
+
+### Colección `wow`
+
+- Un archivo por guía: `src/content/wow/<apartado>/<slug>.md` → página `/mmo/wow-forever/<apartado>/<slug>/`. La carpeta DEBE coincidir con `apartado` (lo comprueba el test).
+- Apartados (ids fijos, en `src/lib/wow-apartados.ts` con su título, texto y lista «previsto»): `empieza-aqui`, `tu-personaje`, `subir-de-nivel`, `mazmorras-y-bandas`, `profesiones-y-oro`, `accesorios`, `rol-en-azeroth`, `calendario`. La hermandad NO es apartado: vive en la portada.
+- Frontmatter (`.strict()`: un campo de más rompe el build):
+
+```yaml
+---
+apartado: subir-de-nivel          # uno de los ids de arriba
+orden: 1                          # orden dentro del apartado (anterior/siguiente sale de aquí)
+slug: ruta-20-30                  # [a-z0-9-]
+titulo: "Del 20 al 30 con la Horda"
+resumen: "Una o dos frases: sale en el índice del apartado y como entradilla."
+comprobado: 2026-11-30            # fecha en que se repasaron las fuentes
+enJuego: false                    # true solo si el grupo lo ha comprobado jugando
+fuentes:                          # mínimo 1; se pintan al pie («Fuentes»)
+  - titulo: "Blizzard: Explora las nuevas mazmorras de World of Warcraft: Forever"
+    url: "https://news.blizzard.com/es-es/article/24301455/…"
+    que: "Qué datos de la guía salen de aquí."
+    consultado: 2026-11-30
+    oficial: true                 # solo Blizzard (noticias, mensaje azul)
+videos:                           # opcional; SOLO enlaces (el esquema rechaza /embed/)
+  - titulo: "…"
+    canal: "…"
+    url: "https://www.youtube.com/watch?v=…"
+    idioma: es                    # es | en (primero los de castellano)
+    duracion: "16:08"
+    fecha: 2026-10-21
+    que: "Una línea: qué enseña."
+    version: "beta (anterior al lanzamiento)"   # o «lanzamiento», «parche 1.60.1»…
+---
+```
+
+- Cuerpo en Markdown, empezando en `##` (el h1 lo pone la página; un `# Título` se quita solo). No escribir `## Fuentes` ni `## Vídeos` en el cuerpo: los pinta la página (y chocarían las anclas `#fuentes` / `#videos`). Cada dato del texto con su fuente («según Blizzard», «Wowhead, 2026-11-30») y, si viene de Classic o de la beta, dicho al lado. Lo que falta: `(pendiente: qué)` → se pinta como el «pendiente» del sitio (rehype-guias). Tablas Markdown normales: se apilan solas a 320 px. Nada de HTML incrustado, iframes ni imágenes.
+- `draft: true` = no se publica.
+
+### Páginas
+
+- `/mmo/wow-forever/` (portada, `src/pages/mmo/wow-forever/index.astro`): 01 El asesor y 02 Empieza aquí arriba (puertas grandes); 03-08 un bloque por apartado (Tu personaje, Subir de nivel, Mazmorras y bandas, Profesiones y oro, Accesorios, Rol en Azeroth) con sus guías como enlaces anchos y «Todo …» con recuento; si un apartado no tiene guías, «En preparación. Llegará: …» (lista `previsto`) **sin enlace**; 09 Calendario (fechas con fuente); 10 La hermandad (miembros corregidos, propósito, mensajes para reclutar). Las listas «previsto» de `wow-apartados.ts` se actualizan al publicar guías (quitar lo ya hecho).
+- `/mmo/wow-forever/<apartado>/` (`[apartado]/index.astro`): se genera solo si el apartado tiene guías (y siempre `profesiones-y-oro`, que lista además las 10 guías de profesiones y el asesor). Debajo, «En preparación» con lo previsto que aún no tiene guía (se compara por título exacto).
+- `/mmo/wow-forever/<apartado>/<slug>/` (`[apartado]/[slug].astro`): migas (MMO › La Barbarie › Apartado › Guía), «Fuentes repasadas el … · comprobado en el juego: no», índice interno (## y ###; plegado por debajo de 64rem), texto, Vídeos (lista de enlaces con canal, idioma, duración, fecha, versión), Fuentes al pie, anterior/siguiente dentro del apartado.
+- Rutas que NO cambian: `/mmo/wow-forever/guias/` y `/guias/<slug>` (colección `guides`), `/mmo/wow-forever/asesor/`.
+- CSS: `sistema.css` §4.17 nonies (`.tz-puertas--sin-imagen`, `.tz-wow-bloques`, `.tz-wow-preparacion`, `.tz-wow-previsto`, `.tz-wow-videos`, `.tz-wow-fuentes`); reutiliza `.tz-puerta*`, `.tz-lista-enlaces`, `.tz-modulo-paso`, `.tz-modulo-plegable`.
+- Helpers: `getAllGuiasWow()`, `guiasDeApartado()` (`lib/collections.ts`), `APARTADOS`, `hrefApartadoWow()`, `hrefGuiaWow()` (`lib/wow-apartados.ts`).
+
+### Tests
+
+`tests/wow-publicado.test.mjs` (node, sobre `dist/`, corre en `npm test` tras el build): cada guía publicada con fecha, «comprobado en el juego», sección Fuentes con enlaces y fecha de consulta, migas, índice y anterior/siguiente; ninguna página de `/mmo/` con `<iframe>`, `<embed>`, `<object>`, `<video>` ni URL de reproductor; todos los enlaces internos de la portada y las guías existen en `dist/`; portada con el asesor y «Empieza aquí» primero, sin enlaces a apartados vacíos, hermandad con los cuatro papeles; nadie nombrado como fuente. Los specs de Playwright (lectura, axe, teclado) recorren solos las páginas nuevas.
+
+### Hecho en MMO 1/6
+
+- Guía `mazmorras-y-bandas/bandas` («Las bandas del 9 de diciembre»): el bloque de bandas de la portada pasa aquí, con los nombres oficiales en castellano (Cavernas del Túmulo, Cima Hyjal, Guarida de Onyxia, amuleto Pirodraco) y la cadena de armonización de la Horda.
+- Miembros corregidos en la portada y en la pestaña «Hermandad» del asesor (`web/index.html`, regenerado con `sync-repo.py`). El estado guardado del asesor (`rama:'Mejora'` por defecto en `defS()`) NO se ha tocado: pendiente decidir en MMO 3/6 si el asesor debe mostrar Restauración para Fissel (sus consejos de subida de Mejora siguen siendo válidos con fuente).
+
+## 6. Decisiones nuevas del grupo
+
+(ninguna aún)

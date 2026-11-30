@@ -106,8 +106,9 @@ export function figurasModulo(arbol) {
 export default function rehypeGuias() {
   return (arbol, archivo) => {
     const ruta = String(archivo?.path || archivo?.history?.[0] || "");
-    const esGuia = ruta.includes("/content/guides/");
+    const esGuia = ruta.includes("/content/guides/") || ruta.includes("/content/wow/");
     const esCronica = /\/content\/(modulos|campanas|mesas)\//.test(ruta);
+    const esWow = ruta.includes("/content/wow/");
     const quitar = [];
     recorrer(arbol, (n, padre) => {
       if (n.type !== "element") return;
@@ -119,5 +120,7 @@ export default function rehypeGuias() {
       marcaPendientes(arbol);
       figurasModulo(arbol);
     }
+    // WoW Forever (MMO 1/6): «(pendiente: …)» se pinta como el pendiente del sitio.
+    if (esWow) marcaPendientes(arbol);
   };
 }

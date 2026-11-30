@@ -1,4 +1,5 @@
 import { getCollection, getEntry, getEntries, type CollectionEntry } from "astro:content";
+import { IDS_APARTADOS_WOW } from "./wow-apartados";
 
 const porNombre = (a: { data: { name: string } }, b: { data: { name: string } }) =>
   a.data.name.localeCompare(b.data.name, "es");
@@ -300,6 +301,21 @@ export async function getAllTimeline() {
 export async function getAllGuides() {
   const all = await getCollection("guides");
   return all.sort((a, b) => a.data.profesion.localeCompare(b.data.profesion, "es"));
+}
+
+// ─── WoW Forever: guías por apartado (MMO 1/6, 2026-11-30) ────────────
+
+/** Guías publicadas (no draft) de la colección `wow`, por apartado y orden. */
+export async function getAllGuiasWow() {
+  const pos = (a: string) => (IDS_APARTADOS_WOW as readonly string[]).indexOf(a);
+  return (await getCollection("wow", ({ data }) => !data.draft)).sort(
+    (a, b) => pos(a.data.apartado) - pos(b.data.apartado) || a.data.orden - b.data.orden || a.data.titulo.localeCompare(b.data.titulo, "es")
+  );
+}
+
+/** Guías de un apartado, en su orden. */
+export async function guiasDeApartado(apartado: string) {
+  return (await getAllGuiasWow()).filter((g) => g.data.apartado === apartado);
 }
 
 // ─── Crónicas de mesa (Rol, fase 2) ───────────────────────────────────

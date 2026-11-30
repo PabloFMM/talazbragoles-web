@@ -2,6 +2,7 @@ import { defineCollection, reference } from "astro:content";
 import { z } from "astro/zod";
 import { glob } from "astro/loaders";
 import { buscaPersonas } from "./lib/privacidad.mjs";
+import { IDS_APARTADOS_WOW } from "./lib/wow-apartados";
 
 // ─── 1. sources — bibliografía / fuentes documentales ─────────────────
 
@@ -459,6 +460,56 @@ const guides = defineCollection({
   }),
 });
 
+// ─── 6 bis. wow — contenido de WoW Forever para La Barbarie (MMO 1/6, 2026-11-30) ──
+// Una guía por archivo: src/content/wow/<apartado>/<slug>.md → /mmo/wow-forever/<apartado>/<slug>/.
+// Los apartados (título, orden, texto) están en src/lib/wow.ts. Reglas en
+// proyecto/docs/mmo/CONTEXTO-TARJETAS.md §3 y §5: solo lo que vale para Forever,
+// fuente y fecha en cada dato, vídeos SOLO como enlaces (nunca incrustados).
+
+/** Apartados de la sección: ids, orden y textos en src/lib/wow-apartados.ts. */
+const APARTADOS_WOW = IDS_APARTADOS_WOW;
+
+/** Una fuente de la guía: se pinta al pie («Fuentes»). */
+const fuenteWow = z.object({
+  titulo: z.string().min(1), // «Blizzard: Resumen de las bandas de World of Warcraft: Forever»
+  url: z.url(),
+  que: z.string().min(1), // qué datos de la guía salen de aquí
+  consultado: fechaTexto,
+  oficial: z.boolean().default(false), // Blizzard (noticias, foro con mensaje azul)
+}).strict();
+
+/** Un vídeo: SOLO enlace. Nada de /embed/ ni reproductores (sin iframes ni JS de terceros). */
+const videoWow = z.object({
+  titulo: z.string().min(1),
+  canal: z.string().min(1),
+  url: z.url().refine((u) => !/\/embed\/|player\.|youtube-nocookie/.test(u), "Vídeo: enlace a la página del vídeo, nunca al reproductor incrustado"),
+  idioma: z.enum(["es", "en"]),
+  duracion: z.string().regex(/^(\d+:)?\d{1,2}:\d{2}$/, "duración como 9:45 o 1:00:32"),
+  fecha: fechaTexto,
+  que: z.string().min(1), // una línea: qué enseña
+  version: z.string().min(1), // versión del juego que se ve: «lanzamiento», «beta (tope 30)»…
+}).strict();
+
+const wow = defineCollection({
+  loader: glob({
+    pattern: "*/*.md",
+    base: "./src/content/wow",
+    generateId: ({ entry }) => entry.replace(/\.md$/, ""), // «mazmorras-y-bandas/bandas»
+  }),
+  schema: z.object({
+    apartado: z.enum(APARTADOS_WOW),
+    orden: z.number().int().min(1),
+    slug: z.string().regex(/^[a-z0-9-]+$/), // ruta: /mmo/wow-forever/<apartado>/<slug>/
+    titulo: z.string().min(1),
+    resumen: z.string().min(1),
+    comprobado: fechaTexto, // fecha en que se repasaron las fuentes
+    enJuego: z.boolean().default(false), // ¿lo ha comprobado el grupo en el juego?
+    fuentes: z.array(fuenteWow).min(1),
+    videos: z.array(videoWow).default([]),
+    draft: z.boolean().default(false),
+  }).strict(),
+});
+
 // ─── 7. Crónicas de mesa (sección /rol/, fase 2, 2026-11-24) ──────────
 // Sustituyen a la antigua colección `campaigns` (JSON vacío con `gm` y `player`).
 // Decisiones en proyecto/docs/rol/cronicas/CONTEXTO.md y CONTEXTO-TARJETAS.md.
@@ -626,7 +677,7 @@ const campanas = defineCollection({
 });
 
 export const collections = {
-  sources, editions, people, systems, timeline, guides,
+  sources, editions, people, systems, timeline, guides, wow,
   juegos, licencias, autoria, editoriales,
   modulos, seccionesModulo, mesas, campanas,
 };

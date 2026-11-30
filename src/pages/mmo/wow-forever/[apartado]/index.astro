@@ -1,0 +1,90 @@
+---
+/**
+ * /mmo/wow-forever/<apartado>/: índice de un apartado de WoW Forever (MMO 1/6, 2026-11-30).
+ * Solo se genera si el apartado tiene guías (o, en «Profesiones y oro», las guías de
+ * profesión que ya existen en /mmo/wow-forever/guias/): la portada no enlaza a
+ * apartados vacíos, los marca «en preparación».
+ */
+import Layout from "../../../../layouts/Layout.astro";
+import Encabezado from "../../../../components/sistema/Encabezado.astro";
+import Titulo from "../../../../components/sistema/Titulo.astro";
+import { getAllGuiasWow, getAllGuides } from "../../../../lib/collections";
+import { fechaLarga, dosCifras } from "../../../../lib/formato";
+import { numeroSeccion } from "../../../../lib/nav";
+import { APARTADOS, IDS_APARTADOS_WOW, hrefGuiaWow } from "../../../../lib/wow-apartados";
+
+export async function getStaticPaths() {
+  const guias = await getAllGuiasWow();
+  return IDS_APARTADOS_WOW.filter((id) => id === "profesiones-y-oro" || guias.some((g) => g.data.apartado === id)).map((id) => ({
+    params: { apartado: id },
+    props: { guias: guias.filter((g) => g.data.apartado === id) },
+  }));
+}
+
+const { guias } = Astro.props;
+const id = Astro.params.apartado as (typeof IDS_APARTADOS_WOW)[number];
+const apartado = APARTADOS[id];
+const profesiones = id === "profesiones-y-oro" ? await getAllGuides() : [];
+const pendientes = apartado.previsto.filter((p) => !guias.some((g) => g.data.titulo === p));
+---
+
+<Layout title={`${apartado.titulo} · WoW Forever`} description={apartado.texto}>
+  <div class="tz-pagina">
+    <Encabezado
+      migas={[{ texto: "MMO", href: "/mmo" }, { texto: "La Barbarie", href: "/mmo/wow-forever" }, { texto: apartado.titulo }]}
+      numero={numeroSeccion("/mmo")}
+      seccion="MMO · World of Warcraft: Forever"
+      titulo={apartado.titulo}
+      entradilla={apartado.texto}
+    />
+
+    {guias.length > 0 && (
+      <section class="tz-seccion" aria-labelledby="s-guias">
+        <Titulo id="s-guias" numero="01">{guias.length === 1 ? "Una guía" : `${guias.length} guías`}</Titulo>
+        <ul class="tz-lista-enlaces">
+          {guias.map((g, i) => (
+            <li>
+              <a href={hrefGuiaWow(g.data.apartado, g.data.slug)}>
+                <span class="tz-lista-enlaces-nombre">{dosCifras(i + 1)}. {g.data.titulo}</span>
+                <span class="tz-lista-enlaces-detalle">{g.data.resumen} Fuentes repasadas el {fechaLarga(g.data.comprobado)}.</span>
+                <span class="tz-lista-enlaces-flecha" aria-hidden="true">›</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    {profesiones.length > 0 && (
+      <section class="tz-seccion" aria-labelledby="s-profesiones">
+        <Titulo id="s-profesiones" numero={guias.length > 0 ? "02" : "01"}>Las {profesiones.length} guías de profesiones</Titulo>
+        <p class="tz-medida" style="margin:0 0 var(--e-6)">Cómo empezar, rangos, ruta para subir y novedades de cada profesión. Redactadas desde páginas públicas, no probadas en el juego.</p>
+        <ul class="tz-lista-enlaces">
+          {profesiones.map((g) => (
+            <li>
+              <a href={`/mmo/wow-forever/guias/${g.id}`}>
+                <span class="tz-lista-enlaces-nombre">{g.data.profesion}</span>
+                <span class="tz-lista-enlaces-detalle">{g.data.tipo} · comprobada el {fechaLarga(g.data.comprobado)}</span>
+                <span class="tz-lista-enlaces-flecha" aria-hidden="true">›</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <div class="tz-acciones">
+          <a class="tz-boton tz-boton--tinta" href="/mmo/wow-forever/asesor/">Abrir el asesor: subasta, almacén y oro</a>
+        </div>
+      </section>
+    )}
+
+    {pendientes.length > 0 && (
+      <section class="tz-seccion" aria-labelledby="s-preparacion">
+        <Titulo id="s-preparacion">En preparación</Titulo>
+        <ul class="tz-wow-previsto tz-medida">
+          {pendientes.map((p) => <li>{p}</li>)}
+        </ul>
+      </section>
+    )}
+
+    <a class="tz-enlace-bloque" href="/mmo/wow-forever"><span>Volver a La Barbarie</span><span aria-hidden="true">›</span></a>
+  </div>
+</Layout>
