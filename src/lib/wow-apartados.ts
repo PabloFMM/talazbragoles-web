@@ -68,8 +68,8 @@ export const APARTADOS: Record<IdApartadoWow, ApartadoWow> = {
   "rol-en-azeroth": {
     id: "rol-en-azeroth",
     titulo: "Rol en Azeroth",
-    texto: "La historia de la Horda en corto, normas básicas para rolear en el juego e ideas para dar vida al personaje.",
-    previsto: ["La Horda en cinco minutos", "Normas de rol en el juego", "Ideas para tu personaje"],
+    texto: "La historia de la Horda en corto, de dónde viene cada clase de la hermandad, normas básicas para rolear en el juego e ideas para dar vida al personaje.",
+    previsto: [],
   },
   calendario: {
     id: "calendario",

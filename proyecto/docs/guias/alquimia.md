@@ -213,7 +213,7 @@ Comprobadas el 2026-11-14.
 - Wowhead en español, receta Poción de sanación menor — https://www.wowhead.com/forever/es/spell=1244431 — «Requiere Primeros auxilios (1)», materiales, instructores.
 - Wowhead en español, objeto Poción de curación menor — https://www.wowhead.com/forever/es/item=118/minor-healing-potion — nombre del objeto.
 - Wowhead en español, Pozo de maná — https://www.wowhead.com/forever/es/item=279956/mana-well — texto del objeto.
-- Wowhead en español, fichas emergentes de objetos, recetas y PNJ — https://nether.wowhead.com/forever/es/tooltip/ (spell, item, npc) — nombres en español de materiales, recetas e instructores; textos de rango 1–4; efecto de las pociones descoloridas.
+- Wowhead en español, fichas emergentes de objetos, recetas y PNJ — nether.wowhead.com, fichas emergentes de la versión Forever en español (spell, item, npc) — nombres en español de materiales, recetas e instructores; textos de rango 1–4; efecto de las pociones descoloridas.
 - Wowhead en español, fichas de PNJ y de Botánica — https://www.wowhead.com/forever/es/npc=1386 , npc=1937 , npc=248196 , npc=2391 , skill=182 — zonas en español; nombre «Botánica».
 - Zockify, Alquimia — https://www.zockify.com/forever/professions/alchemy/ — cambios, pociones descoloridas, encargos, sin especializaciones.
 - Zockify, subir Alquimia — https://www.zockify.com/forever/professions/alchemy/leveling/ — segunda ruta, coste 5 y 50 de plata, vendedores.
@@ -238,4 +238,3 @@ Comprobadas el 2026-11-14.
 - Blizzard, resumen del panel Deep Dive — https://worldofwarcraft.blizzard.com/en-us/news/24303313 — sistema de acampada y Laboratorio de alquimia; no habla de las pociones de sanación.
 - Warcraft Tavern, noticia de recetas nuevas — https://www.warcrafttavern.com/forever/news/new-alchemy-recipes-for-world-of-warcraft-forever/ — abierta; solo he usado que existe el certificado con título.
 
-No cargaron (404): https://www.icy-veins.com/wow-forever/alchemy-guide , https://www.warcrafttavern.com/forever/guides/alchemy-guide/ .

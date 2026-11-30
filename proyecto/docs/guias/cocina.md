@@ -256,9 +256,3 @@ Comprobadas el 2026-11-14. Abiertas y leídas:
 13. classicwowforever.com (en español; lleva un enlace de afiliado a una guía de pago) — https://classicwowforever.com/es/professions/cooking/ — costes, recetas iniciales, platos que piden horno, dudas sobre niveles.
 14. wow.gg (en español) — https://wow.gg/es/professions/forever/cooking — tabla de rangos, materiales de los objetos de campamento, nombres en español.
 
-No cargaron (no se ha usado nada de ellas):
-
-- https://www.wowhead.com/forever/guide/professions/cooking y su versión /es/ — error 404.
-- https://www.icy-veins.com/wow-forever/cooking-guide — error 404.
-- https://www.zockify.com/forever/professions/cooking/trainers/ — límite de peticiones.
-- https://www.wowhead.com/forever/es/profession-leveling-guides/cooking — límite de peticiones.

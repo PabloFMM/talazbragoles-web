@@ -183,7 +183,7 @@ Ayudas para subir la habilidad efectiva (la que cuenta al lanzar; no sirve para 
 - Si la Horda tiene acceso a Bendición de los Reyes en Forever (afecta al valor del Cuenco con pescado).
 - Vendedores de caña y cebos de la Horda: solo WP (dato de beta). Kilxx en Los Baldíos: solo CWF.
 - Nombres en español pendientes: Valley of Honor, Magic Quarter, Sen'jin Village, Bloodhoof Village, Brightwater Lake, Shadowprey Village, Revantusk Village, Dire Maul, Blackfathom Deeps, Felwood, Un'Goro Crater, Western Plaguelands, Eastern Plaguelands, Azshara, Moonglade, Burning Steppes, misión «Snapjaws, Mon!», «Blueprint: Fishing Hut», y los vendedores Shankys, Lizbeth Cromwell, Sewa Mistrunner, Zansoa, Wunna Darkmane y Martine Tramblay.
-- Páginas que no cargaron: las rutas sugeridas www.wowhead.com/forever/guide/professions/fishing y www.icy-veins.com/wow-forever/fishing-guide dan error 404 (se usaron las direcciones correctas de la lista de abajo). No se encontró la guía de subida de Pesca de Icy Veins que su resumen anuncia.
+- No se encontró la guía de subida de Pesca de Icy Veins que su resumen anuncia.
 
 ## Fuentes
 Todas abiertas y leídas el 2026-11-14.
