@@ -26,7 +26,8 @@ test("no hay enlaces internos rotos", () => {
       if (!existsSync(destino)) { rotos.push(`${archivo}: ${url}`); continue; }
       if (ancla && destino.endsWith(".html")) {
         const otro = readFileSync(destino, "utf-8");
-        if (!new RegExp(`\\sid="${ancla.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"`).test(otro)) rotos.push(`${archivo}: ${url} (falta el ancla)`);
+        const id = decodeURIComponent(ancla);
+        if (!new RegExp(`\\sid="${id.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"`).test(otro)) rotos.push(`${archivo}: ${url} (falta el ancla)`);
       }
     }
   }

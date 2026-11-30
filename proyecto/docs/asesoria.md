@@ -53,7 +53,7 @@ Formato: dato · fuente · fecha de comprobación. Última revisión: 2026-11-13
 ## Ayuda: comandos del chat (2026-11-15)
 - Lista de comandos de los archivos del cliente de Forever (build 1.60.1.70888): Zephras, https://zephras.com/forever/enUS/slash-command/ (178 comandos, 247 gestos). Estar en el cliente no garantiza que funcionen en los reinos.
 - En la web hay una selección (hablar, canales, hermandad, grupo y banda, social, utilidades). Se han dejado fuera los de sistemas de WoW actual (buscador de mazmorras y de bandas, combates de mascotas, modo edición, comentarista).
-- `/discord` y `/gf` están en el cliente; si funcionan: pendiente (Bind on Forever, artículo de hermandades).
+- `/discord` y `/gf` están en el cliente. `/discord` CONFIRMADO por Blizzard (es-es, «Mantén el contacto en World of Warcraft con Discord», news/24296228, leído el 2026-11-30): el maestro de hermandad puede enviar el chat de Discord a un canal `/discord` de la hermandad; se enlaza con J → Lista → Ajustes de hermandad → Control → Ajustes de Discord. `/gf`: pendiente.
 - Nombres en español: lista del foro europeo de Blizzard de 2006 (copia en bluetracker.gg). Sin comprobar en Forever.
 - Teclas Intro, / y R: Lore Forever, ajustes del chat (consultado el 2026-11-15).
 

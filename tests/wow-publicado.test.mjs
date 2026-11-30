@@ -87,6 +87,20 @@ test("los enlaces internos de la portada y de las guías llevan a páginas que e
   }
 });
 
+test("las anclas internas de las guías existen (glosario: un ancla por término)", () => {
+  const ids = (html) => new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
+  const glosario = ids(pagina("/mmo/wow-forever/empieza-aqui/glosario/"));
+  for (const termino of ["tanque", "sanador", "dps", "aggro", "pull", "add", "cc", "wipe", "buff-y-debuff", "se-liga-al-recogerlo", "se-liga-al-equiparlo", "tirada-de-botín"]) {
+    assert.ok(glosario.has(termino), `el glosario no tiene el ancla #${termino}`);
+  }
+  const rutas = ["/mmo/wow-forever/", ...guias().map((g) => `/mmo/wow-forever/${g.apartado}/${g.slug}/`)];
+  for (const r of rutas) {
+    for (const [, destino, ancla] of main(pagina(r)).matchAll(/href="(\/mmo\/[^"#?]*)#([^"]+)"/g)) {
+      assert.ok(ids(pagina(destino)).has(decodeURIComponent(ancla)), `${r} enlaza a ${destino}#${ancla}, ancla que no existe`);
+    }
+  }
+});
+
 test("la portada: asesor y «Empieza aquí» arriba, apartados sin guías «en preparación» y sin enlace", () => {
   const html = main(pagina("/mmo/wow-forever/"));
   const t = texto(html);
