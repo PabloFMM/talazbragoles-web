@@ -1,0 +1,159 @@
+---
+/**
+ * /mmo/wow-forever/<apartado>/<slug>/: una guía de WoW Forever (MMO 1/6, 2026-11-30).
+ * Migas · encabezado con fecha de comprobación · índice interno (apartados ## y sus ###;
+ * a la derecha desde 64rem, plegado encima del texto por debajo) · texto · vídeos
+ * (SOLO enlaces, nunca incrustados) · fuentes al pie · anterior/siguiente del apartado.
+ * Contenido en src/content/wow/<apartado>/<slug>.md; apartados en src/lib/wow-apartados.ts.
+ */
+import { render } from "astro:content";
+import Layout from "../../../../layouts/Layout.astro";
+import Encabezado from "../../../../components/sistema/Encabezado.astro";
+import Titulo from "../../../../components/sistema/Titulo.astro";
+import { getAllGuiasWow } from "../../../../lib/collections";
+import { fechaLarga } from "../../../../lib/formato";
+import { numeroSeccion } from "../../../../lib/nav";
+import { APARTADOS, hrefApartadoWow, hrefGuiaWow } from "../../../../lib/wow-apartados";
+
+export async function getStaticPaths() {
+  const guias = await getAllGuiasWow();
+  return guias.map((guia) => {
+    const hermanas = guias.filter((g) => g.data.apartado === guia.data.apartado);
+    const i = hermanas.indexOf(guia);
+    return {
+      params: { apartado: guia.data.apartado, slug: guia.data.slug },
+      props: { guia, anterior: hermanas[i - 1], siguiente: hermanas[i + 1], n: i + 1, total: hermanas.length },
+    };
+  });
+}
+
+const { guia, anterior, siguiente, n, total } = Astro.props;
+const d = guia.data;
+const apartado = APARTADOS[d.apartado];
+const { Content, headings } = await render(guia);
+const fecha = fechaLarga(d.comprobado);
+
+type Entrada = { slug: string; text: string; hijos: { slug: string; text: string }[] };
+const apartados: Entrada[] = [];
+let vistoH2 = false;
+headings.forEach((h) => {
+  const e: Entrada = { slug: h.slug, text: h.text, hijos: [] };
+  if (h.depth === 2) { vistoH2 = true; apartados.push(e); }
+  else if (h.depth === 3) (vistoH2 ? apartados[apartados.length - 1].hijos : apartados).push(e);
+});
+// Vídeos y fuentes también van al índice: están al pie de la página.
+if (d.videos.length > 0) apartados.push({ slug: "videos", text: "Vídeos", hijos: [] });
+apartados.push({ slug: "fuentes", text: "Fuentes", hijos: [] });
+const nApartados = apartados.reduce((s, e) => s + 1 + e.hijos.length, 0);
+const idioma = { es: "en castellano", en: "en inglés" } as const;
+const hrefApartado = hrefApartadoWow(d.apartado);
+---
+
+<Layout title={`${d.titulo} · ${apartado.titulo} · WoW Forever`} description={d.resumen}>
+  <div class="tz-pagina">
+    <Encabezado
+      migas={[
+        { texto: "MMO", href: "/mmo" },
+        { texto: "La Barbarie", href: "/mmo/wow-forever" },
+        { texto: apartado.titulo, href: hrefApartado.replace(/\/$/, "") },
+        { texto: d.titulo },
+      ]}
+      numero={numeroSeccion("/mmo")}
+      seccion={`${apartado.titulo} · guía ${n} de ${total}`}
+      titulo={d.titulo}
+      entradilla={d.resumen}
+    >
+      <p class="tz-recuento">
+        Fuentes repasadas el {fecha} · comprobado en el juego: {d.enJuego ? "sí" : "no"}
+      </p>
+    </Encabezado>
+
+    <div class="tz-seccion tz-guia-reticula">
+      <aside class="tz-guia-margen" aria-label="Índice de la guía">
+        <details class="tz-modulo-plegable">
+          <summary>Índice de esta guía <span class="tz-modulo-plegable-n">({nApartados} apartados)</span></summary>
+          <nav class="tz-indice-guia tz-modulo-indice" aria-label="Apartados de la guía">
+            <ol>
+              {apartados.map((e) => (
+                <li>
+                  <a href={`#${e.slug}`}><span>{e.text}</span></a>
+                  {e.hijos.length > 0 && <ul>{e.hijos.map((h) => <li><a href={`#${h.slug}`}><span>{h.text}</span></a></li>)}</ul>}
+                </li>
+              ))}
+            </ol>
+          </nav>
+        </details>
+        <nav class="tz-indice-guia tz-modulo-indice tz-modulo-indice--ancho" aria-label="Apartados de la guía">
+          <p class="tz-rotulo" style="margin:0">En esta guía</p>
+          <ol>
+            {apartados.map((e) => (
+              <li>
+                <a href={`#${e.slug}`}><span>{e.text}</span></a>
+                {e.hijos.length > 0 && <ul>{e.hijos.map((h) => <li><a href={`#${h.slug}`}><span>{h.text}</span></a></li>)}</ul>}
+              </li>
+            ))}
+          </ol>
+        </nav>
+        <div class="tz-nota" style="margin-top:var(--e-6)">
+          <p class="tz-rotulo">Cómo leer esta guía</p>
+          <p>Está hecha a partir de páginas públicas sobre WoW Forever, no de pruebas en el juego. Cada dato sale de las fuentes del pie. Lo que no se ha podido confirmar dice «pendiente».</p>
+        </div>
+      </aside>
+
+      <article class="tz-guia tz-prosa tz-contenedor tz-modulo-texto">
+        <Content />
+      </article>
+    </div>
+
+    {d.videos.length > 0 && (
+      <section class="tz-seccion" aria-labelledby="videos">
+        <Titulo id="videos">Vídeos</Titulo>
+        <p class="tz-medida" style="margin:0 0 var(--e-5)">Enlaces a YouTube: se abren allí, fuera de esta web.</p>
+        <ul class="tz-wow-videos">
+          {d.videos.map((v) => (
+            <li>
+              <a class="tz-enlace" href={v.url} rel="external">{v.titulo}</a>
+              <span class="tz-wow-videos-datos">{v.canal} · {idioma[v.idioma]} · {v.duracion} · {fechaLarga(v.fecha)} · muestra: {v.version}</span>
+              <span>{v.que}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <section class="tz-seccion" aria-labelledby="fuentes">
+      <Titulo id="fuentes">Fuentes</Titulo>
+      <ol class="tz-wow-fuentes">
+        {d.fuentes.map((f) => (
+          <li>
+            <a class="tz-enlace" href={f.url} rel="external">{f.titulo}</a>
+            {f.oficial && <span class="tz-wow-oficial"> · oficial</span>}
+            <span class="tz-wow-fuentes-que">{f.que} Consultada el {fechaLarga(f.consultado)}.</span>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <nav class="tz-modulo-paso" aria-label={`Guías de «${apartado.titulo}»`}>
+      <ul>
+        <li>
+          <a class="tz-modulo-paso-enlace" href={anterior ? hrefGuiaWow(anterior.data.apartado, anterior.data.slug) : hrefApartado} rel={anterior ? "prev" : undefined}>
+            <span class="tz-modulo-paso-rotulo"><span aria-hidden="true">‹ </span>Anterior</span>
+            <span class="tz-modulo-paso-titulo">{anterior ? anterior.data.titulo : apartado.titulo}</span>
+          </a>
+        </li>
+        <li>
+          <a class="tz-modulo-paso-enlace" href={siguiente ? hrefGuiaWow(siguiente.data.apartado, siguiente.data.slug) : hrefApartado} rel={siguiente ? "next" : undefined}>
+            <span class="tz-modulo-paso-rotulo">{siguiente ? "Siguiente" : `Fin de «${apartado.titulo}»`}<span aria-hidden="true"> ›</span></span>
+            <span class="tz-modulo-paso-titulo">{siguiente ? siguiente.data.titulo : "Volver al apartado"}</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="tz-acciones" style="margin-bottom:var(--aire)">
+      <a class="tz-boton" href="/mmo/wow-forever/"><span aria-hidden="true">‹</span> La Barbarie</a>
+      <a class="tz-boton" href="/mmo/wow-forever/asesor/">Abrir el asesor</a>
+    </div>
+  </div>
+</Layout>

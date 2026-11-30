@@ -12,6 +12,7 @@ Formato: dato · fuente · fecha de comprobación. Última revisión: 2026-11-13
 - Las tres piden nivel 60 · Blizzard, allthings.how · 2026-11-13.
 - Onyxia pide el Drakefire Amulet (cadena de misiones) · allthings.how · 2026-11-13.
 - Valoración del asesor: con nivel 12 el 2026-11-13, llegar a 60 el 9 de diciembre es muy difícil. Meta realista: mazmorras de 5 (falta un quinto jugador).
+- Nombres oficiales en castellano: Cavernas del Túmulo, Cima Hyjal, Guarida de Onyxia; amuleto Pirodraco. Reinicio semanal. Cadena de la Horda: «Sangre y truenos» (Dientegore, Kargath) · Blizzard es-es, artículo 24303009 · 2026-11-30. Publicado en `/mmo/wow-forever/mazmorras-y-bandas/bandas/`. Más datos del juego: `docs/mmo/fuentes-base.md`.
 
 ## Chamán
 - Mejora es la rama más cómoda para subir · Method, Warcraft Tavern, Mobalytics · 2026-11-13.

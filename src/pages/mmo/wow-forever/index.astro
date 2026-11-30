@@ -1,26 +1,33 @@
 ---
 /**
- * La Barbarie · WoW Forever. Página de entrada (sistema «Papel y tinta», tarjeta 3/5).
- * Los datos salen de docs/asesoria.md del proyecto (dato · fuente · fecha).
+ * La Barbarie · WoW Forever: portada de la sección (MMO 1/6, 2026-11-30).
+ * Orden (proyecto/docs/mmo/CONTEXTO-TARJETAS.md §1): arriba dos accesos grandes
+ * (el asesor y «Empieza aquí»); debajo un bloque por apartado con titular grande y
+ * enlaces anchos (si aún no tiene guías: «en preparación», sin enlace); al final,
+ * Calendario y La hermandad. Guías en la colección `wow` (src/content/wow/), apartados
+ * en src/lib/wow-apartados.ts. Las guías de profesiones (/guias/) y el asesor no cambian de ruta.
+ * Fuentes de los datos del juego: proyecto/docs/mmo/fuentes-base.md.
  */
 import Layout from "../../../layouts/Layout.astro";
 import Encabezado from "../../../components/sistema/Encabezado.astro";
 import Titulo from "../../../components/sistema/Titulo.astro";
 import Pendiente from "../../../components/sistema/Pendiente.astro";
-import { getAllGuides } from "../../../lib/collections";
+import { getAllGuides, getAllGuiasWow } from "../../../lib/collections";
 import { numeroSeccion } from "../../../lib/nav";
+import { dosCifras } from "../../../lib/formato";
+import { APARTADOS, hrefApartadoWow, hrefGuiaWow, type IdApartadoWow } from "../../../lib/wow-apartados";
 
-const guides = await getAllGuides();
+const profesiones = await getAllGuides();
+const guias = await getAllGuiasWow();
+const deApartado = (id: IdApartadoWow) => guias.filter((g) => g.data.apartado === id);
+const empieza = deApartado("empieza-aqui");
 
-const bandas = [
-  { banda: "Barrow Deeps", jugadores: "10", jefes: "8" },
-  { banda: "Hyjal Summit", jugadores: "20", jefes: "13" },
-  { banda: "Guarida de Onyxia", jugadores: "40", jefes: "1" },
-];
+// Bloques del centro, en el orden del encargo.
+const BLOQUES: IdApartadoWow[] = ["tu-personaje", "subir-de-nivel", "mazmorras-y-bandas", "profesiones-y-oro", "accesorios", "rol-en-azeroth"];
 
 // Mensajes para el chat del juego (cada uno ≤ 255 caracteres, límite del chat).
-// Los tres primeros, nuevos (2026-11-20, a partir del propósito dictado por PabloFM);
-// el resto, ya aprobados antes por él (catálogo en la skill talazbragoles-web).
+// Los tres primeros, nuevos (2026-11-20, a partir del propósito del grupo);
+// el resto, ya aprobados antes (catálogo en la skill talazbragoles-web).
 const mensajes = [
   "<La Barbarie> ¡Horda! Roleros mayorcitos con imaginación y buen rollo. Vamos con calma: más a disfrutar y a rolear que a grandes retos. ¡Susúrrame!",
   "¿Te gusta el rol y jugar sin prisas? <La Barbarie>, Horda de roleros con imaginación y buen rollo, te busca. ¡Susúrrame!",
@@ -33,7 +40,7 @@ const mensajes = [
 
 <Layout
   title="La Barbarie · WoW Forever"
-  description="Asesoría de la hermandad La Barbarie en World of Warcraft: Forever: guías de profesiones y asesor de comercio, con fuentes."
+  description="La Barbarie, hermandad de la Horda en World of Warcraft: Forever: el asesor, guías para empezar, subir de nivel, mazmorras, bandas y profesiones, con fuentes."
 >
   <div class="tz-pagina">
     <Encabezado
@@ -41,77 +48,96 @@ const mensajes = [
       numero={numeroSeccion("/mmo")}
       seccion="MMO · World of Warcraft: Forever"
       titulo="La Barbarie"
-      entradilla="Hermandad de la Horda, cuatro jugadores. Esta sección es su asesoría: qué hacer, qué comprar y cómo subir las profesiones."
+      entradilla="Hermandad de la Horda en WoW Forever. Aquí está lo que nos ayuda a jugar: el asesor, guías con sus fuentes y lo que sabemos de mazmorras y bandas."
     />
 
-    <section class="tz-seccion" aria-labelledby="s-asesor">
-      <Titulo id="s-asesor" numero="01">El asesor</Titulo>
-      <div class="tz-prosa">
-        <p>Herramienta para cada jugador: qué hago hoy, mi personaje, profesiones, almacén, oro, comercio en la subasta y diario.</p>
-        <p>Tus datos se guardan solo en tu navegador. Haz copia desde «Diario».</p>
-      </div>
-      <div class="tz-acciones" style="margin-top:var(--e-5)">
-        <a class="tz-boton tz-boton--tinta" href="/mmo/wow-forever/asesor/">Abrir el asesor</a>
-      </div>
-    </section>
+    <div class="tz-puertas tz-puertas--sin-imagen">
+      <section class="tz-puerta" aria-labelledby="s-asesor">
+        <p class="tz-puerta-rotulo">01</p>
+        <h2 id="s-asesor" class="tz-puerta-titulo">El asesor</h2>
+        <p class="tz-puerta-texto">La herramienta de cada jugador: qué hago hoy, mi personaje, profesiones, almacén, oro, la subasta y el diario. Tus datos se quedan en tu navegador.</p>
+        <ul class="tz-puerta-enlaces" role="list">
+          <li><a href="/mmo/wow-forever/asesor/"><span class="tz-puerta-nombre">Abrir el asesor<span class="tz-puerta-detalle">Haz copia de tus datos desde «Diario»</span></span><span aria-hidden="true">›</span></a></li>
+        </ul>
+      </section>
 
-    <section class="tz-seccion" aria-labelledby="s-guias">
-      <Titulo id="s-guias" numero="02">Guías de profesiones</Titulo>
-      <p class="tz-medida" style="margin:0 0 var(--e-6)">
-        Cómo empezar, rangos, ruta para subir y novedades. Redactadas desde páginas públicas, no probadas en el juego.
-      </p>
-      <ul class="tz-lista-enlaces">
-        {guides.map((g) => (
-          <li>
-            <a href={`/mmo/wow-forever/guias/${g.id}`}>
-              <span class="tz-lista-enlaces-nombre">{g.data.profesion}</span>
-              <span class="tz-lista-enlaces-detalle">{g.data.tipo}</span>
-              <span class="tz-lista-enlaces-flecha" aria-hidden="true">›</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-      <a class="tz-enlace-bloque" style="margin-top:var(--e-4)" href="/mmo/wow-forever/guias"><span>Todas las guías, con fecha de comprobación</span><span aria-hidden="true">›</span></a>
-    </section>
+      <section class="tz-puerta" aria-labelledby="s-empieza">
+        <p class="tz-puerta-rotulo">02</p>
+        <h2 id="s-empieza" class="tz-puerta-titulo">{APARTADOS["empieza-aqui"].titulo}</h2>
+        <p class="tz-puerta-texto">{APARTADOS["empieza-aqui"].texto}</p>
+        {empieza.length > 0 ? (
+          <ul class="tz-puerta-enlaces" role="list">
+            {empieza.map((g) => <li><a href={hrefGuiaWow(g.data.apartado, g.data.slug)}><span class="tz-puerta-nombre">{g.data.titulo}</span><span aria-hidden="true">›</span></a></li>)}
+            <li><a href={hrefApartadoWow("empieza-aqui")}><span class="tz-puerta-nombre">Todo «Empieza aquí»</span><span class="tz-puerta-cifra">{empieza.length}</span><span aria-hidden="true">›</span></a></li>
+          </ul>
+        ) : (
+          <div class="tz-wow-preparacion">
+            <p style="margin:0"><strong>En preparación.</strong> Llegará:</p>
+            <ul class="tz-wow-previsto">{APARTADOS["empieza-aqui"].previsto.map((p) => <li>{p}</li>)}</ul>
+          </div>
+        )}
+      </section>
+    </div>
 
-    <section class="tz-seccion" aria-labelledby="s-bandas">
-      <Titulo id="s-bandas" numero="03">Bandas del 9 de diciembre de 2026</Titulo>
-      <p class="tz-medida" style="margin:0 0 var(--e-5)">Banda: grupo grande de jugadores contra jefes. Abren tres y las tres piden nivel 60.</p>
-      <!-- Sin tz-contenedor a propósito: tres columnas cortas caben como tabla a 320 px -->
-      <div class="tz-medida tz-desplazable">
-        <table class="tz-tabla">
-          <thead>
-            <tr><th scope="col">Banda</th><th scope="col">Jugadores</th><th scope="col">Jefes</th></tr>
-          </thead>
-          <tbody>
-            {bandas.map((b) => (
-              <tr>
-                <td data-etiqueta="Banda">{b.banda}</td>
-                <td data-etiqueta="Jugadores">{b.jugadores}</td>
-                <td data-etiqueta="Jefes">{b.jefes}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <p class="tz-medida" style="margin:var(--e-5) 0 0">Onyxia pide el Drakefire Amulet, que se consigue con una cadena de misiones.</p>
-      <p class="tz-ref" style="margin:var(--e-3) 0 0">Fuentes: Blizzard, Method, RankedBoost, allthings.how. Comprobado el 13 de noviembre de 2026.</p>
-    </section>
+    <div class="tz-wow-bloques">
+      {BLOQUES.map((id, i) => {
+        const a = APARTADOS[id];
+        const lista = deApartado(id);
+        return (
+          <section class="tz-wow-bloque" aria-labelledby={`s-${id}`}>
+            <p class="tz-puerta-rotulo">{dosCifras(i + 3)}</p>
+            <h2 id={`s-${id}`} class="tz-puerta-titulo">{a.titulo}</h2>
+            <p class="tz-puerta-texto">{a.texto}</p>
+            {id === "profesiones-y-oro" ? (
+              <ul class="tz-puerta-enlaces" role="list">
+                {lista.map((g) => <li><a href={hrefGuiaWow(g.data.apartado, g.data.slug)}><span class="tz-puerta-nombre">{g.data.titulo}</span><span aria-hidden="true">›</span></a></li>)}
+                <li><a href={hrefApartadoWow(id)}><span class="tz-puerta-nombre">Guías de profesiones<span class="tz-puerta-detalle">Cómo empezar, rangos y ruta para subir</span></span><span class="tz-puerta-cifra">{profesiones.length}</span><span aria-hidden="true">›</span></a></li>
+                <li><a href="/mmo/wow-forever/asesor/"><span class="tz-puerta-nombre">La subasta y el oro, en el asesor<span class="tz-puerta-detalle">Precios de nuestras subidas de la subasta</span></span><span aria-hidden="true">›</span></a></li>
+              </ul>
+            ) : lista.length > 0 ? (
+              <>
+                <ul class="tz-puerta-enlaces" role="list">
+                  {lista.map((g) => <li><a href={hrefGuiaWow(g.data.apartado, g.data.slug)}><span class="tz-puerta-nombre">{g.data.titulo}</span><span aria-hidden="true">›</span></a></li>)}
+                  <li><a href={hrefApartadoWow(id)}><span class="tz-puerta-nombre">Todo «{a.titulo}»</span><span class="tz-puerta-cifra">{lista.length}</span><span aria-hidden="true">›</span></a></li>
+                </ul>
+                <p class="tz-wow-previsto" style="padding:0;margin-top:var(--e-4)"><strong>En preparación:</strong> {a.previsto.join(" · ")}.</p>
+              </>
+            ) : (
+              <div class="tz-wow-preparacion">
+                <p style="margin:0"><strong>En preparación.</strong> Llegará:</p>
+                <ul class="tz-wow-previsto">{a.previsto.map((p) => <li>{p}</li>)}</ul>
+                {id === "rol-en-azeroth" && <p style="margin:var(--e-4) 0 0">Mientras, el rol de mesa que jugamos está en la sección <a class="tz-enlace" href="/rol">Rol</a>.</p>}
+              </div>
+            )}
+          </section>
+        );
+      })}
+    </div>
 
-    <section class="tz-seccion" aria-labelledby="s-miembros">
-      <Titulo id="s-miembros" numero="04">Miembros</Titulo>
+    <section class="tz-seccion" aria-labelledby="s-calendario">
+      <Titulo id="s-calendario" numero="09">{APARTADOS.calendario.titulo}</Titulo>
       <dl class="tz-datos tz-datos--ancho tz-medida">
-        <div><dt>Fissel Kasteaya</dt><dd>Chamán orco, rama Mejora. Minería e Ingeniería.</dd></div>
-        <div><dt>Woldrik Wulf</dt><dd>Pícaro trol, rama Combate. Profesiones: <Pendiente /></dd></div>
-        <div><dt>Mortem Freeman</dt><dd>Datos: <Pendiente /></dd></div>
-        <div><dt>Towerbrünnen</dt><dd>Apellido y datos: <Pendiente /></dd></div>
+        <div><dt>9 de diciembre de 2026</dt><dd>Abren las tres primeras bandas, para nivel 60: <a class="tz-enlace" href={hrefGuiaWow("mazmorras-y-bandas", "bandas")}>las bandas del 9 de diciembre</a>.</dd></div>
+        <div><dt>Invierno 2026-27</dt><dd>Llega el modo Hardcore (muerte permanente). Sin fecha.</dd></div>
+        <div><dt>Primavera de 2027</dt><dd>Dos bandas nuevas (10 y 20 jugadores), dos mazmorras, una zona nueva con misiones y una cadena legendaria. Sin fecha.</dd></div>
+        <div><dt>Verano de 2027</dt><dd>Una banda clásica renovada, otra banda, dos mazmorras y cambios en profesiones y en el Legado. Sin fecha.</dd></div>
+        <div><dt>Quedadas de la hermandad</dt><dd><Pendiente /></dd></div>
       </dl>
-      <p class="tz-ref" style="margin:var(--e-3) 0 0">Datos dados por los jugadores el 13 de noviembre de 2026.</p>
+      <p class="tz-ref" style="margin:var(--e-3) 0 0">Fuentes: Blizzard (artículo de las bandas, 20 de octubre de 2026, y artículo del lanzamiento, 4 de noviembre de 2026) y su hoja de ruta, recogida por Icy Veins y Wowhead. Blizzard avisa de que lo que no tiene fecha puede cambiar. Comprobado el 30 de noviembre de 2026.</p>
     </section>
 
-    <section class="tz-seccion" aria-labelledby="s-recluta">
-      <Titulo id="s-recluta" numero="05">Únete a La Barbarie</Titulo>
-      <div class="tz-prosa">
+    <section class="tz-seccion" aria-labelledby="s-hermandad">
+      <Titulo id="s-hermandad" numero="10">La hermandad</Titulo>
+      <p class="tz-medida" style="margin:0 0 var(--e-5)">Somos cuatro y vamos por el nivel 23-25. Nos falta un quinto para las mazmorras de cinco jugadores.</p>
+      <dl class="tz-datos tz-datos--ancho tz-medida">
+        <div><dt>Fissel Kasteaya</dt><dd>Chamán orco. En grupo, sanador (rama Restauración). Minería e Ingeniería.</dd></div>
+        <div><dt>Woldrik Wulf</dt><dd>Pícaro trol, rama Combate. En grupo, daño. Profesiones: <Pendiente /></dd></div>
+        <div><dt>Mortem Freeman</dt><dd>Bruja no-muerta. En grupo, daño. Rama y profesiones: <Pendiente /></dd></div>
+        <div><dt>Towerbrünnen</dt><dd>Guerrero tauren. En grupo, tanque (rama Protección). Apellido y profesiones: <Pendiente /></dd></div>
+      </dl>
+      <p class="tz-ref" style="margin:var(--e-3) 0 0">Datos dados por los jugadores el 30 de noviembre de 2026.</p>
+
+      <div class="tz-prosa" style="margin-top:var(--e-8)">
         <h3>Nuestro propósito</h3>
         <p>Somos un grupo de roleros: gente que cree que, con imaginación y buen rollo, se puede pasar un rato estupendo. Nuestro propósito es que la imaginación esté más presente en todo lo que jugamos.</p>
         <p>Creemos que la imaginación y el juego van a importar cada vez más, y que se mezclarán cada vez más con la vida real, con las profesiones y con todo lo demás. WoW Forever ha sido la ocasión de compartir y reactivar esto en un juego que todos queremos. Además, nos gusta hacer y organizar otras actividades de rol: los MMO son una parte importante de los juegos de rol, y World of Warcraft es uno de los grandes. Las verás en la sección <a href="/rol">Rol</a>.</p>

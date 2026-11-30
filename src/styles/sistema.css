@@ -1653,4 +1653,26 @@
     h1, h2, h3 { break-after: avoid; }
     tr, .tz-ficha, .tz-documento-cara { break-inside: avoid; }
   }
+
+  /* --- 4.17 nonies WoW Forever: portada de La Barbarie, apartados y guías (MMO 1/6, 2026-11-30) ---
+     Portada: dos puertas sin imagen (asesor y «Empieza aquí», reutilizan .tz-puerta*),
+     después bloques por apartado con titular grande y enlaces anchos (o «en preparación»,
+     sin enlace). Guías: vídeos SOLO como enlaces y fuentes al pie. Solo tipografía. */
+  .tz-puertas--sin-imagen .tz-puerta { border-top: var(--f-medio) solid var(--tinta); }
+  .tz-puertas--sin-imagen .tz-puerta-rotulo { margin-top: var(--e-4); }
+  .tz-wow-bloques { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--e-8) var(--e-7); margin: 0 0 var(--e-9); }
+  @media (min-width: 64rem) { .tz-wow-bloques { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .tz-wow-bloque { display: flex; flex-direction: column; min-width: 0; border-top: var(--f-fino) solid var(--tinta); }
+  .tz-wow-bloque .tz-puerta-titulo { font-size: clamp(2.25rem, 1.5rem + 2.6vw, 3.25rem); }
+  .tz-wow-bloque .tz-puerta-texto { font-size: var(--t-1); }
+  .tz-wow-preparacion { margin: 0; padding: var(--e-4) 0; border-top: var(--f-medio) solid var(--tinta); border-bottom: var(--f-medio) solid var(--tinta); }
+  .tz-wow-preparacion strong { font-weight: var(--p-semi); }
+  .tz-wow-previsto { margin: var(--e-2) 0 0; padding-left: 1.25em; color: var(--tinta-2); }
+  .tz-wow-previsto li + li { margin-top: var(--e-1); }
+  .tz-wow-videos, .tz-wow-fuentes { margin: 0; padding-left: 1.5em; max-width: 46rem; }
+  .tz-wow-videos { list-style: square; }
+  .tz-wow-videos li, .tz-wow-fuentes li { margin-top: var(--e-4); overflow-wrap: break-word; }
+  .tz-wow-videos li > span, .tz-wow-fuentes-que { display: block; margin-top: var(--e-1); }
+  .tz-wow-videos-datos, .tz-wow-oficial { font-size: var(--t-0); color: var(--tinta-2); }
+  .tz-wow-fuentes-que { font-size: var(--t-0); color: var(--tinta-2); }
 }
