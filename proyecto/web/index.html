@@ -119,13 +119,27 @@ label{display:block;font-weight:600;margin:12px 0 4px}
 /* ============ Pestañas de La Barbarie ============ */
 .wow{background:transparent;color:var(--tinta);padding:0;margin:0 0 16px;border-top:2px solid var(--tinta);padding-top:24px}
 .wow>h2{margin-bottom:.4em}
-.wtabs{display:grid;grid-template-columns:repeat(auto-fill,minmax(8em,1fr));gap:0 16px;margin:24px 0 32px;
-  border-top:1px solid var(--tinta);padding:8px 0 0}
-.wtabs .btn{text-align:left;border:0;border-bottom:1px solid var(--filete);padding:9px 12px;margin:0}
+.wtabs{margin:16px 0 32px;border-top:1px solid var(--tinta);padding:8px 0 0}
+.wtabs-g{font-size:.89em;font-weight:600;letter-spacing:.1em;text-transform:uppercase;line-height:1.35;margin:12px 0 4px;color:var(--tinta)}
+body.fs-min .wtabs-g{font-size:1em}
+.wtabs-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(8em,100%),1fr));gap:0 16px}
+.wtabs .btn{text-align:left;border:0;border-bottom:1px solid var(--filete);padding:9px 12px;margin:0;min-width:0}
 .wtabs .btn:hover{background:transparent;color:var(--tinta);text-decoration:underline}
 .wtabs .btn.onS,.wtabs .btn.onS:hover{background:var(--tinta);color:var(--papel);text-decoration:none;border-bottom-color:var(--tinta)}
 .wpane{display:none}
 .wpane.on{display:block}
+/* «Estás viendo»: quién es el personaje de las pestañas personales. */
+.estas{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;border-top:2px solid var(--tinta);padding:12px 0 4px;margin:16px 0 0}
+.estas p{margin:0;min-width:0}
+/* «¿Quién eres?»: cuatro botones grandes, uno por personaje. */
+.quien-lista{display:grid;gap:16px;margin:16px 0 24px}
+@media(min-width:768px){.quien-lista{grid-template-columns:1fr 1fr}}
+.btn.quien-pj{display:block;width:100%;text-align:left;padding:16px 20px}
+.quien-nombre{display:block;font-family:var(--titular);font-weight:400;font-size:1.4em;line-height:1.2}
+.quien-det{display:block}
+.btn.quien-pj[aria-pressed="true"]{border-width:3px;padding:14px 18px}
+.ficha-datos{list-style:none;padding:0;margin:0 0 16px}
+.ficha-datos li{padding:8px 0;border-bottom:1px solid var(--filete)}
 
 /* ============ Marcas de estado: sin color, la palabra manda ============
    bien = filete continuo · aviso = filete discontinuo · mal = relleno de tinta */
@@ -324,99 +338,82 @@ li::marker{color:var(--tinta-2)}
     <p class="peq">Hermandad de la Horda, 4 jugadores. <strong>Banda</strong>: grupo grande de jugadores contra jefes. <strong>Mazmorra</strong>: grupo de 5. <strong>Subasta</strong>: el mercado del juego.</p>
     <p class="peq">Los precios no son en vivo: cada subida es una foto con fecha, subida a mano. Hay una subasta por región, ruleset y facción.</p>
 
-    <nav class="wtabs" aria-label="Pestañas de La Barbarie">
-      <button class="btn" id="wt-hoy" onclick="showTab('hoy')">Hoy</button>
-      <button class="btn" id="wt-pj" onclick="showTab('pj')">Mi chamán</button>
-      <button class="btn" id="wt-equipo" onclick="showTab('equipo')">Equipo</button>
-      <button class="btn" id="wt-prof" onclick="showTab('prof')">Profesiones</button>
-      <button class="btn" id="wt-almacen" onclick="showTab('almacen')">Almacén</button>
-      <button class="btn" id="wt-oro" onclick="showTab('oro')">Oro</button>
-      <button class="btn" id="wt-subasta" onclick="showTab('subasta')">Comercio</button>
-      <button class="btn" id="wt-diario" onclick="showTab('diario')">Diario</button>
-      <button class="btn" id="wt-hermandad" onclick="showTab('hermandad')">Hermandad</button>
-      <button class="btn" id="wt-tower" onclick="showTab('tower')">Tower</button>
-      <button class="btn" id="wt-mortem" onclick="showTab('mortem')">Mortem</button>
-      <button class="btn" id="wt-woldrik" onclick="showTab('woldrik')">Woldrik</button>
-      <button class="btn" id="wt-ayuda" onclick="showTab('ayuda')">Ayuda</button>
-      <button class="btn" id="wt-fuentes" onclick="showTab('wfuentes')">Fuentes</button>
+    <div class="estas" id="estas"></div>
+
+    <nav class="wtabs" aria-label="Pestañas del asesor">
+      <p class="wtabs-g" id="wtabs-g1">De <span id="wtabs-quien">tu personaje</span></p>
+      <div class="wtabs-l" role="group" aria-labelledby="wtabs-g1">
+        <button class="btn" id="wt-hoy" onclick="showTab('hoy')">Hoy</button>
+        <button class="btn" id="wt-pj" onclick="showTab('pj')">Personaje</button>
+        <button class="btn" id="wt-equipo" onclick="showTab('equipo')">Equipo</button>
+        <button class="btn" id="wt-prof" onclick="showTab('prof')">Profesiones</button>
+        <button class="btn" id="wt-almacen" onclick="showTab('almacen')">Almacén</button>
+        <button class="btn" id="wt-oro" onclick="showTab('oro')">Oro</button>
+        <button class="btn" id="wt-diario" onclick="showTab('diario')">Diario</button>
+      </div>
+      <p class="wtabs-g" id="wtabs-g2">Para toda la hermandad</p>
+      <div class="wtabs-l" role="group" aria-labelledby="wtabs-g2">
+        <button class="btn" id="wt-subasta" onclick="showTab('subasta')">Comercio</button>
+        <button class="btn" id="wt-hermandad" onclick="showTab('hermandad')">Hermandad</button>
+        <button class="btn" id="wt-ayuda" onclick="showTab('ayuda')">Ayuda</button>
+        <button class="btn" id="wt-fuentes" onclick="showTab('wfuentes')">Fuentes</button>
+      </div>
     </nav>
+
+    <!-- ==== ¿QUIÉN ERES? ==== -->
+    <div class="wpane" id="wp-quien">
+      <h3>¿Quién eres?</h3>
+      <p>Elige tu personaje. Las pestañas Hoy, Personaje, Equipo, Profesiones, Almacén, Oro y Diario pasarán a ser las suyas, y son iguales para los cuatro. Comercio, Hermandad, Ayuda y Fuentes son de todos.</p>
+      <div class="quien-lista" id="quien-lista"></div>
+      <p class="peq">La elección y todo lo que apuntes se guardan solo en este navegador. Puedes cambiar de personaje cuando quieras con «Cambiar de personaje», arriba.</p>
+      <p><button class="btn" onclick="irComo()">Cómo funciona el asesor</button></p>
+    </div>
 
     <!-- ==== HOY ==== -->
     <div class="wpane" id="wp-hoy">
       <div class="asesor">
-        <p class="titulo">¿Qué hago ahora?</p>
+        <p class="titulo">¿Qué hago ahora? · <span class="pj-nombre"></span></p>
         <div id="hoy-lista"></div>
       </div>
-      <p class="fuente">Cada tarjeta lleva su fuente. Datos comprobados el 2026-11-13 salvo aviso.</p>
+      <p class="fuente">Cada tarjeta lleva su fuente y su fecha.</p>
     </div>
 
-    <!-- ==== PJ ==== -->
+    <!-- ==== PERSONAJE ==== -->
     <div class="wpane" id="wp-pj">
       <div class="card remaches">
-        <h3>Ficha de Fissel Kasteaya</h3>
-        <p class="peq">En Forever no hay reinos: el personaje se identifica por nombre y apellido.</p>
+        <h3>Ficha de <span class="pj-nombre"></span></h3>
+        <ul class="ficha-datos" id="pj-datos"></ul>
         <div class="grid g2">
-          <div><label for="f-nombre">Nombre</label><input id="f-nombre" onchange="pjSave()"></div>
           <div><label for="f-nivel">Nivel</label><input id="f-nivel" type="number" min="1" max="60" onchange="pjSave()"></div>
-          <div><label for="f-raza">Raza</label><select id="f-raza" onchange="pjSave()"></select></div>
-          <div><label for="f-rama">Rama</label><input id="f-rama" onchange="pjSave()"></div>
+          <div><label for="f-rama">Rama (especialización)</label><input id="f-rama" onchange="pjSave()"></div>
         </div>
-        <p class="peq">Rama: especialización del personaje. «Mejora» es la rama más cómoda para subir niveles. Fuente: Method, Warcraft Tavern, Mobalytics · 2026-11-13.</p>
-      </div>
-
-      <div class="asesor">
-        <p class="titulo">Consejo del asesor: rotación básica</p>
-        <p><strong>Choque de llamas</strong> (hechizo que quema al enemigo) y reaplicarlo justo al acabar su efecto.</p>
-        <p class="fuente">Method · 2026-11-13.</p>
-      </div>
-
-      <div class="asesor">
-        <p class="titulo">Consejo del asesor: lo que más acelera</p>
-        <p>Mejorar el arma es lo que más acelera la subida de un chamán Mejora.</p>
-        <p class="fuente">Mobalytics · 2026-11-13.</p>
+        <p class="peq" id="pj-nivel-fecha"></p>
+        <label for="f-necesita">Qué necesita</label><textarea id="f-necesita" onchange="pjSave()"></textarea>
+        <label for="f-dar">Qué le podemos dar</label><textarea id="f-dar" onchange="pjSave()"></textarea>
+        <p class="peq">En Forever no hay reinos: el personaje se identifica por nombre y apellido. Nombre, clase, raza y papel son datos del grupo (2026-11-30).</p>
       </div>
 
       <div class="card">
-        <h3>Hitos por nivel</h3>
-        <p class="peq">Niveles donde se aprende algo importante: 12, 16, 18, 20, 30, 32, 40.</p>
-        <p class="pill pill-warn">Aviso: fuente Warcraft Tavern, versión anterior de la guía. Sin volver a comprobar uno a uno.</p>
+        <h3>Compartir mi ficha</h3>
+        <p>Copia tu ficha (nivel, rama, profesiones y equipo) y pégala en el chat del grupo. Quien la pegue en su pestaña Hermandad verá tus datos en su navegador.</p>
+        <p><button class="btn" onclick="copiarFicha()">Copiar mi ficha</button></p>
+        <label for="ficha-salida">Tu ficha en texto</label>
+        <textarea id="ficha-salida" readonly></textarea>
+        <p class="estado" id="ficha-msg" role="status"></p>
+        <p class="peq">No incluye el almacén, el oro ni el diario.</p>
       </div>
 
-      <div class="card">
-        <h3>Armadura</h3>
-        <p>Cuero hasta el nivel 40; malla desde el 40.</p>
-        <p class="fuente">Mobalytics (Tiqqle) · 2026-11-13.</p>
-      </div>
-
-      <div class="card">
-        <h3>Habilidades nuevas de Forever</h3>
-        <ul>
-          <li>Rage of the Farseer</li>
-          <li>Call of the Elements</li>
-          <li>Totemic Projection</li>
-        </ul>
-        <p class="fuente">WoWTBC.gg · 2026-11-13. Nombres en el cliente español: pendientes de comprobar.</p>
-      </div>
-
-      <div class="card">
-        <h3>Equipo puesto por hueco</h3>
-        <p class="peq">Hueco: cada posición de equipo (arma, cabeza, pechera…). Apunta lo que llevas.</p>
-        <div id="pj-huecos"></div>
-      </div>
+      <div id="pj-clase"></div>
     </div>
 
     <!-- ==== EQUIPO ==== -->
     <div class="wpane" id="wp-equipo">
-      <div class="asesor">
-        <p class="titulo">¿Qué equipo busco?</p>
-        <p>Sufijos buenos para chamán Mejora: <strong>del gorila</strong> (Fuerza + Intelecto), <strong>de fuerza</strong>, <strong>del jabalí</strong> (Fuerza + Espíritu), <strong>del oso</strong> (Fuerza + Aguante), <strong>del tigre</strong> (Fuerza + Agilidad), <strong>de poder</strong> (poder de ataque).</p>
-        <p>Nivel que pide el objeto: entre tu nivel − 4 y tu nivel + 1.</p>
-        <p class="fuente">Tabla propia del asesor sobre sufijos de Classic · 2026-11-13.</p>
-      </div>
       <div class="card">
-        <h3>Aviso fijo</h3>
-        <p class="peq">La exportación de la subasta no dice el tipo de armadura. Comprueba que sea cuero o tela (malla desde el nivel 40). Las series «de soldado», «de cadete», «de asaltante» y «de infantería» suelen ser malla.</p>
+        <h3>Lo que lleva puesto <span class="pj-nombre"></span></h3>
+        <p class="peq">Hueco: cada posición de equipo (arma, cabeza, pechera…). Apunta lo que llevas.</p>
+        <div id="pj-huecos"></div>
       </div>
+      <div id="equipo-clase"></div>
       <div class="card">
         <h3>Compras de subasta según la última subida</h3>
         <div id="equipo-compras"></div>
@@ -429,9 +426,9 @@ li::marker{color:var(--tinta-2)}
     <!-- ==== PROF ==== -->
     <div class="wpane" id="wp-prof">
       <div class="card remaches">
-        <h3>Profesiones: habilidad contra objetivo</h3>
+        <h3>Profesiones de <span class="pj-nombre"></span></h3>
         <div id="prof-lista"></div>
-        <p class="peq">Objetivos de habilidad por nivel: tabla propia del asesor sobre rangos de Classic. Sin confirmar en Forever: pendiente de traspasar los números.</p>
+        <p class="peq">Habilidad de 0 a 300. Objetivos de habilidad por nivel: tabla propia del asesor sobre rangos de Classic. Sin confirmar en Forever: pendiente de traspasar los números.</p>
       </div>
       <div class="card">
         <h3>Guías de profesiones</h3>
@@ -467,8 +464,8 @@ li::marker{color:var(--tinta-2)}
     <!-- ==== ALMACEN ==== -->
     <div class="wpane" id="wp-almacen">
       <div class="card">
-        <h3>¿Qué guardo y qué vendo?</h3>
-        <p class="peq">Almacén: lo que tienes en las bolsas y el banco. Apunta cantidades.</p>
+        <h3>Almacén de <span class="pj-nombre"></span></h3>
+        <p class="peq">Lo que tienes en las bolsas y el banco. Apunta cantidades: el asesor calcula cuánto vale en la subasta.</p>
         <div id="alm-lista"></div>
         <div class="grid g2">
           <div><label for="alm-nuevo">Material nuevo (nombre del cliente en español)</label><input id="alm-nuevo"></div>
@@ -483,7 +480,7 @@ li::marker{color:var(--tinta-2)}
       </div>
       <div class="asesor">
         <p class="titulo">¿Qué vendo ahora?</p>
-        <p>Con la subida del 2026-11-13 08:16 no conviene fabricar para vender: fundir cobre, fundir estaño, contacto de plata, vendas de lino, cocinar pececito luminoso.</p>
+        <p>Con la subida del 2026-11-13 08:16 no convenía fabricar para vender: fundir cobre, fundir estaño, contacto de plata, vendas de lino, cocinar pececito luminoso (recetas de Minería, Ingeniería, Primeros auxilios y Cocina). Lo de hoy, con tus profesiones: «¿Vendo el material o lo trabajo?» en Comercio.</p>
         <p class="peq">Materiales que no conviene trabajar: véndelos tal cual, o guárdalos para tus propias recetas.</p>
         <p class="fuente">Cálculo sobre la subida del 2026-11-13 08:16 · comercio.md.</p>
       </div>
@@ -506,7 +503,7 @@ li::marker{color:var(--tinta-2)}
         <p class="fuente">EpicCarry · 2026-11-13.</p>
       </div>
       <div class="card">
-        <h3>Registro de oro</h3>
+        <h3>Registro de oro de <span class="pj-nombre"></span></h3>
         <p class="peq">Apunta cuánta plata tienes en total cada día (100 de plata = 1 de oro).</p>
         <div class="grid g2">
           <div><label for="oro-f">Fecha</label><input id="oro-f" type="date"></div>
@@ -543,6 +540,7 @@ li::marker{color:var(--tinta-2)}
 
       <div class="card">
         <h3>¿En qué invierto ahora?</h3>
+        <p class="peq" id="plan-quien"></p>
         <p><button class="btn" onclick="planHacer()">Calcular plan con <span id="plan-pres"></span></button></p>
         <div id="plan-salida"></div>
       </div>
@@ -571,7 +569,7 @@ li::marker{color:var(--tinta-2)}
           <div><label for="cambios-q">Filtrar por nombre</label><input id="cambios-q" oninput="CAMB.todo=false;renderCambios()"></div>
         </div>
         <div id="cambios-salida"></div>
-        <p class="peq">«Lo que te importa»: materiales y resultados de tus recetas, tu almacén y tu libro. Solo objetos con 20 o más a la venta en las dos subidas y cambios del 15 % o más. Se compara el precio más bajo de cada subida: con dos subidas no se sabe si el cambio durará.</p>
+        <p class="peq">«Lo que te importa»: materiales y resultados de las recetas, el almacén del personaje elegido y tu libro. Solo objetos con 20 o más a la venta en las dos subidas y cambios del 15 % o más. Se compara el precio más bajo de cada subida: con dos subidas no se sabe si el cambio durará.</p>
       </div>
 
       <div class="card">
@@ -607,7 +605,7 @@ li::marker{color:var(--tinta-2)}
       </div>
 
       <div class="card">
-        <h3>Compras que te sirven a tu nivel</h3>
+        <h3>Compras que le sirven a tu personaje</h3>
         <div id="compras-nivel"></div>
       </div>
 
@@ -648,7 +646,7 @@ li::marker{color:var(--tinta-2)}
     <!-- ==== DIARIO ==== -->
     <div class="wpane" id="wp-diario">
       <div class="card">
-        <h3>Diario</h3>
+        <h3>Diario de <span class="pj-nombre"></span></h3>
         <div class="grid g2">
           <div><label for="di-f">Fecha</label><input id="di-f" type="date"></div>
           <div><label for="di-nv">Nivel</label><input id="di-nv" type="number" min="1" max="60"></div>
@@ -659,8 +657,79 @@ li::marker{color:var(--tinta-2)}
         <p><button class="btn" onclick="diarioAdd()">Apuntar en el diario</button></p>
         <div id="diario-lista"></div>
       </div>
+    </div>
+
+    <!-- ==== HERMANDAD ==== -->
+    <div class="wpane" id="wp-hermandad">
       <div class="card">
-        <h3>Copia de seguridad</h3>
+        <h3>Los cuatro de La Barbarie</h3>
+        <div id="her-resumen"></div>
+        <p class="pend"><strong>Esta lista sale de lo apuntado en ESTE navegador.</strong> Cada uno apunta lo suyo en el suyo, y aquí no llega solo. Para ver aquí los datos de un compañero, pídele que pulse «Copiar mi ficha» (pestaña Personaje) y pega su texto abajo.</p>
+        <p><strong>Dato del grupo (2026-11-30)</strong>: los cuatro van por el nivel 23-25. Es lo que dijeron los jugadores ese día; el nivel exacto de cada uno, en su ficha.</p>
+      </div>
+      <div class="card">
+        <h3>Pegar ficha de un compañero</h3>
+        <label for="pegar-ficha">Pega aquí el texto que te ha pasado</label>
+        <textarea id="pegar-ficha"></textarea>
+        <p><button class="btn" onclick="pegarFichaPrevia(this)">Cargar su ficha</button></p>
+        <p class="estado" id="pegar-msg" role="status"></p>
+        <p class="peq">Solo cambia la ficha de ese personaje (nivel, rama, profesiones y equipo). Su almacén, su oro y su diario no viajan. Pide confirmación antes de sustituir.</p>
+      </div>
+      <div class="card">
+        <h3>Miembros</h3>
+        <ul>
+          <li><strong>Fissel Kasteaya</strong>: chamán orco. En grupo, sanador (rama Restauración).</li>
+          <li><strong>Woldrik Wulf</strong>: pícaro trol, rama Combate. En grupo, daño.</li>
+          <li><strong>Mortem Freeman</strong>: bruja no-muerta. En grupo, daño. Rama: pendiente.</li>
+          <li><strong>Towerbrünnen Hightower</strong>: guerrero tauren. En grupo, tanque (rama Protección).</li>
+        </ul>
+        <p class="peq">Datos de los jugadores, 2026-11-30. Somos 4: para las mazmorras de 5 falta un quinto.</p>
+      </div>
+      <div class="card remaches">
+        <h3>Bandas del 2026-12-09</h3>
+        <p class="peq">Abren tres bandas. Las tres piden nivel 60.</p>
+        <div class="tscroll">
+          <table>
+            <thead><tr><th>Banda</th><th>Jugadores</th><th>Jefes</th></tr></thead>
+            <tbody>
+              <tr><td>Cavernas del Túmulo</td><td>10</td><td>8</td></tr>
+              <tr><td>Cima Hyjal</td><td>20</td><td>13</td></tr>
+              <tr><td>Guarida de Onyxia</td><td>40</td><td>1</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="peq">Onyxia pide el amuleto Pirodraco (cadena de misiones; basta llevarlo en la bolsa). Fuente: Blizzard, «Resumen de las bandas de World of Warcraft: Forever» (es-es) · 2026-11-30. Guía completa: <a href="/mmo/wow-forever/mazmorras-y-bandas/bandas/">Las bandas del 9 de diciembre</a>.</p>
+        <div class="asesor">
+          <p class="titulo">Valoración del asesor</p>
+          <p id="her-cuenta"></p>
+          <p class="fuente">Valoración propia sobre datos de Blizzard, Method, RankedBoost · 2026-11-13; nivel del grupo: dato de los jugadores, 2026-11-30.</p>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Tablón de la hermandad</h3>
+        <label for="tablon">Avisos para el grupo</label>
+        <textarea id="tablon" onchange="tablonSave()"></textarea>
+        <p class="peq">Se guarda solo en este navegador.</p>
+      </div>
+    </div>
+
+    <!-- ==== AYUDA ==== -->
+    <div class="wpane" id="wp-ayuda">
+      <div class="card aviso" id="como-funciona" tabindex="-1">
+        <h3>Cómo funciona el asesor</h3>
+        <ul>
+          <li><strong>Primero, «¿Quién eres?»</strong>: eliges tu personaje (Fissel, Woldrik, Mortem o Towerbrünnen). Arriba pone siempre «Estás viendo: …»; con «Cambiar de personaje» eliges otro.</li>
+          <li><strong>Pestañas de tu personaje</strong>, iguales para los cuatro: <strong>Hoy</strong> (qué hacer ahora), <strong>Personaje</strong> (nivel, rama y consejos de tu clase), <strong>Equipo</strong> (lo que llevas y qué buscar), <strong>Profesiones</strong>, <strong>Almacén</strong> (bolsas y banco, con su valor), <strong>Oro</strong> (plata ahorrada y meta de la montura) y <strong>Diario</strong>.</li>
+          <li><strong>Pestañas de todos</strong>: <strong>Comercio</strong> (precios de la subasta; el plan de inversión usa las profesiones del personaje elegido), <strong>Hermandad</strong> (los cuatro, bandas y tablón), <strong>Ayuda</strong> y <strong>Fuentes</strong>.</li>
+          <li><strong>Dónde se guardan los datos</strong>: solo en este navegador, en este aparato. No hay servidor: en otro móvil u ordenador el asesor sale vacío, y si borras los datos del navegador se pierden.</li>
+          <li><strong>Copia</strong>: aquí debajo, «Descargar copia (archivo)». Para pasar tus datos a otro aparato, carga ese archivo allí y pulsa «Importar».</li>
+          <li><strong>Compartir con el grupo</strong>: en Personaje, «Copiar mi ficha» y la pegas en el chat; tu compañero la pega en su Hermandad, en «Pegar ficha de un compañero».</li>
+          <li><strong>Si usabas el asesor antes del 30 de noviembre de 2026</strong>: no se ha perdido nada. Lo de las pestañas de entonces (Hoy, «Mi chamán», Almacén, Oro y Diario) está en la ficha de Fissel Kasteaya, y lo de las pestañas Tower, Mortem y Woldrik, en la ficha de cada uno.</li>
+        </ul>
+        <p><button class="btn" onclick="showTab('quien')">Ir a «¿Quién eres?»</button></p>
+      </div>
+      <div class="card">
+        <h3>Copia de seguridad (los cuatro personajes y todo lo apuntado)</h3>
         <p><button class="btn" onclick="exportar()">Exportar copia (JSON)</button>
            <button class="btn" onclick="descargar()">Descargar copia (archivo)</button></p>
         <label for="ex-salida">Tu copia: guárdala donde quieras</label>
@@ -675,68 +744,6 @@ li::marker{color:var(--tinta-2)}
         <p class="estado" id="im-msg" role="status"></p>
         <p class="peq">La importación sustituye todos los datos de este navegador tras confirmación.</p>
       </div>
-    </div>
-
-    <!-- ==== HERMANDAD ==== -->
-    <div class="wpane" id="wp-hermandad">
-      <div class="card remaches">
-        <h3>Bandas del 2026-12-09</h3>
-        <p class="peq">Abren tres bandas. Las tres piden nivel 60.</p>
-        <div class="tscroll">
-          <table>
-            <thead><tr><th>Banda</th><th>Jugadores</th><th>Jefes</th></tr></thead>
-            <tbody>
-              <tr><td>Barrow Deeps</td><td>10</td><td>8</td></tr>
-              <tr><td>Hyjal Summit</td><td>20</td><td>13</td></tr>
-              <tr><td>Guarida de Onyxia</td><td>40</td><td>1</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="peq">Onyxia pide el Drakefire Amulet (cadena de misiones). Fuente: allthings.how · 2026-11-13.</p>
-        <div class="asesor">
-          <p class="titulo">Valoración del asesor</p>
-          <p id="her-cuenta"></p>
-          <p class="fuente">Valoración propia sobre datos de Blizzard, Method, RankedBoost · 2026-11-13.</p>
-        </div>
-      </div>
-      <div class="card">
-        <h3>Miembros</h3>
-        <ul>
-          <li><strong>Fissel Kasteaya</strong>: chamán orco. En grupo, sanador (rama Restauración). Minería e Ingeniería. Dueño de esta web.</li>
-          <li><strong>Woldrik Wulf</strong>: pícaro trol, rama Combate. En grupo, daño. Profesiones: pendiente.</li>
-          <li><strong>Mortem Freeman</strong>: bruja no-muerta. En grupo, daño. Rama y profesiones: pendientes.</li>
-          <li><strong>Towerbrünnen</strong>: guerrero tauren. En grupo, tanque (rama Protección). Apellido y profesiones: pendientes.</li>
-        </ul>
-        <p class="peq">Todos van por el nivel 23-25 (datos de los jugadores, 2026-11-30). Para subir de nivel en solitario, las guías recomiendan al chamán la rama Mejora (Method, Warcraft Tavern, Mobalytics · 2026-11-13): ver la pestaña «Mi chamán».</p>
-        <div id="her-resumen"></div>
-        <p class="peq">Detallado en la pestaña de cada compañero. La tabla sale de lo que hay apuntado en este navegador.</p>
-      </div>
-      <div class="card">
-        <h3>Tablón de la hermandad</h3>
-        <textarea id="tablon" onchange="tablonSave()" placeholder="Avisos para la banda…"></textarea>
-        <p class="peq">Se guarda solo en este navegador.</p>
-      </div>
-    </div>
-
-    <!-- ==== COMPAÑEROS ==== -->
-    <div class="wpane" id="wp-tower">
-      <h3>Towerbrünnen <span class="pill pill-warn">pendiente</span></h3>
-      <p class="peq">Apellido y datos pendientes. Rellena lo que sepas; lo demás queda vacío.</p>
-      <div id="ficha-tower"></div>
-    </div>
-    <div class="wpane" id="wp-mortem">
-      <h3>Mortem Freeman <span class="pill pill-warn">pendiente</span></h3>
-      <p class="peq">Datos pendientes. Rellena lo que sepas; lo demás queda vacío.</p>
-      <div id="ficha-mortem"></div>
-    </div>
-    <div class="wpane" id="wp-woldrik">
-      <h3>Woldrik Wulf</h3>
-      <p class="peq">Pícaro trol, nivel 9, rama Combate. Equipo pobre y muere mucho: el consejo prioritario es mejorar el arma y la armadura de cuero o tela.</p>
-      <div id="ficha-woldrik"></div>
-    </div>
-
-    <!-- ==== AYUDA ==== -->
-    <div class="wpane" id="wp-ayuda">
       <h3>Ayuda: comandos del chat</h3>
       <p>Pulsa <strong>Intro</strong> para escribir y empieza con <strong>/</strong> para dar un comando. Con <strong>R</strong> respondes al último susurro. Donde pone <em>Nombre</em> va el nombre del personaje; donde pone <em>texto</em>, lo que quieras decir.</p>
       <p class="peq">Lista de comandos sacada de los archivos del juego de Forever (build 1.60.1.70888, Zephras, consultado el 2026-11-15). Que un comando esté en el cliente no garantiza que funcione en los reinos: los dudosos llevan «pendiente». Se han dejado fuera los de sistemas de WoW actual (mazmorras automáticas, combates de mascotas, modo edición…).</p>
@@ -754,7 +761,7 @@ li::marker{color:var(--tinta-2)}
           <li><span class="cmd">/rw</span> — Aviso de banda (sale en el centro de la pantalla).</li>
           <li><span class="cmd">/e</span> <em>texto</em> — Escribir una acción libre: «Fissel afila el hacha».<br><span class="cmdx">también <span class="cmd">/em</span> <span class="cmd">/emote</span> <span class="cmd">/me</span> · en español* <span class="cmd">/emocion</span> <span class="cmd">/yo</span></span></li>
           <li><span class="cmd">/1</span>, <span class="cmd">/2</span>… y el texto: Hablar en el canal con ese número.</li>
-          <li><span class="cmd">/discord</span> <em>texto</em> — Escribir en el canal de Discord enlazado a la hermandad. Solo si la hermandad lo enlaza y Blizzard lo tiene activo: pendiente.</li>
+          <li><span class="cmd">/discord</span> <em>texto</em> — Escribir en el canal de Discord enlazado a la hermandad. Existe en Forever (Blizzard, «Mantén el contacto en World of Warcraft con Discord», es-es, leído el 2026-11-30); hace falta que la hermandad lo enlace (tecla J → Lista → Ajustes de hermandad → Control → Ajustes de Discord).</li>
         </ul>
       </div>
       <div class="card">
@@ -963,10 +970,19 @@ window.addEventListener('unhandledrejection',function(e){ errorInesperado('Prome
 
 /* ============ Estado ============ */
 var KEY='wowf-chaman-v1';
-var RAZAS=['Orco','Tauren','Trol','Skyborne','Enano'];
+var RAZAS=['Orco','Tauren','Trol','Cielonato (Skyborne)','Enano','No-muerto']; /* índices fijos: solo se añade al final */
+/* Los cuatro de La Barbarie. Nombre, clase, raza, papel y rama: datos de los jugadores (2026-11-30), fijos.
+   Cada uno tiene su ficha en S.fichas[clave]; las pestañas personales muestran la de S.yo. */
+var PJS={
+ fissel:{n:'Fissel Kasteaya',corto:'Fissel',clase:'chaman',claseTxt:'Chamán',raza:'orco',papel:'sanador',rama:'Restauración'},
+ woldrik:{n:'Woldrik Wulf',corto:'Woldrik',clase:'picaro',claseTxt:'Pícaro',raza:'trol',papel:'daño',rama:'Combate'},
+ mortem:{n:'Mortem Freeman',corto:'Mortem',clase:'brujo',claseTxt:'Bruja',raza:'no-muerta',papel:'daño',rama:''},
+ tower:{n:'Towerbrünnen Hightower',corto:'Towerbrünnen',clase:'guerrero',claseTxt:'Guerrero',raza:'tauren',papel:'tanque',rama:'Protección'}
+};
+var PJ_ORDEN=['fissel','woldrik','mortem','tower'];
+var PROF_PRINC=['Alquimia','Desuello','Encantamiento','Herboristería','Herrería','Ingeniería','Minería','Peletería','Sastrería'];
 var CLASES=['(sin saber)','Chamán','Pícaro','Guerrero','Mago','Brujo','Sacerdote','Druida','Cazador'];
 var HUECOS=['Arma','Cabeza','Hombreras','Capa','Pechera','Brazales','Guantes','Cinturón','Piernas','Botas'];
-var PROFKEYS=['Minería','Ingeniería','Primeros aux.','Cocina','Pesca'];
 /* Recetas: nombre, materiales [[nombre,cant]], resultado, cantidad, profesión, habilidad que pide */
 var RECETAS=[
  {n:'Fundir cobre',m:[['Mineral de cobre',1]],r:'Lingote de cobre',c:1,p:'Minería',s:1},
@@ -1070,9 +1086,62 @@ function avisoDatos(){
 }
 
 function compiDef(nom){return {nombre:nom||'',clase:0,raza:0,nivel:0,rama:'',p1:'',s1:0,p2:'',s2:0,pa:0,coc:0,pes:0,img:'',necesita:'',dar:'',huecos:{},eq:{}};}
+/* Ficha de un personaje: la misma forma para los cuatro (desde el 2026-11-30).
+   nivelF: fecha en que se apuntó el nivel. origen: '' = apuntado aquí; si no, de dónde vino (ficha pegada). */
+function fichaDef(k){
+ var f={rama:PJS[k].rama,nivel:0,nivelF:'',p1:'',s1:0,p2:'',s2:0,pa:0,coc:0,pes:0,eq:{},huecos:{},alm:{},oro:[],diario:[],necesita:'',dar:'',img:'',origen:''};
+ return f;
+}
+function obj(x){ return (x&&typeof x==='object'&&!Array.isArray(x))?x:null; }
+function fichaNorm(k,x){
+ var f=Object.assign(fichaDef(k),obj(x)||{});
+ ['eq','huecos','alm'].forEach(function(c){ if(!obj(f[c])) f[c]={}; });
+ ['oro','diario'].forEach(function(c){ if(!Array.isArray(f[c])) f[c]=[]; });
+ ['nivel','s1','s2','pa','coc','pes'].forEach(function(c){ f[c]=num(f[c]); });
+ ['rama','nivelF','p1','p2','necesita','dar','img','origen'].forEach(function(c){ if(typeof f[c]!=='string') f[c]=''; });
+ return f;
+}
+/* Estado de antes del 2026-11-30: lo de S.pj, S.skill, S.alm, S.oro y S.diario era de Fissel;
+   S.compis.<clave>, de cada compañero. Se copia a su ficha; los campos viejos se quedan como estaban. */
+function fichaDeAntes(k,raw){
+ var f=fichaDef(k);
+ if(k==='fissel'){
+   var pj=obj(raw.pj)||{};
+   if(pj.nivel!=null) f.nivel=num(pj.nivel);
+   /* «Mejora» era el valor por defecto (equivocado): en grupo Fissel es sanador, Restauración (2026-11-30). */
+   if(typeof pj.rama==='string') f.rama=(pj.rama==='Mejora')?'Restauración':pj.rama;
+   if(obj(pj.eq)) f.eq=pj.eq;
+   if(obj(pj.huecos)) f.huecos=pj.huecos;
+   if(typeof pj.img==='string') f.img=pj.img;
+   /* Profesiones: las que veía en el asesor viejo (sus valores por defecto + lo que cambió). */
+   if(obj(raw.skill)){
+     var sk=Object.assign({'Minería':80,'Ingeniería':43,'Primeros aux.':60,'Cocina':11,'Pesca':96},raw.skill);
+     f.p1='Minería'; f.s1=num(sk['Minería']); f.p2='Ingeniería'; f.s2=num(sk['Ingeniería']);
+     f.pa=num(sk['Primeros aux.']); f.coc=num(sk['Cocina']); f.pes=num(sk['Pesca']);
+   }
+   if(obj(raw.alm)) f.alm=raw.alm;
+   if(Array.isArray(raw.oro)) f.oro=raw.oro;
+   if(Array.isArray(raw.diario)) f.diario=raw.diario;
+ }else{
+   var c=obj(raw.compis)&&obj(raw.compis[k]);
+   if(c){
+     f.nivel=num(c.nivel);
+     if(typeof c.rama==='string'&&c.rama.trim()) f.rama=c.rama;
+     ['p1','p2','necesita','dar','img'].forEach(function(x){ if(typeof c[x]==='string') f[x]=c[x]; });
+     ['s1','s2','pa','coc','pes'].forEach(function(x){ f[x]=num(c[x]); });
+     if(obj(c.eq)) f.eq=c.eq;
+     if(obj(c.huecos)) f.huecos=c.huecos;
+   }
+ }
+ /* Copia aparte: la ficha no comparte objetos con los campos viejos (que se quedan como estaban). */
+ return JSON.parse(JSON.stringify(f));
+}
 function defS(){
+ var fichas={}; PJ_ORDEN.forEach(function(k){ fichas[k]=fichaDef(k); });
  return {
-  pj:{nombre:'Fissel Kasteaya',nivel:12,raza:0,rama:'Mejora',oro:0,img:'',eq:{},huecos:{}},
+  yo:'',fichas:fichas,
+  /* Campos de antes del 2026-11-30 (ya no se usan; se conservan para no perder datos). */
+  pj:{nombre:'Fissel Kasteaya',nivel:0,raza:0,rama:'',oro:0,img:'',eq:{},huecos:{}},
   skill:{'Minería':80,'Ingeniería':43,'Primeros aux.':60,'Cocina':11,'Pesca':96},
   alm:{},oro:[],diario:[],
   compis:{tower:compiDef(''),mortem:compiDef(''),woldrik:compiDef('Woldrik Wulf')},
@@ -1085,6 +1154,12 @@ function defS(){
 function norm(raw){
  var d=defS(); if(!raw||typeof raw!=='object') return d;
  var S={};
+ /* Fichas: si la copia ya las trae, mandan; si no (estado de antes del 2026-11-30), se sacan de los campos viejos. */
+ var rf=obj(raw.fichas);
+ S.fichas={};
+ PJ_ORDEN.forEach(function(k){ S.fichas[k]=fichaNorm(k,(rf&&obj(rf[k]))?rf[k]:fichaDeAntes(k,raw)); });
+ if(rf) Object.keys(rf).forEach(function(k){ if(!(k in S.fichas)) S.fichas[k]=rf[k]; });
+ S.yo=(typeof raw.yo==='string'&&PJS[raw.yo])?raw.yo:'';
  S.pj=Object.assign({},d.pj,(raw.pj&&typeof raw.pj==='object')?raw.pj:{});
  S.pj.eq=(raw.pj&&raw.pj.eq&&typeof raw.pj.eq==='object')?raw.pj.eq:{};
  S.pj.huecos=(raw.pj&&raw.pj.huecos&&typeof raw.pj.huecos==='object')?raw.pj.huecos:{};
@@ -1106,8 +1181,17 @@ function norm(raw){
  S.fsUser=typeof raw.fsUser==='number'?raw.fsUser:1;
  S.tab=typeof raw.tab==='string'?raw.tab:'hoy';
  S.sec=typeof raw.sec==='string'?raw.sec:'inicio';
+ /* Las pestañas viejas de cada compañero ya no existen: su ficha está en «Personaje». */
+ if(['tower','mortem','woldrik'].indexOf(S.tab)>=0) S.tab='pj';
  return S;
 }
+/* Ficha y datos fijos del personaje elegido (null si aún no se ha elegido). */
+function F(){ return (S&&S.yo&&S.fichas)?S.fichas[S.yo]:null; }
+function P(){ return (S&&S.yo)?PJS[S.yo]:null; }
+/* Para pintar sin personaje elegido (sus pestañas no se ven): ficha vacía que no se guarda. */
+var FVACIA=null;
+function FD(){ return F()||FVACIA||(FVACIA=fichaNorm('fissel',{p1:'',s1:0,p2:'',s2:0,pa:0,coc:0,pes:0})); }
+function papelTxt(p){ return p.papel+(p.rama?' ('+p.rama+')':', rama pendiente'); }
 var S;
 function load(){ try{ S=norm(JSON.parse(localStorage.getItem(KEY)||'null')); }catch(e){ S=defS(); } }
 function save(){
@@ -1195,18 +1279,21 @@ function pillCambio(ch){
  if(Math.abs(ch)<15) return '<span class="pill pill-warn">'+t+'</span>';
  return ch>0?'<span class="pill pill-warn">'+t+' sube: mejor vender</span>':'<span class="pill pill-ok">'+t+' baja: mejor comprar</span>';
 }
-/* Nombres que importan a Fissel: materiales y resultados de recetas, almacén y libro. */
+/* Nombres que importan: materiales y resultados de recetas, almacén del personaje elegido y libro. */
 function nombresMios(){
  var m={};
  RECETAS.forEach(function(r){ m[r.r.toLowerCase()]=1; r.m.forEach(function(x){ m[x[0].toLowerCase()]=1; }); });
- Object.keys(S.alm||{}).forEach(function(k){ m[k.toLowerCase()]=1; });
+ Object.keys(FD().alm||{}).forEach(function(k){ m[k.toLowerCase()]=1; });
  (S.sub.libro||[]).forEach(function(l){ if(l&&l.obj) m[String(l.obj).toLowerCase()]=1; });
  return m;
 }
 
 /* ============ Navegación ============ */
 var SECS=['inicio','archivo','rol','mmo','juegos','larp','eventos','fuentes'];
-var TABS=['hoy','pj','equipo','prof','almacen','oro','subasta','diario','hermandad','tower','mortem','woldrik','ayuda','wfuentes'];
+var TABS=['quien','hoy','pj','equipo','prof','almacen','oro','diario','subasta','hermandad','ayuda','wfuentes'];
+/* Pestañas del personaje elegido: sin elegir, llevan a «¿Quién eres?». */
+var PERSONALES=['hoy','pj','equipo','prof','almacen','oro','diario'];
+var QUIERE='hoy'; /* pestaña personal a la que se iba antes de tener que elegir personaje */
 var TITULOS={inicio:'Inicio',archivo:'Archivo',rol:'Rol de mesa',mmo:'MMO · La Barbarie',juegos:'Juegos',larp:'LARP',eventos:'Eventos de rol',fuentes:'Fuentes'};
 function showSec(id){
  if(SECS.indexOf(id)<0) id='inicio';
@@ -1218,14 +1305,23 @@ function showSec(id){
  S.sec=id; save(); ponHash();
  document.title=TITULOS[id]+' · Talazbrágoles';
 }
+/* Dirección: #woldrik/hoy (pestaña de un personaje) o #mmo-subasta (pestaña de todos). */
 function ponHash(){
  try{
-   var h='#'+S.sec+(S.sec==='mmo'?'-'+S.tab:'');
+   var h='#'+S.sec;
+   if(S.sec==='mmo') h=(S.yo&&PERSONALES.indexOf(S.tab)>=0)?('#'+S.yo+'/'+S.tab):('#mmo-'+S.tab);
    if(location.hash!==h) history.replaceState(null,'',h);
  }catch(e){}
 }
 function leeHash(){
- var h=String(location.hash||'').slice(1).split('-');
+ var raw=String(location.hash||'').slice(1);
+ var m=/^(fissel|woldrik|mortem|tower)(?:\/([a-z]+))?$/.exec(raw);
+ if(m){
+   S.sec='mmo'; S.yo=m[1];
+   S.tab=(m[2]&&PERSONALES.indexOf(m[2])>=0)?m[2]:'hoy';
+   return true;
+ }
+ var h=raw.split('-');
  if(SECS.indexOf(h[0])<0) return false;
  S.sec=h[0];
  if(h[0]==='mmo'&&TABS.indexOf(h[1])>=0) S.tab=h[1];
@@ -1233,6 +1329,7 @@ function leeHash(){
 }
 function showTab(id){
  if(TABS.indexOf(id)<0) id='hoy';
+ if(PERSONALES.indexOf(id)>=0&&!S.yo){ QUIERE=id; id='quien'; }
  TABS.forEach(function(t){
    var el=document.getElementById('wp-'+t), bt=document.getElementById(t==='wfuentes'?'wt-fuentes':'wt-'+t);
    if(el) el.classList.toggle('on',t===id);
@@ -1240,6 +1337,58 @@ function showTab(id){
  });
  S.tab=id; save(); ponHash();
  if(id==='hoy') renderHoy();
+ if(id==='quien') pintaQuien();
+}
+/* ============ ¿Quién eres? ============ */
+function pintaQuien(){
+ var el=document.getElementById('quien-lista'); if(!el) return;
+ var h='';
+ PJ_ORDEN.forEach(function(k){
+   var p=PJS[k], f=S.fichas[k];
+   h+='<button class="btn quien-pj" aria-pressed="'+(S.yo===k?'true':'false')+'" onclick="eligePj(\''+k+'\')">'+
+      '<span class="quien-nombre">'+esc(p.n)+'</span>'+
+      '<span class="quien-det">'+esc(p.claseTxt)+' '+esc(p.raza)+' · '+esc(papelTxt(p))+'</span>'+
+      '<span class="quien-det">'+(num(f.nivel)?'Nivel '+num(f.nivel)+(f.nivelF?' (apuntado el '+esc(f.nivelF)+')':' (sin fecha)'):'Nivel: sin apuntar aquí')+(S.yo===k?' · <strong>elegido</strong>':'')+'</span>'+
+      '</button>';
+ });
+ el.innerHTML=h;
+}
+function eligePj(k){
+ if(!PJS[k]) return;
+ S.yo=k; save();
+ var dest=(S.tab==='quien')?QUIERE:S.tab;
+ pintaPersonal();
+ showTab(dest);
+ var e=document.getElementById('estas'); if(e&&e.focus) e.focus();
+}
+function cambiarPj(){
+ if(PERSONALES.indexOf(S.tab)>=0) QUIERE=S.tab;
+ showTab('quien');
+ var q=document.querySelector('#quien-lista button[aria-pressed="true"]')||document.querySelector('#quien-lista button');
+ if(q&&q.focus) q.focus();
+}
+function irComo(){
+ showTab('ayuda');
+ var c=document.getElementById('como-funciona'); if(c&&c.focus) c.focus();
+}
+/* «Estás viendo» y el nombre del personaje en las pestañas personales. */
+function pintaEstas(){
+ var el=document.getElementById('estas'), p=P();
+ if(el){
+   el.setAttribute('tabindex','-1');
+   el.innerHTML=p?('<p>Estás viendo: <strong>'+esc(p.n)+'</strong> · '+esc(p.claseTxt)+'</p><p><button class="btn" onclick="cambiarPj()">Cambiar de personaje</button></p>')
+     :('<p>Nadie elegido todavía. Elige tu personaje para ver sus pestañas.</p><p><button class="btn" onclick="showTab(\'quien\')">Elegir personaje</button></p>');
+ }
+ Array.prototype.forEach.call(document.querySelectorAll('.pj-nombre'),function(e){ e.textContent=p?p.n:''; });
+ var w=document.getElementById('wtabs-quien'); if(w) w.textContent=p?p.n:'tu personaje';
+ var pq=document.getElementById('plan-quien');
+ if(pq) pq.textContent=p?('Se calcula con las profesiones de '+p.n+' (pestaña Profesiones).'):'Elige tu personaje para calcular con sus profesiones.';
+}
+/* Todo lo que depende del personaje elegido. */
+function pintaPersonal(){
+ pintaEstas(); pintaPj(); pintaHuecos(); pintaProf(); pintaQuien();
+ renderHoy(); renderEquipo(); renderAlm(); renderOro(); renderDiario(); renderRecetas(); renderCambios(); renderOpor(); renderResumen();
+ var nv=document.getElementById('di-nv'); if(nv) nv.value=num(FD().nivel)||'';
 }
 function setFs(n){
  S.fs=Math.max(0,Math.min(2,num(n))); S.fsUser=S.fs; save(); aplicaFs();
@@ -1266,113 +1415,189 @@ function confirma(btn,fn,arg){
  }
 }
 
+/* ============ Consejos por clase ============
+   Solo clases con datos con fuente. Sin datos: «pendiente» (nunca consejos de otra clase). */
+var CONSEJOS={
+ chaman:{
+   hitos:[12,16,18,20,30,32,40],
+   hitosF:'Warcraft Tavern, versión anterior de la guía. Sin volver a comprobar uno a uno.',
+   sufijos:['del gorila','de fuerza','del jabalí','del oso','del tigre','de poder'],
+   armadura:'Comprueba que sea cuero o tela (malla desde el nivel 40). Las series «de soldado», «de cadete», «de asaltante» y «de infantería» suelen ser malla.',
+   hoy:[
+     ['Para subir de nivel','<p>En grupo, el papel de un chamán sanador es la rama Restauración. Para subir en solitario, las guías recomiendan la rama <strong>Mejora</strong>: es la más cómoda.</p>','Method, Warcraft Tavern, Mobalytics · 2026-11-13.'],
+     ['Rotación para subir (Mejora)','<p><strong>Choque de llamas</strong> y reaplicarlo al acabar su efecto.</p>','Method · 2026-11-13.'],
+     ['Mejora rápida','<p>Mejorar el arma es lo que más acelera la subida. Busca sufijos del gorila, de fuerza, del jabalí, del oso, del tigre o de poder.</p>','Mobalytics · 2026-11-13.']
+   ],
+   pj:[
+     ['Rama','<p>En grupo: <strong>Restauración</strong> (sanador). Para subir en solitario, las guías recomiendan <strong>Mejora</strong>, la rama más cómoda para subir niveles.</p><p class="peq">Consejos de Restauración (talentos, qué pulsar, atributos): pendientes; llegarán con la guía «Tu personaje».</p>','Method, Warcraft Tavern, Mobalytics · 2026-11-13.'],
+     ['Rotación básica para subir (Mejora)','<p><strong>Choque de llamas</strong> (hechizo que quema al enemigo) y reaplicarlo justo al acabar su efecto.</p>','Method · 2026-11-13.'],
+     ['Lo que más acelera la subida','<p>Mejorar el arma es lo que más acelera la subida de un chamán Mejora.</p>','Mobalytics · 2026-11-13.'],
+     ['Hitos por nivel','<p>Niveles donde se aprende algo importante: 12, 16, 18, 20, 30, 32, 40.</p><p><span class="pill pill-warn">Aviso: versión anterior de la guía. Sin volver a comprobar uno a uno.</span></p>','Warcraft Tavern.'],
+     ['Armadura','<p>Cuero hasta el nivel 40; malla desde el 40.</p>','Mobalytics (Tiqqle) · 2026-11-13.'],
+     ['Habilidades nuevas de Forever','<ul><li>Rage of the Farseer</li><li>Call of the Elements</li><li>Totemic Projection</li></ul>','WoWTBC.gg · 2026-11-13. Nombres en el cliente español: pendientes de comprobar.']
+   ],
+   equipo:['¿Qué equipo busco para subir?','<p>Sufijos buenos para chamán Mejora: <strong>del gorila</strong> (Fuerza + Intelecto), <strong>de fuerza</strong>, <strong>del jabalí</strong> (Fuerza + Espíritu), <strong>del oso</strong> (Fuerza + Aguante), <strong>del tigre</strong> (Fuerza + Agilidad), <strong>de poder</strong> (poder de ataque).</p><p>Nivel que pide el objeto: entre tu nivel − 4 y tu nivel + 1.</p><p class="peq">Equipo para sanar (Restauración): pendiente.</p>','Tabla propia del asesor sobre sufijos de Classic · 2026-11-13.']
+ }
+};
+function consejosDe(p){ return p?CONSEJOS[p.clase]||null:null; }
+function pendClase(p,que){
+ return '<div class="pend"><p><strong>'+esc(que)+' para '+esc(p.claseTxt.toLowerCase())+': pendiente.</strong> El asesor todavía no tiene datos con fuente para esta clase. Llegarán con la guía «Tu personaje» de La Barbarie (en preparación). No se ponen consejos de otra clase.</p></div>';
+}
+function tarjeta(c,clase){ return '<div class="card'+(clase?' '+clase:'')+'"><h3>'+c[0]+'</h3>'+c[1]+'<p class="fuente">'+c[2]+'</p></div>'; }
+
 /* ============ Hoy ============ */
-var HITOS=[12,16,18,20,30,32,40];
+var GRUPO_NIVEL='23-25', GRUPO_NIVEL_F='2026-11-30'; /* dato de los jugadores, no de este navegador */
 function faltan(){
- var out=[];
- if(!S.oro.length) out.push(['Tu plata de hoy (para ver cuánto falta para la montura)','oro','Ir a Oro']);
- var puestos=0; HUECOS.forEach(function(sl){ if(String(S.pj.eq[sl]||'').trim()) puestos++; });
- if(puestos<HUECOS.length) out.push(['Equipo puesto: '+puestos+' de '+HUECOS.length+' huecos apuntados','pj','Ir a Mi chamán']);
- if(!Object.keys(S.alm).length) out.push(['Almacén: ningún material apuntado','almacen','Ir a Almacén']);
- [['tower','Towerbrünnen','Tower'],['mortem','Mortem Freeman','Mortem'],['woldrik','Woldrik Wulf','Woldrik']].forEach(function(c){
-   var d=S.compis[c[0]], f=[];
-   if(!num(d.clase)) f.push('clase');
-   if(!num(d.nivel)) f.push('nivel');
-   if(!String(d.p1||'').trim()) f.push('profesiones');
-   if(f.length) out.push([c[1]+': falta '+f.join(', '),c[0],'Ir a '+c[2]]);
- });
+ var f=F(), out=[]; if(!f) return out;
+ if(!num(f.nivel)) out.push(['Tu nivel: sin apuntar','pj','Ir a Personaje']);
+ else if(!f.nivelF) out.push(['Tu nivel ('+num(f.nivel)+') no tiene fecha: es de antes del 2026-11-30. Actualízalo','pj','Ir a Personaje']);
+ if(!f.oro.length) out.push(['Tu plata de hoy (para ver cuánto falta para la montura)','oro','Ir a Oro']);
+ var puestos=0; HUECOS.forEach(function(sl){ if(String(f.eq[sl]||'').trim()) puestos++; });
+ if(puestos<HUECOS.length) out.push(['Equipo puesto: '+puestos+' de '+HUECOS.length+' huecos apuntados','equipo','Ir a Equipo']);
+ if(!f.p1&&!f.p2&&!num(f.pa)&&!num(f.coc)&&!num(f.pes)) out.push(['Profesiones: ninguna apuntada','prof','Ir a Profesiones']);
+ if(!Object.keys(f.alm).length) out.push(['Almacén: ningún material apuntado','almacen','Ir a Almacén']);
  return out;
 }
+function textoProfs(f){
+ var t=[];
+ if(f.p1) t.push(f.p1+' '+num(f.s1));
+ if(f.p2) t.push(f.p2+' '+num(f.s2));
+ if(num(f.pa)) t.push('Primeros auxilios '+num(f.pa));
+ if(num(f.coc)) t.push('Cocina '+num(f.coc));
+ if(num(f.pes)) t.push('Pesca '+num(f.pes));
+ return t.join(', ');
+}
 function renderHoy(){
+ var f=F(), p=P(), el=document.getElementById('hoy-lista');
+ if(!el||!f){ if(el) el.innerHTML=''; return; }
  if(!preciosListos('hoy-lista')) return;
  var dias=diasPara('2026-12-09');
- var nivel=num(S.pj.nivel);
+ var nivel=num(f.nivel), C=consejosDe(p);
  var ah=ahUltima(), horas=(Date.now()-num(ah.ts))/3600000;
  var html='';
  if(horas>24){
    html+='<div class="card"><h3>Precios viejos</h3><p>La última subida de precios es del '+fmtTS(ah.ts)+badgeEdad(ah)+'. Sube un CSV nuevo antes de comprar o vender.</p>'+
          '<p><button class="btn" onclick="showTab(\'subasta\')">Ir a Comercio</button></p></div>';
  }
- var prox=null; HITOS.forEach(function(h){ if(prox===null&&h>nivel) prox=h; });
- if(prox!==null){
-   html+='<div class="card"><h3>Próximo hito</h3><p>Nivel <strong>'+prox+'</strong>: te faltan '+(prox-nivel)+' '+(prox-nivel===1?'nivel':'niveles')+'. Ahí se aprende algo importante.</p>'+
-         '<p class="fuente">Warcraft Tavern, versión anterior de la guía. Sin volver a comprobar uno a uno.</p></div>';
- }
- html+='<div class="card"><h3>Rotación</h3><p><strong>Choque de llamas</strong> y reaplicarlo al acabar su efecto.</p><p class="fuente">Method · 2026-11-13.</p></div>';
- html+='<div class="card"><h3>Mejora rápida</h3><p>Mejorar el arma es lo que más acelera la subida. Busca sufijos del gorila, de fuerza, del jabalí, del oso, del tigre o de poder.</p><p class="fuente">Mobalytics · 2026-11-13.</p></div>';
+ if(!nivel) html+='<div class="card"><h3>Tu nivel</h3><p>Sin apuntar. Apúntalo en Personaje: el asesor lo usa para el equipo y los avisos.</p><p><button class="btn" onclick="showTab(\'pj\')">Ir a Personaje</button></p></div>';
+ if(C){
+   var prox=null; if(nivel) C.hitos.forEach(function(h){ if(prox===null&&h>nivel) prox=h; });
+   if(prox!==null){
+     html+='<div class="card"><h3>Próximo hito</h3><p>Nivel <strong>'+prox+'</strong>: te faltan '+(prox-nivel)+' '+(prox-nivel===1?'nivel':'niveles')+'. Ahí se aprende algo importante.</p>'+
+           '<p class="fuente">'+C.hitosF+'</p></div>';
+   }
+   C.hoy.forEach(function(c){ html+=tarjeta(c); });
+ }else html+=pendClase(p,'Consejos de subida');
  var txtB=dias>=0?('Faltan <strong>'+dias+' días</strong>.'):('Abrieron hace <strong>'+(-dias)+' días</strong>.');
- html+='<div class="card"><h3>Bandas del 2026-12-09</h3><p>'+txtB+' Con nivel '+nivel+' y las tres bandas pidiendo nivel 60, la meta realista son las mazmorras de 5 (falta un quinto jugador).</p><p class="fuente">Blizzard, allthings.how · 2026-11-13. Valoración propia del asesor.</p></div>';
- html+='<div class="card"><h3>Profesiones</h3><p>';
- PROFKEYS.forEach(function(k){ html+=esc(k)+': <strong>'+num(S.skill[k])+'</strong>. '; });
- html+='</p><p class="peq">Objetivos por nivel: pendientes de traspasar (tabla propia sobre rangos de Classic, sin confirmar en Forever).</p></div>';
- var P=planCalc(ah), txtP;
- if(!P.pasos.length) txtP='Con '+fmtC(P.presupuesto)+' no hay ninguna receta que puedas hacer con beneficio. No inviertas hoy.';
- else txtP='Con '+fmtC(P.presupuesto)+': '+P.pasos.map(function(p){ return 'fabricar '+(p.u*p.rec.c)+' × '+esc(p.rec.r); }).join(', ')+'. Inviertes '+fmtC(P.inv)+' y ganas <strong>'+fmtC(P.cob-P.inv)+'</strong>.';
+ html+='<div class="card"><h3>Bandas del 2026-12-09</h3><p>'+txtB+' '+(nivel?'Con nivel '+nivel:'Con el grupo en el nivel '+GRUPO_NIVEL+' (dato del grupo, '+GRUPO_NIVEL_F+')')+' y las tres bandas pidiendo nivel 60, la meta realista son las mazmorras de 5 (falta un quinto jugador).</p><p class="fuente">Blizzard, allthings.how · 2026-11-13. Valoración propia del asesor.</p></div>';
+ var tp=textoProfs(f);
+ html+='<div class="card"><h3>Profesiones</h3><p>'+(tp?esc(tp)+'.':'Ninguna apuntada todavía.')+'</p><p class="peq">Objetivos por nivel: pendientes de traspasar (tabla propia sobre rangos de Classic, sin confirmar en Forever).</p></div>';
+ var P2=planCalc(ah), txtP;
+ if(!P2.pasos.length) txtP='Con '+fmtC(P2.presupuesto)+' no hay ninguna receta de tus profesiones que puedas hacer con beneficio. No inviertas hoy.';
+ else txtP='Con '+fmtC(P2.presupuesto)+': '+P2.pasos.map(function(x){ return 'fabricar '+(x.u*x.rec.c)+' × '+esc(x.rec.r); }).join(', ')+'. Inviertes '+fmtC(P2.inv)+' y ganas <strong>'+fmtC(P2.cob-P2.inv)+'</strong>.';
  html+='<div class="card"><h3>Plan de inversión</h3><p>'+txtP+'</p>'+
        '<p><button class="btn" onclick="showTab(\'subasta\')">Ver el plan en Comercio</button></p><p class="fuente">Calculado con la subida del '+fmtTS(ah.ts)+badgeEdad(ah)+'. Reglas: comercio.md.</p></div>';
  html+='<div class="card"><h3>Meta de la montura</h3><p>Montura de nivel 40: 100 de oro. <span class="pill pill-warn">Dato de beta</span></p><p>'+esc(textoMeta())+'</p><p class="fuente">EpicCarry · 2026-11-13.</p></div>';
  var fl=faltan();
  if(fl.length){
    html+='<div class="card"><h3>Datos que faltan por apuntar</h3><p class="peq">Sin estos datos el asesor no puede afinar. No se inventa nada: apunta solo lo que sepas.</p><ul>';
-   fl.forEach(function(f){ html+='<li>'+esc(f[0])+'. <button class="btn" onclick="showTab(\''+f[1]+'\')">'+esc(f[2])+'</button></li>'; });
+   fl.forEach(function(x){ html+='<li>'+esc(x[0])+'. <button class="btn" onclick="showTab(\''+x[1]+'\')">'+esc(x[2])+'</button></li>'; });
    html+='</ul></div>';
  }
- document.getElementById('hoy-lista').innerHTML=html;
- var txtH=dias>=0?('llegar a 60 el 9 de diciembre ('+dias+' días) es muy difícil'):('las bandas ya están abiertas y piden nivel 60');
- document.getElementById('her-cuenta').innerHTML='Con nivel '+nivel+' el '+(new Date().toLocaleDateString('es-ES'))+', '+txtH+'. Meta realista: mazmorras de 5 (falta un quinto jugador).';
+ el.innerHTML=html;
 }
 
-/* ============ PJ ============ */
+/* ============ Personaje ============ */
+function textoNivel(f){
+ if(!num(f.nivel)) return 'Nivel: pendiente (sin apuntar en este navegador).';
+ return 'Nivel '+num(f.nivel)+(f.nivelF?', apuntado el '+f.nivelF:', sin fecha (es de antes del 2026-11-30: actualízalo)')+(f.origen?' · '+f.origen:'')+'.';
+}
 function pintaPj(){
- var sel=document.getElementById('f-raza');
- sel.innerHTML=RAZAS.map(function(r,i){return '<option value="'+i+'">'+esc(r)+'</option>';}).join('');
- document.getElementById('f-nombre').value=S.pj.nombre||'';
- document.getElementById('f-nivel').value=num(S.pj.nivel);
- document.getElementById('f-raza').value=String(num(S.pj.raza));
- document.getElementById('f-rama').value=S.pj.rama||'';
+ var f=F(), p=P(); if(!f) return;
+ document.getElementById('pj-datos').innerHTML='<li><strong>Clase</strong>: '+esc(p.claseTxt)+'</li><li><strong>Raza</strong>: '+esc(p.raza)+'</li><li><strong>Papel en el grupo</strong>: '+esc(papelTxt(p))+'</li>';
+ document.getElementById('f-nivel').value=num(f.nivel)?num(f.nivel):'';
+ document.getElementById('f-rama').value=f.rama||'';
+ document.getElementById('f-necesita').value=f.necesita||'';
+ document.getElementById('f-dar').value=f.dar||'';
+ document.getElementById('pj-nivel-fecha').textContent=textoNivel(f);
+ document.getElementById('ficha-salida').value=''; msg('ficha-msg','');
+ var C=consejosDe(p), h='';
+ if(C) C.pj.forEach(function(c,i){ h+=tarjeta(c,i<3?'aviso':''); });
+ else h=pendClase(p,'Consejos de rama, rotación y armadura');
+ document.getElementById('pj-clase').innerHTML=h;
+}
+function pjSave(){
+ var f=F(); if(!f) return;
+ var t=String(document.getElementById('f-nivel').value).trim();
+ var n=(t===''||!num(t))?0:Math.max(1,Math.min(60,Math.round(num(t))));
+ if(n!==num(f.nivel)){ f.nivel=n; f.nivelF=n?hoyISO():''; f.origen=''; }
+ f.rama=document.getElementById('f-rama').value;
+ f.necesita=document.getElementById('f-necesita').value;
+ f.dar=document.getElementById('f-dar').value;
+ save();
+ document.getElementById('pj-nivel-fecha').textContent=textoNivel(f);
+ renderHoy(); renderEquipo(); renderResumen(); pintaQuien();
+}
+/* Equipo puesto por hueco (pestaña Equipo). */
+function pintaHuecos(){
+ var f=F(); if(!f) return;
  var h='';
  HUECOS.forEach(function(sl){
-   var v=S.pj.eq[sl]||'';
+   var v=f.eq[sl]||'';
    h+='<div class="grid g2" style="align-items:center"><div><label for="eq-'+esc(sl)+'">'+esc(sl)+'</label>'+
       '<input id="eq-'+esc(sl)+'" value="'+esc(v)+'" onchange="eqSave(\''+esc(sl)+'\',this.value)"></div>'+
       '<div style="display:flex;align-items:center;gap:8px;min-height:48px">'+
-      '<input type="checkbox" id="hq-'+esc(sl)+'"'+(S.pj.huecos[sl]?' checked':'')+' onchange="huecoToggle(\''+esc(sl)+'\',this.checked)">'+
+      '<input type="checkbox" id="hq-'+esc(sl)+'"'+(f.huecos[sl]?' checked':'')+' onchange="huecoToggle(\''+esc(sl)+'\',this.checked)">'+
       '<label for="hq-'+esc(sl)+'">Conseguido</label></div></div>';
  });
  document.getElementById('pj-huecos').innerHTML=h;
+ var C=consejosDe(P());
+ document.getElementById('equipo-clase').innerHTML=C?(tarjeta(C.equipo,'aviso')+'<div class="card"><h3>Aviso fijo</h3><p class="peq">La exportación de la subasta no dice el tipo de armadura. '+C.armadura+'</p></div>'):pendClase(P(),'Qué equipo buscar');
 }
-function pjSave(){
- S.pj.nombre=document.getElementById('f-nombre').value;
- S.pj.nivel=Math.max(1,Math.min(60,num(document.getElementById('f-nivel').value)));
- S.pj.raza=num(document.getElementById('f-raza').value);
- S.pj.rama=document.getElementById('f-rama').value;
- save(); renderHoy(); renderEquipo(); renderResumen();
-}
-function eqSave(sl,v){ S.pj.eq[sl]=v; save(); renderHoy(); }
-function huecoToggle(sl,v){ S.pj.huecos[sl]=!!v; save(); }
+function eqSave(sl,v){ var f=F(); if(!f) return; f.eq[sl]=v; save(); renderHoy(); }
+function huecoToggle(sl,v){ var f=F(); if(!f) return; f.huecos[sl]=!!v; save(); }
 
 /* ============ Profesiones ============ */
+function selProf(id,v){
+ var ops=['']; PROF_PRINC.forEach(function(x){ ops.push(x); });
+ if(v&&ops.indexOf(v)<0) ops.push(v); /* valor apuntado antes a mano: se conserva */
+ return '<select id="'+id+'" onchange="profSave()">'+ops.map(function(o){ return '<option value="'+esc(o)+'"'+(o===v?' selected':'')+'>'+(o?esc(o):'(ninguna)')+'</option>'; }).join('')+'</select>';
+}
+function campoNum(id,v){ return '<input id="'+id+'" type="number" min="0" max="300" value="'+num(v)+'" onchange="profSave()">'; }
 function pintaProf(){
- var h='';
- PROFKEYS.forEach(function(k){
-   h+='<div class="grid g2"><div><label for="sk-'+esc(k)+'">'+esc(k)+' (0-300)</label></div>'+
-      '<div><input id="sk-'+esc(k)+'" type="number" min="0" max="300" value="'+num(S.skill[k])+'" onchange="skillSave(\''+esc(k)+'\',this.value)"></div></div>';
- });
+ var f=F(); if(!f) return;
+ var h='<div class="grid g2">'+
+   '<div><label for="pr-p1">Profesión principal 1</label>'+selProf('pr-p1',f.p1)+'</div>'+
+   '<div><label for="pr-s1">Habilidad</label>'+campoNum('pr-s1',f.s1)+'</div>'+
+   '<div><label for="pr-p2">Profesión principal 2</label>'+selProf('pr-p2',f.p2)+'</div>'+
+   '<div><label for="pr-s2">Habilidad</label>'+campoNum('pr-s2',f.s2)+'</div>'+
+   '<div><label for="pr-pa">Primeros auxilios</label>'+campoNum('pr-pa',f.pa)+'</div>'+
+   '<div><label for="pr-coc">Cocina</label>'+campoNum('pr-coc',f.coc)+'</div>'+
+   '<div><label for="pr-pes">Pesca</label>'+campoNum('pr-pes',f.pes)+'</div>'+
+   '</div>';
  document.getElementById('prof-lista').innerHTML=h;
 }
-function skillSave(k,v){ S.skill[k]=Math.max(0,Math.min(300,num(v))); save(); renderRecetas(); renderHoy(); }
+function profSave(){
+ var f=F(); if(!f) return;
+ var lim=function(id){ return Math.max(0,Math.min(300,Math.round(num(document.getElementById(id).value)))); };
+ f.p1=document.getElementById('pr-p1').value; f.s1=lim('pr-s1');
+ f.p2=document.getElementById('pr-p2').value; f.s2=lim('pr-s2');
+ f.pa=lim('pr-pa'); f.coc=lim('pr-coc'); f.pes=lim('pr-pes');
+ save(); renderRecetas(); renderHoy(); renderResumen();
+}
 
 /* ============ Equipo ============ */
-var SUFIJOS=['del gorila','de fuerza','del jabalí','del oso','del tigre','de poder'];
 /* El número entre paréntesis del nombre es el nivel que pide el objeto. */
 function nivelPide(nombre){ var m=/\((\d+)\)/.exec(String(nombre)); return m?parseInt(m[1],10):null; }
 function comprasEquipo(ah){
- var nivel=num(S.pj.nivel), lo=Math.max(1,nivel-4), hi=nivel+1, out=[];
+ var C=consejosDe(P()), SUF=C?C.sufijos:[];
+ var nivel=num(FD().nivel), lo=Math.max(1,nivel-4), hi=nivel+1, out=[];
+ if(!nivel) return out;
  filas(ah).forEach(function(r){
    if(r[3]||r[4]===0) return;
    var np=nivelPide(r[1]); if(np===null||np<lo||np>hi) return;
    var base=' '+String(r[1]).toLowerCase().replace(/\s*\(\d+\)\s*/g,' ').trim()+' ', suf=null;
-   SUFIJOS.forEach(function(sf){ if(suf===null&&base.indexOf(' '+sf+' ')>=0) suf=sf; });
+   SUF.forEach(function(sf){ if(suf===null&&base.indexOf(' '+sf+' ')>=0) suf=sf; });
    if(suf===null) return;
    out.push({r:r,np:np,suf:suf});
  });
@@ -1380,9 +1605,12 @@ function comprasEquipo(ah){
  return out;
 }
 function comprasHTML(ah){
- var nivel=num(S.pj.nivel), lo=Math.max(1,nivel-4), hi=nivel+1;
- var h='<p class="peq">Subida del '+fmtTS(ah.ts)+badgeEdad(ah)+'. Nivel pedido entre '+lo+' y '+hi+' (tu nivel: '+nivel+').</p>';
+ var p=P(); if(!p) return '<p class="peq">Elige tu personaje para ver las compras a su nivel.</p>';
+ var nivel=num(FD().nivel), lo=Math.max(1,nivel-4), hi=nivel+1;
+ var h='<p class="peq">Para '+esc(p.n)+'. Subida del '+fmtTS(ah.ts)+badgeEdad(ah)+'.'+(nivel?' Nivel pedido entre '+lo+' y '+hi+' (tu nivel: '+nivel+').':'')+'</p>';
  h+='<ul><li><strong>Bolsa de lino</strong>: '+fmtC(precioDe('Bolsa de lino',ah))+'</li></ul>';
+ if(!consejosDe(p)) return h+'<p class="peq">Compras por sufijo para '+esc(p.claseTxt.toLowerCase())+': pendiente (el asesor no tiene todavía una tabla de sufijos con fuente para esta clase).</p>';
+ if(!nivel) return h+'<p class="peq">Apunta tu nivel en Personaje para ver equipo a tu nivel.</p>';
  if(ah.ext){
    h+='<p class="peq">Extracto de la subida: faltan los objetos de equipo. Sube el CSV completo para ver compras por sufijo.</p>';
    return h;
@@ -1396,7 +1624,7 @@ function comprasHTML(ah){
  h+='<div class="tscroll" tabindex="0" role="region" aria-label="Tabla: Compras que te sirven"><table><thead><tr><th>Objeto</th><th>Sufijo</th><th>Pide nivel</th><th>Precio</th></tr></thead><tbody>';
  out.forEach(function(o){ h+='<tr><td>'+esc(o.r[1])+'</td><td>'+esc(o.suf)+'</td><td>'+o.np+'</td><td>'+fmtC(o.r[0])+'</td></tr>'; });
  h+='</tbody></table></div>';
- h+='<p class="peq">'+(total>25?'Se muestran los 25 más baratos de '+total+'. ':'')+'Antes de comprar: comprueba en el juego que sea cuero o tela (malla desde el nivel 40). La exportación no lo dice.</p>';
+ h+='<p class="peq">'+(total>25?'Se muestran los 25 más baratos de '+total+'. ':'')+'Antes de comprar: '+consejosDe(p).armadura+' La exportación no lo dice.</p>';
  return h;
 }
 function renderEquipo(){
@@ -1409,13 +1637,13 @@ function renderEquipo(){
 /* ============ Almacén ============ */
 function renderAlm(){
  if(!preciosListos('alm-lista')) return;
- var keys=Object.keys(S.alm), ah=ahUltima();
+ var keys=Object.keys(FD().alm), ah=ahUltima();
  var h='';
  if(!keys.length) h='<p class="peq">Sin materiales apuntados todavía.</p>';
  else{
    h='<div class="tscroll"><table><thead><tr><th>Material</th><th>Cantidad</th><th>Precio u.</th><th>Valor</th><th>Acción</th></tr></thead><tbody>';
    keys.forEach(function(k,i){
-     h+='<tr><td>'+esc(k)+'</td><td><input type="number" min="0" value="'+num(S.alm[k])+'" data-k="'+esc(k)+'" aria-label="Cantidad de '+esc(k)+'" onchange="almSet(this.dataset.k,this.value)" style="min-height:48px;min-width:96px"></td>'+
+     h+='<tr><td>'+esc(k)+'</td><td><input type="number" min="0" value="'+num(FD().alm[k])+'" data-k="'+esc(k)+'" aria-label="Cantidad de '+esc(k)+'" onchange="almSet(this.dataset.k,this.value)" style="min-height:48px;min-width:96px"></td>'+
         '<td>'+fmtC(precioDe(k,ah))+'</td><td id="alm-v-'+i+'"></td>'+
         '<td><button class="btn" data-k="'+esc(k)+'" onclick="confirma(this,\'almDel\',this.dataset.k)">Quitar</button></td></tr>';
    });
@@ -1426,11 +1654,11 @@ function renderAlm(){
  almTotales();
 }
 function almTotales(){ /* totales del almacén */
- var keys=Object.keys(S.alm), ah=ahUltima(), tot=0, sin=0;
+ var keys=Object.keys(FD().alm), ah=ahUltima(), tot=0, sin=0;
  keys.forEach(function(k,i){
    var p=precioDe(k,ah), el=document.getElementById('alm-v-'+i);
    if(p===null){ sin++; if(el) el.textContent='pendiente'; }
-   else{ var v=p*num(S.alm[k]); tot+=v; if(el) el.textContent=fmtC(v); }
+   else{ var v=p*num(FD().alm[k]); tot+=v; if(el) el.textContent=fmtC(v); }
  });
  var t=document.getElementById('alm-total'); if(!t) return;
  var com=num(S.sub.com)/100;
@@ -1440,16 +1668,16 @@ function almTotales(){ /* totales del almacén */
 function almAdd(){
  var k=document.getElementById('alm-nuevo').value.trim();
  if(!k) return;
- S.alm[k]=num(document.getElementById('alm-cant').value);
+ FD().alm[k]=num(document.getElementById('alm-cant').value);
  document.getElementById('alm-nuevo').value=''; document.getElementById('alm-cant').value=1;
  save(); renderAlm(); renderHoy(); renderCambios();
 }
-function almSet(k,v){ if(k in S.alm){ S.alm[k]=Math.max(0,num(v)); save(); almTotales(); } }
-function almDel(k){ delete S.alm[k]; save(); renderAlm(); renderHoy(); renderCambios(); }
+function almSet(k,v){ if(k in FD().alm){ FD().alm[k]=Math.max(0,num(v)); save(); almTotales(); } }
+function almDel(k){ delete FD().alm[k]; save(); renderAlm(); renderHoy(); renderCambios(); }
 
 /* ============ Oro ============ */
 function ultimoOro(){
- var u=null; S.oro.forEach(function(o){ if(u===null||String(o.f||'')>=String(u.f||'')) u=o; });
+ var u=null; FD().oro.forEach(function(o){ if(u===null||String(o.f||'')>=String(u.f||'')) u=o; });
  return u;
 }
 function textoMeta(){
@@ -1462,11 +1690,11 @@ function textoMeta(){
 function renderOro(){
  var h='';
  var om=document.getElementById('oro-meta'); if(om) om.textContent=textoMeta();
- if(!S.oro.length) h='<p class="peq">Sin registros de oro todavía.</p>';
+ if(!FD().oro.length) h='<p class="peq">Sin registros de oro todavía.</p>';
  else{
    h='<div class="tscroll"><table><thead><tr><th>Fecha</th><th>Plata</th><th>Nota</th><th>Acción</th></tr></thead><tbody>';
-   S.oro.slice().reverse().forEach(function(o,i){
-     var idx=S.oro.length-1-i;
+   FD().oro.slice().reverse().forEach(function(o,i){
+     var idx=FD().oro.length-1-i;
      h+='<tr><td>'+esc(o.f||'')+'</td><td>'+num(o.g)+'</td><td>'+esc(o.n||'')+'</td>'+
         '<td><button class="btn" onclick="confirma(this,\'oroDel\','+idx+')">Quitar</button></td></tr>';
    });
@@ -1474,12 +1702,12 @@ function renderOro(){
  }
  document.getElementById('oro-lista').innerHTML=h;
  var c=document.getElementById('oro-chart');
- if(S.oro.length){
-   var mx=0; S.oro.forEach(function(o){ mx=Math.max(mx,num(o.g)); });
+ if(FD().oro.length){
+   var mx=0; FD().oro.forEach(function(o){ mx=Math.max(mx,num(o.g)); });
    if(mx<=0) mx=1;
-   var w=Math.max(320,S.oro.length*46), bw=36, gap=10;
+   var w=Math.max(320,FD().oro.length*46), bw=36, gap=10;
    var svg='<svg class="charta" viewBox="0 0 '+w+' 160" width="'+w+'" height="160" role="img" aria-label="Gráfica de la plata apuntada">';
-   S.oro.forEach(function(o,i){
+   FD().oro.forEach(function(o,i){
      var bh=Math.max(2,Math.round(100*num(o.g)/mx));
      var x=i*(bw+gap)+4;
      svg+='<rect x="'+x+'" y="'+(120-bh)+'" width="'+bw+'" height="'+bh+'"></rect>';
@@ -1492,11 +1720,11 @@ function renderOro(){
 function oroAdd(){
  var f=document.getElementById('oro-f').value, g=document.getElementById('oro-g').value, n=document.getElementById('oro-n').value;
  if(!f){ document.getElementById('oro-f').focus(); return; }
- S.oro.push({f:f,g:num(g),n:n});
+ FD().oro.push({f:f,g:num(g),n:n});
  save(); document.getElementById('oro-g').value=''; document.getElementById('oro-n').value='';
  renderOro(); renderHoy();
 }
-function oroDel(i){ if(i>=0&&i<S.oro.length){ S.oro.splice(i,1); save(); renderOro(); renderHoy(); } }
+function oroDel(i){ if(i>=0&&i<FD().oro.length){ FD().oro.splice(i,1); save(); renderOro(); renderHoy(); } }
 
 /* ============ Comercio ============ */
 function pintaSubReglas(){
@@ -1519,7 +1747,7 @@ function renderSubidas(){
  var lista=AHB.concat(S.ahs).slice().sort(function(a,b){return num(a.ts)-num(b.ts);});
  var ult=ahUltima();
  lista.forEach(function(a){
-   var ext=a.ext?'Extracto (8 precios clave; completa: 2.991, pendiente)':(a.base?'Incluida en la web: '+a.por:'CSV local');
+   var ext=a.ext?'Extracto (8 precios clave; completa: 2.991, pendiente)':(a.base?'Incluida en la web (CSV completo; la hora es la de recepción)':'CSV local');
    var quitar=(a.ext||a.base)?'':'<button class="btn" data-id="'+esc(a.id)+'" onclick="confirma(this,\'ahDel\',this.dataset.id)">Quitar</button>';
    h+='<tr><td>'+fmtTS(a.ts)+badgeEdad(a)+(a===ult?' <span class="pill pill-ok">en uso</span>':'')+'</td><td>'+((a.ext||a.base)?a.n:num(a.n))+'</td><td>'+esc(ext)+'</td><td>'+quitar+'</td></tr>';
  });
@@ -1684,9 +1912,15 @@ function renderOpor(){
  if(tot>15) h+='<p class="peq">Se muestran 15 de '+tot+', de más a menos ganancia.</p>';
  el.innerHTML=sinDoble(h);
 }
-function skillDeProf(p){
- var map={'Minería':'Minería','Ingeniería':'Ingeniería','Primeros auxilios':'Primeros aux.','Cocina':'Cocina','Pesca':'Pesca'};
- return map[p]||null;
+/* Habilidad del personaje elegido en una profesión de receta. null = no es su profesión. */
+function skillDe(f,prof){
+ if(!f) return null;
+ if(prof==='Primeros auxilios') return num(f.pa);
+ if(prof==='Cocina') return num(f.coc);
+ if(prof==='Pesca') return num(f.pes);
+ if(f.p1&&f.p1===prof) return num(f.s1);
+ if(f.p2&&f.p2===prof) return num(f.s2);
+ return null;
 }
 function veredictoRec(rec,ah){
  var com=num(S.sub.com)/100, coste=0, falta=false;
@@ -1705,9 +1939,10 @@ function veredictoRec(rec,ah){
  return res;
 }
 function puedesRec(rec){
- var k=skillDeProf(rec.p);
- if(!k) return {t:'no es tu profesión',ok:false};
- var s=num(S.skill[k]);
+ var f=F();
+ if(!f) return {t:'elige personaje',ok:false};
+ var s=skillDe(f,rec.p);
+ if(s===null) return {t:'no es tu profesión',ok:false};
  if(s<=0) return {t:'comprueba tu '+rec.p,ok:false};
  return s>=rec.s?{t:'sí',ok:true}:{t:'no todavía (pide '+rec.s+')',ok:false};
 }
@@ -1803,7 +2038,7 @@ function planCalc(ah){
  var cand=[];
  RECETAS.forEach(function(rec){
    var p=puedesRec(rec);
-   if(p.t==='no es tu profesión') return;
+   if(p.t==='no es tu profesión'||p.t==='elige personaje') return;
    if(p.t.indexOf('no todavía')===0) return;
    var v=veredictoRec(rec,ah);
    if(v.falta||v.mat===undefined||v.coste<=0) return;
@@ -1895,7 +2130,7 @@ function libroDel(i){ if(i>=0&&i<S.sub.libro.length){ S.sub.libro.splice(i,1); s
 function diarioAdd(){
  var f=document.getElementById('di-f').value;
  if(!f){ document.getElementById('di-f').focus(); return; }
- S.diario.push({id:'d'+Date.now(),f:f,nv:num(document.getElementById('di-nv').value)||num(S.pj.nivel),oro:num(document.getElementById('di-oro').value),
+ FD().diario.push({id:'d'+Date.now(),f:f,nv:num(document.getElementById('di-nv').value)||num(FD().nivel),oro:num(document.getElementById('di-oro').value),
    zona:document.getElementById('di-zona').value,t:document.getElementById('di-t').value});
  save();
  document.getElementById('di-t').value='';
@@ -1903,11 +2138,11 @@ function diarioAdd(){
 }
 function renderDiario(){
  var h='';
- if(!S.diario.length) h='<p class="peq">Sin entradas todavía.</p>';
+ if(!FD().diario.length) h='<p class="peq">Sin entradas todavía.</p>';
  else{
    h='<div class="tscroll"><table><thead><tr><th>Fecha</th><th>Nv.</th><th>Plata</th><th>Zona</th><th>Notas</th><th>Acción</th></tr></thead><tbody>';
-   S.diario.slice().reverse().forEach(function(d){
-     var idx=S.diario.indexOf(d);
+   FD().diario.slice().reverse().forEach(function(d){
+     var idx=FD().diario.indexOf(d);
      h+='<tr><td>'+esc(d.f||'')+'</td><td>'+num(d.nv)+'</td><td>'+num(d.oro)+'</td><td>'+esc(d.zona||'')+'</td><td>'+esc(d.t||'')+'</td>'+
         '<td><button class="btn" onclick="confirma(this,\'diarioDel\','+idx+')">Quitar</button></td></tr>';
    });
@@ -1915,7 +2150,7 @@ function renderDiario(){
  }
  document.getElementById('diario-lista').innerHTML=h;
 }
-function diarioDel(i){ if(i>=0&&i<S.diario.length){ S.diario.splice(i,1); save(); renderDiario(); } }
+function diarioDel(i){ if(i>=0&&i<FD().diario.length){ FD().diario.splice(i,1); save(); renderDiario(); } }
 
 function exportar(){ document.getElementById('ex-salida').value=JSON.stringify(S); }
 function copiarTodo(){
@@ -1959,94 +2194,104 @@ function importarAhora(){
  msg('im-msg','Copia importada.');
 }
 
-/* ============ Tablón y compañeros ============ */
+/* ============ Hermandad ============ */
 function tablonSave(){ S.tablon=document.getElementById('tablon').value; save(); }
-function fichaHTML(k){
- var c=S.compis[k];
- var selC=CLASES.map(function(cl,i){return '<option value="'+i+'"'+(num(c.clase)===i?' selected':'')+'>'+esc(cl)+'</option>';}).join('');
- var selR=RAZAS.map(function(r,i){return '<option value="'+i+'"'+(num(c.raza)===i?' selected':'')+'>'+esc(r)+'</option>';}).join('');
- var h='<div class="card">';
- h+='<div class="grid g2">'+
-   '<div><label for="c-'+k+'-nombre">Nombre y apellido</label><input id="c-'+k+'-nombre" value="'+esc(c.nombre)+'" onchange="compiSave(\''+k+'\')"></div>'+
-   '<div><label for="c-'+k+'-clase">Clase</label><select id="c-'+k+'-clase" onchange="compiSave(\''+k+'\')">'+selC+'</select></div>'+
-   '<div><label for="c-'+k+'-raza">Raza</label><select id="c-'+k+'-raza" onchange="compiSave(\''+k+'\')">'+selR+'</select></div>'+
-   '<div><label for="c-'+k+'-nivel">Nivel</label><input id="c-'+k+'-nivel" type="number" min="1" max="60" value="'+num(c.nivel)+'" onchange="compiSave(\''+k+'\')"></div>'+
-   '<div><label for="c-'+k+'-rama">Rama</label><input id="c-'+k+'-rama" value="'+esc(c.rama)+'" onchange="compiSave(\''+k+'\')"></div>'+
-   '<div><label for="c-'+k+'-p1">Profesión 1</label><input id="c-'+k+'-p1" value="'+esc(c.p1)+'" onchange="compiSave(\''+k+'\')"></div>'+
-   '<div><label for="c-'+k+'-s1">Habilidad prof. 1</label><input id="c-'+k+'-s1" type="number" min="0" max="300" value="'+num(c.s1)+'" onchange="compiSave(\''+k+'\')"></div>'+
-   '<div><label for="c-'+k+'-p2">Profesión 2</label><input id="c-'+k+'-p2" value="'+esc(c.p2)+'" onchange="compiSave(\''+k+'\')"></div>'+
-   '<div><label for="c-'+k+'-s2">Habilidad prof. 2</label><input id="c-'+k+'-s2" type="number" min="0" max="300" value="'+num(c.s2)+'" onchange="compiSave(\''+k+'\')"></div>'+
-   '<div><label for="c-'+k+'-pa">Primeros aux. (0-300)</label><input id="c-'+k+'-pa" type="number" min="0" max="300" value="'+num(c.pa)+'" onchange="compiSave(\''+k+'\')"></div>'+
-   '<div><label for="c-'+k+'-coc">Cocina (0-300)</label><input id="c-'+k+'-coc" type="number" min="0" max="300" value="'+num(c.coc)+'" onchange="compiSave(\''+k+'\')"></div>'+
-   '<div><label for="c-'+k+'-pes">Pesca (0-300)</label><input id="c-'+k+'-pes" type="number" min="0" max="300" value="'+num(c.pes)+'" onchange="compiSave(\''+k+'\')"></div>'+
- '</div>';
- h+='<label for="c-'+k+'-necesita">Qué necesita</label><textarea id="c-'+k+'-necesita" onchange="compiSave(\''+k+'\')">'+esc(c.necesita)+'</textarea>';
- h+='<label for="c-'+k+'-dar">Qué darle</label><textarea id="c-'+k+'-dar" onchange="compiSave(\''+k+'\')">'+esc(c.dar)+'</textarea>';
- h+='<h3 style="margin-top:16px">Equipo por hueco</h3>';
- HUECOS.forEach(function(sl){
-   h+='<label for="c-'+k+'-eq-'+esc(sl)+'">'+esc(sl)+'</label>'+
-      '<input id="c-'+k+'-eq-'+esc(sl)+'" value="'+esc(c.eq[sl]||'')+'" onchange="compiEq(\''+k+'\',\''+esc(sl)+'\',this.value)">';
- });
- h+='</div>';
- return h;
-}
 function renderResumen(){
  var el=document.getElementById('her-resumen'); if(!el) return;
- var filasR=[[S.pj.nombre||'Fissel Kasteaya','Chamán',num(S.pj.nivel)]];
- [['tower','Towerbrünnen'],['mortem','Mortem Freeman'],['woldrik','Woldrik Wulf']].forEach(function(c){
-   var d=S.compis[c[0]];
-   filasR.push([String(d.nombre||'').trim()||c[1], num(d.clase)?CLASES[num(d.clase)]:null, num(d.nivel)||null]);
+ var h='<ul class="cmds">';
+ PJ_ORDEN.forEach(function(k){
+   var p=PJS[k], f=S.fichas[k], nv=num(f.nivel), tp=textoProfs(f);
+   var cuando=!nv?'':(f.nivelF?', apuntado el '+f.nivelF:', sin fecha')+(f.origen?' ('+f.origen+')':'');
+   h+='<li><strong>'+esc(p.n)+'</strong>'+(S.yo===k?' (elegido)':'')+' · '+esc(p.claseTxt)+', '+esc(papelTxt(p))+'<br>'+
+      'Nivel: '+(nv?'<strong>'+nv+'</strong>'+esc(cuando):'pendiente')+'<br>'+
+      'Profesiones: '+(tp?esc(tp):'pendiente')+'</li>';
  });
- var h='<div class="tscroll" tabindex="0" role="region" aria-label="Tabla: Personajes"><table><thead><tr><th>Personaje</th><th>Clase</th><th>Nivel</th></tr></thead><tbody>';
- var niveles=[];
- filasR.forEach(function(f){
-   if(f[2]) niveles.push(f[2]);
-   h+='<tr><td>'+esc(f[0])+'</td><td>'+(f[1]?esc(f[1]):'pendiente')+'</td><td>'+(f[2]?f[2]:'pendiente')+'</td></tr>';
- });
- h+='</tbody></table></div>';
- if(niveles.length>1) h+='<p class="peq">Niveles apuntados: del '+Math.min.apply(null,niveles)+' al '+Math.max.apply(null,niveles)+' ('+niveles.length+' de 4 personajes).</p>';
+ h+='</ul>';
  el.innerHTML=h;
+ var dias=diasPara('2026-12-09'), hc=document.getElementById('her-cuenta');
+ var txtH=dias>=0?('llegar a 60 el 9 de diciembre ('+dias+' días) es muy difícil'):('las bandas ya están abiertas y piden nivel 60');
+ if(hc) hc.innerHTML='Con el grupo en el nivel '+GRUPO_NIVEL+' (dato del grupo, '+GRUPO_NIVEL_F+'), '+txtH+'. Meta realista: mazmorras de 5 (falta un quinto jugador).';
 }
-function pintaCompis(){
- ['tower','mortem','woldrik'].forEach(function(k){
-   var el=document.getElementById('ficha-'+k);
-   if(el) el.innerHTML=fichaHTML(k);
- });
+/* Ficha para compartir: una línea legible y otra con los datos (JSON tras la marca). Sin almacén, oro ni diario. */
+var MARCA_FICHA='LB-FICHA-1';
+var CAMPOS_FICHA=['nivel','nivelF','rama','p1','s1','p2','s2','pa','coc','pes','eq','huecos','necesita','dar'];
+function textoFicha(k){
+ var f=S.fichas[k], p=PJS[k], d={pj:k,copiada:hoyISO()};
+ CAMPOS_FICHA.forEach(function(c){ d[c]=f[c]; });
+ var eq={}; Object.keys(f.eq||{}).forEach(function(sl){ if(String(f.eq[sl]||'').trim()) eq[sl]=String(f.eq[sl]); }); d.eq=eq;
+ var hu={}; Object.keys(f.huecos||{}).forEach(function(sl){ if(f.huecos[sl]) hu[sl]=true; }); d.huecos=hu;
+ return 'La Barbarie · ficha de '+p.n+' · '+(num(f.nivel)?'nivel '+num(f.nivel)+(f.nivelF?' ('+f.nivelF+')':''):'nivel sin apuntar')+'\n'+MARCA_FICHA+' '+JSON.stringify(d);
 }
-function compiSave(k){
- var c=S.compis[k];
- c.nombre=document.getElementById('c-'+k+'-nombre').value;
- c.clase=num(document.getElementById('c-'+k+'-clase').value);
- c.raza=num(document.getElementById('c-'+k+'-raza').value);
- c.nivel=num(document.getElementById('c-'+k+'-nivel').value);
- c.rama=document.getElementById('c-'+k+'-rama').value;
- c.p1=document.getElementById('c-'+k+'-p1').value;
- c.s1=num(document.getElementById('c-'+k+'-s1').value);
- c.p2=document.getElementById('c-'+k+'-p2').value;
- c.s2=num(document.getElementById('c-'+k+'-s2').value);
- c.pa=num(document.getElementById('c-'+k+'-pa').value);
- c.coc=num(document.getElementById('c-'+k+'-coc').value);
- c.pes=num(document.getElementById('c-'+k+'-pes').value);
- c.necesita=document.getElementById('c-'+k+'-necesita').value;
- c.dar=document.getElementById('c-'+k+'-dar').value;
- save(); renderResumen(); renderHoy();
+function copiarFicha(){
+ var f=F(); if(!f) return;
+ var ta=document.getElementById('ficha-salida');
+ ta.value=textoFicha(S.yo); ta.select();
+ var n=ta.value.length;
+ var ok=function(){ msg('ficha-msg','Copiada ('+n+' caracteres). Pégala en el chat del grupo.'); };
+ var ko=function(){ msg('ficha-msg','No se ha podido copiar solo: el texto está seleccionado, cópialo a mano ('+n+' caracteres).','warnL'); };
+ try{
+   if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(ta.value).then(ok,ko); }
+   else if(document.execCommand&&document.execCommand('copy')) ok(); else ko();
+ }catch(e){ ko(); }
 }
-function compiEq(k,sl,v){ S.compis[k].eq[sl]=v; save(); }
+/* Lee y valida el texto pegado. Devuelve {k, d} o {error}. */
+function leeFicha(txt){
+ txt=String(txt||'').replace(/[\u201C\u201D\u00AB\u00BB]/g,'"');
+ var i=txt.indexOf(MARCA_FICHA);
+ if(i<0) return {error:'No es una ficha del asesor: falta la marca '+MARCA_FICHA+'. Pídele que pulse «Copiar mi ficha» y pegue todo el texto.'};
+ var j=txt.lastIndexOf('}'), d;
+ try{ d=JSON.parse(txt.slice(i+MARCA_FICHA.length,j+1)); }catch(e){ return {error:'La ficha está cortada o cambiada: cópiala otra vez entera.'}; }
+ if(!obj(d)||!PJS[d.pj]) return {error:'La ficha no dice de qué personaje es.'};
+ var fecha=/^\d{4}-\d{2}-\d{2}$/;
+ var nv=Number(d.nivel);
+ if(!isFinite(nv)||nv<0||nv>60) return {error:'El nivel de la ficha no es válido.'};
+ if(d.nivelF&&!fecha.test(String(d.nivelF))) return {error:'La fecha del nivel no es válida.'};
+ var malo=null;
+ ['s1','s2','pa','coc','pes'].forEach(function(c){ var v=Number(d[c]||0); if(!isFinite(v)||v<0||v>300) malo=c; });
+ ['rama','p1','p2','necesita','dar'].forEach(function(c){ if(d[c]!=null&&typeof d[c]!=='string') malo=c; });
+ if(d.eq!=null&&!obj(d.eq)) malo='eq';
+ if(d.huecos!=null&&!obj(d.huecos)) malo='huecos';
+ if(malo) return {error:'La ficha trae un dato que no es válido ('+malo+'). No se ha cambiado nada.'};
+ return {k:d.pj,d:d};
+}
+function pegarFichaPrevia(btn){
+ if(btn.dataset.arm==='1'){ confirma(btn,'pegarFicha'); return; }
+ var r=leeFicha(document.getElementById('pegar-ficha').value);
+ if(r.error){ msg('pegar-msg',r.error,'badL'); return; }
+ var p=PJS[r.k];
+ msg('pegar-msg','Es la ficha de '+p.n+(num(r.d.nivel)?' (nivel '+num(r.d.nivel)+(r.d.nivelF?', apuntado el '+r.d.nivelF:'')+')':'')+'. Sustituye su ficha en este navegador: pulsa otra vez para cargarla.');
+ confirma(btn,'pegarFicha');
+}
+function pegarFicha(){
+ var r=leeFicha(document.getElementById('pegar-ficha').value);
+ if(r.error){ msg('pegar-msg',r.error,'badL'); return; }
+ var f=S.fichas[r.k], d=r.d;
+ f.nivel=Math.round(num(d.nivel)); f.nivelF=d.nivelF?String(d.nivelF):'';
+ ['rama','p1','p2','necesita','dar'].forEach(function(c){ f[c]=typeof d[c]==='string'?d[c]:''; });
+ ['s1','s2','pa','coc','pes'].forEach(function(c){ f[c]=Math.round(num(d[c])); });
+ f.eq={}; Object.keys(d.eq||{}).forEach(function(sl){ f.eq[sl]=String(d.eq[sl]); });
+ f.huecos={}; Object.keys(d.huecos||{}).forEach(function(sl){ f.huecos[sl]=!!d.huecos[sl]; });
+ f.origen='de su ficha copiada el '+(fecha_ok(d.copiada)?d.copiada:'(fecha pendiente)');
+ save();
+ document.getElementById('pegar-ficha').value='';
+ pintaPersonal();
+ msg('pegar-msg','Cargada la ficha de '+PJS[r.k].n+'. Está en la lista de arriba'+(S.yo===r.k?' y en tus pestañas':'')+'.');
+}
+function fecha_ok(x){ return typeof x==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x); }
 
 /* ============ Arranque ============ */
 function pintaTodo(){
  aplicaFs();
  showSec(S.sec||'inicio');
- showTab(S.tab||'hoy');
- pintaPj(); pintaProf(); pintaSubReglas(); pintaCompis();
+ pintaSubReglas();
  document.getElementById('tablon').value=S.tablon||'';
- renderHoy(); renderEquipo(); renderAlm(); renderOro();
- renderSubidas(); renderCambios(); renderMios(); renderOpor(); renderRecetas(); renderLibro();
- renderDiario(); renderResumen();
+ pintaPersonal();
+ renderSubidas(); renderMios(); renderLibro();
  var sel=document.getElementById('cf-r');
  sel.innerHTML=RECETAS.map(function(r,i){return '<option value="'+i+'">'+esc(r.n)+'</option>';}).join('');
  var hoy=hoyISO();
  document.getElementById('oro-f').value=hoy; document.getElementById('di-f').value=hoy;
+ showTab(S.tab||'hoy');
 }
 load();
 leeHash();
@@ -2060,7 +2305,7 @@ cargaSubidas().then(function(fallan){
  avisoDatos();
  refrescaPrecios();
 }).catch(function(e){ errorInesperado('Al pintar los precios: '+String((e&&e.message)||e)); });
-window.addEventListener('hashchange',function(){ if(leeHash()){ showSec(S.sec); showTab(S.tab); } });
+window.addEventListener('hashchange',function(){ var yo=S.yo; if(leeHash()){ showSec(S.sec); if(S.yo!==yo){ save(); pintaPersonal(); } showTab(S.tab); } });
 </script>
 </body>
 </html>

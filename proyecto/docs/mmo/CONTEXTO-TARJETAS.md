@@ -27,7 +27,7 @@ Todos van por el **nivel 23-25**.
 | Fissel Kasteaya | Chamán orco | **Sanador** (healer) → rama Restauración (antes figuraba «Mejora»: corregir en la web y en el asesor si lo muestra; para SUBIR de nivel solo puede convenir otra rama: decirlo con fuente) |
 | Woldrik Wulf | Pícaro trol, Combate | Daño (DPS) |
 | Mortem Freeman | **Bruja no-muerta** (brujo/bruja) | Daño (DPS); rama: pendiente (proponer la que las fuentes den para subir y para mazmorras, sin afirmarla como la suya) |
-| Towerbrünnen | **Guerrero tauren** | **Tanque**; rama de tanque = Protección; apellido: pendiente |
+| Towerbrünnen Hightower | **Guerrero tauren** | **Tanque**; rama de tanque = Protección |
 
 Grupo de 4: falta un quinto para mazmorras de 5 (ya decía la portada). Prioridad de contenido por niveles: **20-40** primero (ruta, mazmorras de ese tramo), luego 40-60.
 
@@ -120,4 +120,6 @@ videos:                           # opcional; SOLO enlaces (el esquema rechaza /
 
 ## 6. Decisiones nuevas del grupo
 
-(ninguna aún)
+- 2026-11-30: nombres completos: Fissel Kasteaya, Woldrik Wulf, Mortem Freeman, Towerbrünnen **Hightower**.
+- 2026-11-30: el asesor era confuso (pestañas de Fissel sin decirlo, fichas de compañeros más pobres). Se rehace con «¿Quién eres?» y fichas IGUALES para los cuatro: tarjeta t_0a754cee, entre MMO 2/6 y MMO 3/6. Ninguna otra tarjeta toca el asesor.
+- 2026-11-30, HECHO (t_0a754cee): el asesor empieza por «¿Quién eres?»; pestañas Hoy, Personaje, Equipo, Profesiones, Almacén, Oro y Diario del personaje elegido, iguales para los cuatro; Comercio, Hermandad, Ayuda y Fuentes, de todos. Estado `S.yo` + `S.fichas` (detalle en `docs/datos.md`). Consejos por clase: solo chamán tiene datos; pícaro, bruja y guerrero salen «pendiente» en el asesor. **MMO 3/6 («Tu personaje")**: cuando publique guías por clase, el asesor puede enlazarlas desde esos «pendiente» (tarjeta aparte; no tocar el asesor sin leer `docs/README.md` §«Fichas iguales»).

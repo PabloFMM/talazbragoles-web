@@ -34,32 +34,39 @@ Documento índice. Pensado para IAs y personas que operen o mantengan la web.
 - `inicio` → qué es el sitio y cómo se trabaja.
 - `archivo` → historia, ediciones, cronología, recuerdos, legado (contenido del repo Astro).
 - `rol` → Rol de mesa. Contenido: pendiente.
-- `mmo` → La Barbarie · WoW Forever: asesoría completa con 14 pestañas (la 13.ª, «Ayuda», tiene los comandos del chat, el banco de hermandad y el tabardo; 2026-11-15).
+- `mmo` → La Barbarie · WoW Forever: el asesor. Desde el 2026-11-30 empieza por «¿Quién eres?» y tiene 12 pestañas (TABS): `quien` + 7 del personaje elegido + 4 de todos (ver abajo).
 - `juegos` → sección de juegos. Contenido: pendiente (falta definir).
 - `larp` → LARP (rol en vivo). Contenido: pendiente.
 - `eventos` → Eventos de rol (jornadas). Contenido: pendiente.
 - `fuentes` → fuentes del archivo y del juego, con fecha de comprobación.
 
-## Pestañas de la sección MMO (id → pregunta)
-- `hoy` → ¿Qué hago ahora? Lista calculada desde el resto.
-- `pj` → Mi chamán: ficha, rotación, hitos, equipo por hueco.
-- `equipo` → ¿Qué equipo busco? Sufijos y compras según la última subida.
-- `prof` → ¿Cómo voy de profesiones?
-- `almacen` → ¿Qué guardo y qué vendo?
-- `oro` → ¿Cómo gano oro? Registro con gráfica.
-- `subasta` (rótulo «Comercio») → subidas de precios, plan de inversión, calculadoras, libro.
-- `diario` → diario, exportar e importar copia.
-- `hermandad` → bandas, miembros, tablón.
-- `tower`, `mortem`, `woldrik` → ficha de cada compañero.
-- `wfuentes` → fuentes del juego.
+## Pestañas de la sección MMO (id → pregunta) — desde el 2026-11-30 (tarjeta `t_0a754cee`)
+- `quien` → «¿Quién eres?»: los cuatro (nombre completo, clase, raza, papel, nivel apuntado aquí). Sin botón propio: se llega al entrar sin personaje elegido, con «Cambiar de personaje» y desde Ayuda. La elección se guarda en `S.yo`.
+- Arriba de las pestañas, siempre: «Estás viendo: <Nombre Apellido> · <clase>» + «Cambiar de personaje» (`#estas`).
+- Del personaje elegido (iguales para los cuatro; sin elegir, llevan a `quien`):
+  - `hoy` → ¿Qué hago ahora? Consejos de SU clase (sin datos con fuente para la clase: «pendiente»), bandas, profesiones, plan de inversión, montura, datos que faltan.
+  - `pj` (rótulo «Personaje») → ficha: clase, raza y papel (fijos, datos del grupo), nivel con la fecha en que se apuntó, rama, qué necesita, qué darle; «Copiar mi ficha»; consejos de su clase.
+  - `equipo` → lo que lleva puesto por hueco, qué buscar (por clase) y compras de la subasta a su nivel.
+  - `prof` → profesiones (2 principales con desplegable + Primeros auxilios, Cocina, Pesca), guías.
+  - `almacen` → su almacén con valor en la subasta.
+  - `oro` → su registro de plata y la meta de la montura.
+  - `diario` → su diario.
+- De todos:
+  - `subasta` (rótulo «Comercio») → subidas de precios, plan de inversión (con las profesiones del elegido), calculadoras, libro.
+  - `hermandad` → los cuatro con lo apuntado en ESTE navegador (nivel, fecha, de dónde vino, profesiones), «Pegar ficha de un compañero», miembros, bandas, tablón.
+  - `ayuda` → «Cómo funciona el asesor», copia de seguridad (exportar, descargar, importar) y comandos del chat.
+  - `wfuentes` → fuentes del juego.
+- Dirección: `#<pj>/<pestaña>` para las del personaje (`#woldrik/hoy`; claves `fissel`, `woldrik`, `mortem`, `tower`) y `#mmo-<pestaña>` para las de todos. Los enlaces viejos `#mmo-hoy` siguen valiendo.
 
 ## Cómo operarla (persona)
 - Cambiar de sección: botones de la cabecera.
 - Subir precios: MMO → Comercio → «Subir precios nuevos (CSV)» → archivo exportado de la subasta.
 - Pedir un plan de inversión: Comercio → «Calcular plan».
 - Tamaño de letra: botones A− y A+ (se recuerda). Tres tamaños: A− baja uno, A+ sube uno.
-- Enlace directo: la dirección cambia con la sección (`#archivo`, `#mmo-subasta`…). Se puede guardar o enviar.
-- Copia de seguridad: MMO → Diario → «Descargar copia (archivo)». Para recuperarla: «Cargar copia desde un archivo» y luego «Importar».
+- Enlace directo: la dirección cambia con la sección (`#archivo`, `#mmo-subasta`, `#woldrik/hoy`…). Se puede guardar o enviar.
+- Elegir personaje: «¿Quién eres?» al entrar; después, «Cambiar de personaje» arriba de las pestañas.
+- Compartir: Personaje → «Copiar mi ficha» (texto para el chat, sin almacén/oro/diario); quien la recibe: Hermandad → «Pegar ficha de un compañero» (valida y pide confirmación).
+- Copia de seguridad: MMO → Ayuda → «Descargar copia (archivo)». Para recuperarla: «Cargar copia desde un archivo» y luego «Importar».
 - Quitar una subida de precios: Comercio → «Quitar» en su fila (pide confirmar).
 
 ## Cómo operarla (IA)
@@ -94,7 +101,7 @@ Documento índice. Pensado para IAs y personas que operen o mantengan la web.
 - Confirmaciones: «¿Seguro? Pulsa otra vez» (`confirma()`), nunca `confirm()`.
 
 ## Comprobación antes de publicar (repetida el 2026-11-13, tarde)
-- Herramienta: `tests/auditoria.js` (se evalúa en la página servida). Recorre 3 tamaños de letra × 8 secciones × 14 pestañas = 63 vistas.
+- Herramienta: `tests/auditoria.js` (se evalúa en la página servida, con un personaje elegido). Recorre 3 tamaños de letra × (7 secciones + 12 pestañas) = 57 vistas (antes 63, con 14 pestañas).
 - Anchos: 320, 360, 390, 414, 480, 540, 600, 640, 700, 768, 820, 900, 1024, 1100, 1280 y 1440 px.
 - Resultado: 0 fallos en las 960 vistas. Sin scroll horizontal, texto ≥ 16 px, botones y campos ≥ 48 px, casillas ≥ 28 px, 0 errores de JavaScript.
 - Probado a mano con `tests/subasta-prueba.csv`: subir CSV (con BOM, fila mala y nombre con apóstrofo), plan de inversión, compras por sufijo, buscador y «Usar», valor del almacén, meta de la montura, totales del libro, importación no válida, tamaños de letra, enlaces con `#`, estado antiguo con sección desconocida.
@@ -150,3 +157,11 @@ Documento índice. Pensado para IAs y personas que operen o mantengan la web.
   - Dominio canonical: arreglado en local el 2026-11-13 (`astro.config.mjs`, `public/robots.txt`, `src/layouts/Layout.astro` → `https://www.talazbragoles.com`; `npm run build` correcto). Sin commit ni push. En producción sigue apuntando a `vercel.app` hasta que se publique.
   - Imagen `/og.png`: hecha el 2026-11-17 en `hermes/rediseno` con `tools/og-imagen.mjs` (1200 × 630, solo tipografía).
 - Camino previsto: mover la sección MMO como página/ruta del repo Astro o como isla; contenido del archivo ya vive en las colecciones Astro.
+
+## Fichas iguales para los cuatro (2026-11-30, `t_0a754cee`)
+- Decisión del grupo: «que todas las fichas aparezcan iguales» y «todo el asesor más claro». Antes, Hoy/«Mi chamán»/Equipo/Profesiones/Almacén/Oro/Diario eran de Fissel sin decirlo y Tower/Mortem/Woldrik tenían fichas más pobres.
+- Estado: `S.yo` + `S.fichas.<clave>` (ver `datos.md`). Migración en `norm()`; los campos viejos (`pj`, `skill`, `alm`, `oro`, `diario`, `compis`) se conservan sin tocar.
+- Usuario nuevo: nadie elegido, nivel y profesiones vacíos («pendiente»), ramas del grupo (Restauración, Combate, —, Protección). Ya no arranca con Fissel nivel 12 y «Mejora».
+- Consejos por clase: solo chamán tiene datos con fuente (Method, Mobalytics, Warcraft Tavern, WoWTBC.gg · 2026-11-13); pícaro, bruja y guerrero: «pendiente» hasta la guía «Tu personaje» (MMO 3/6).
+- Auditoría 2026-11-30: 0 fallos en 16 anchos × 57 vistas con Fissel elegido y datos; 0 fallos a 320/768/1280 con Mortem (pendientes). Copia previa: `web/index-antes-fichas.html`.
+

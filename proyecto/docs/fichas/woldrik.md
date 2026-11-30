@@ -18,3 +18,7 @@ Datos del 2026-11-13.
 ## Pendiente
 - Profesiones, equipo por hueco, oro: pendientes.
 - Captura del personaje: pedir al jugador.
+
+## Datos del grupo (2026-11-30)
+- Pícaro trol, rama Combate, daño. Nivel 23-25 (exacto: pendiente). El nivel 9 de arriba es del 2026-11-13.
+- En el asesor: ficha igual a las demás.

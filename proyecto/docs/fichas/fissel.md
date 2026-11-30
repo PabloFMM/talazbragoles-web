@@ -25,3 +25,7 @@ Datos del 2026-11-13.
 - Oro actual: pendiente de apuntar.
 - Equipo puesto por hueco: pendiente de rellenar en la pestaña «Mi chamán».
 - Captura del personaje (armería no accesible): pedir captura al jugador.
+
+## Datos del grupo (2026-11-30)
+- En grupo, SANADOR: rama Restauración (la «Mejora» de arriba es la rama recomendada para subir en solitario). Nivel 23-25 (exacto: pendiente).
+- En el asesor ya no es el personaje por defecto: cada uno elige el suyo en «¿Quién eres?». Lo que había en las pestañas viejas pasa a su ficha.

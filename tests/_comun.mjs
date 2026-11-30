@@ -47,10 +47,13 @@ export function pestanasAsesor() {
  * Abre el asesor (con `hash` opcional) y espera a que lleguen los precios de las subidas incluidas
  * (public/…/asesor/datos/*.json, se cargan con fetch al arrancar): mientras tanto, lo que depende de
  * precios dice «Cargando». Falla si alguna subida no ha llegado (data-precios="incompletos").
+ * Desde el 2026-11-30 el asesor empieza por «¿Quién eres?»: si no hay personaje elegido, elige `pj`
+ * (por defecto Fissel; `pj: null` lo deja sin elegir) para que las pestañas personales tengan contenido.
  */
-export async function abrirAsesor(page, hash = "") {
+export async function abrirAsesor(page, hash = "", { pj = "fissel" } = {}) {
   await page.goto(ASESOR + hash);
   await page.waitForFunction(() => document.documentElement.hasAttribute("data-precios"));
   const estado = await page.locator("html").getAttribute("data-precios");
   if (estado !== "listos") throw new Error(`El asesor no ha cargado todas las subidas (data-precios=${estado})`);
+  if (pj) await page.evaluate((k) => { if (!S.yo) eligePj(k); }, pj);
 }

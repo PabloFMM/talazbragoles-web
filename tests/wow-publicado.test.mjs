@@ -127,7 +127,7 @@ test("la hermandad: los cuatro miembros con su papel en grupo", () => {
     ["Fissel Kasteaya", /sanador \(rama Restauración\)/],
     ["Woldrik Wulf", /Pícaro trol, rama Combate\. En grupo, daño/],
     ["Mortem Freeman", /Bruja no-muerta\. En grupo, daño/],
-    ["Towerbrünnen", /Guerrero tauren\. En grupo, tanque \(rama Protección\)/],
+    ["Towerbrünnen Hightower", /Guerrero tauren\. En grupo, tanque \(rama Protección\)/],
   ];
   for (const [nombre, re] of esperado) {
     assert.ok(t.includes(nombre), `falta ${nombre}`);
