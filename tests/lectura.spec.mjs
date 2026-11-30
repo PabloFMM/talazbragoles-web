@@ -153,6 +153,14 @@ for (const anchos of GRUPOS_ANCHOS) {
           }, [letra, pest]);
           for (const f of await page.evaluate(medir)) fallos.push(`${ancho} px · letra ${letra} · ${pest} · ${f}`);
         }
+        // Los consejos de clase de los otros tres (Hoy, Personaje, Equipo): su texto es distinto del de Fissel.
+        for (const pj of ["woldrik", "mortem", "tower"]) {
+          for (const pest of ["hoy", "pj", "equipo"]) {
+            await page.evaluate(([k, p]) => { eligePj(k); showTab(p); }, [pj, pest]);
+            for (const f of await page.evaluate(medir)) fallos.push(`${ancho} px · letra ${letra} · ${pj}/${pest} · ${f}`);
+          }
+        }
+        await page.evaluate(() => eligePj("fissel"));
       }
     }
     expect(errores, "errores de JavaScript").toEqual([]);

@@ -1203,31 +1203,31 @@ var AH0={id:'s0',ts:TS0,por:'Fissel (extracto)',n:8,ext:true,
 
 /* Subida completa recibida por chat el 2026-11-13 21:27 UTC (hora de exportación del juego: pendiente).
    Copia literal: data/subastas/2026-11-13_2127UTC_recibida.csv. 3.823 filas, 0 malas. */
-var AH1={id:'s1',ts:Date.parse('2026-11-13T21:27:00Z'),por:'PabloFM (CSV completo, hora de recepción)',n:3823,base:true,
+var AH1={id:'s1',ts:Date.parse('2026-11-13T21:27:00Z'),por:'el grupo (CSV completo, hora de recepción)',n:3823,base:true,
  src:'subasta-s1-7b20dd8777.json'};
 /* Subida completa recibida por chat el 2026-11-15 17:44 UTC (hora de exportación del juego: pendiente).
    Copia literal: data/subastas/2026-11-15_1744UTC_recibida.csv. 4.634 filas, 0 malas. */
-var AH2={id:'s2',ts:Date.parse('2026-11-15T17:44:00Z'),por:'PabloFM (CSV completo, hora de recepción)',n:4634,base:true,
+var AH2={id:'s2',ts:Date.parse('2026-11-15T17:44:00Z'),por:'el grupo (CSV completo, hora de recepción)',n:4634,base:true,
  src:'subasta-s2-ea10e16733.json'};
 
 /* Subida completa recibida por chat el 2026-11-15 21:15 UTC (hora de exportación del juego: pendiente).
    Copia literal: data/subastas/2026-11-15_2115UTC_recibida.csv. 4.731 filas, 0 malas. */
-var AH3={id:'s3',ts:Date.parse('2026-11-15T21:15:00Z'),por:'PabloFM (CSV completo, hora de recepción)',n:4731,base:true,
+var AH3={id:'s3',ts:Date.parse('2026-11-15T21:15:00Z'),por:'el grupo (CSV completo, hora de recepción)',n:4731,base:true,
  src:'subasta-s3-62027c2a8f.json'};
 
 /* Subida completa recibida por chat el 2026-11-15 21:36 UTC (hora de exportación del juego: pendiente).
    Copia literal: data/subastas/2026-11-15_2136UTC_recibida.csv. 4.755 filas, 0 malas. */
-var AH4={id:'s4',ts:Date.parse('2026-11-15T21:36:00Z'),por:'PabloFM (CSV completo, hora de recepción)',n:4755,base:true,
+var AH4={id:'s4',ts:Date.parse('2026-11-15T21:36:00Z'),por:'el grupo (CSV completo, hora de recepción)',n:4755,base:true,
  src:'subasta-s4-e49a360957.json'};
 
 /* Subida completa recibida por chat el 2026-11-17 18:18 UTC (hora de exportación del juego: pendiente).
    Copia literal: data/subastas/2026-11-17_1818UTC_recibida.csv. 4.514 filas, 0 malas. */
-var AH5={id:'s5',ts:Date.parse('2026-11-17T18:18:00Z'),por:'PabloFM (CSV completo, hora de recepción)',n:4514,base:true,
+var AH5={id:'s5',ts:Date.parse('2026-11-17T18:18:00Z'),por:'el grupo (CSV completo, hora de recepción)',n:4514,base:true,
  src:'subasta-s5-892c8b01e4.json'};
 
 /* Subida completa recibida por chat el 2026-11-20 22:20 UTC (hora de exportación del juego: pendiente).
    Copia literal: data/subastas/2026-11-20_2220UTC_recibida.csv. 5.456 filas, 0 malas. */
-var AH6={id:'s6',ts:Date.parse('2026-11-20T22:20:00Z'),por:'PabloFM (CSV completo, hora de recepción)',n:5456,base:true,
+var AH6={id:'s6',ts:Date.parse('2026-11-20T22:20:00Z'),por:'el grupo (CSV completo, hora de recepción)',n:5456,base:true,
  src:'subasta-s6-048c11b2b5.json'};
 
 /* Subidas incluidas en la web (no se pueden quitar), de más antigua a más reciente.
@@ -1607,32 +1607,111 @@ function confirma(btn,fn,arg){
 }
 
 /* ============ Consejos por clase ============
-   Solo clases con datos con fuente. Sin datos: «pendiente» (nunca consejos de otra clase). */
+   Sacados de las guías «Tu personaje» de La Barbarie (/mmo/wow-forever/tu-personaje/…),
+   con la misma fuente y fecha que ellas. Lo que la guía no da: «pendiente».
+   Sin datos de una clase: pendClase() (nunca consejos de otra clase).
+   hitos: [nivel, qué llega]; equipo: lista de tarjetas [título, html, fuente]. */
+var GUIA_F='Consultado el 2026-11-30. Comprobado en el juego: no.';
 var CONSEJOS={
  chaman:{
-   hitos:[12,16,18,20,30,32,40],
-   hitosF:'Warcraft Tavern, versión anterior de la guía. Sin volver a comprobar uno a uno.',
+   guia:'/mmo/wow-forever/tu-personaje/chaman-restauracion/', guiaT:'Chamán sanador (Restauración)',
+   hitos:[[20,'Escudo de agua (talento), Llamada de los elementos y la misión «La llamada del agua»'],[25,'Tótem de marea de maná (talento)'],[26,'Tótem Fuente de maná'],[30,'Rapidez de la Naturaleza (talento) y Reencarnación'],[32,'Tótem Viento Furioso'],[40,'Mareas vivas (talento), Curación en cadena, malla y doble especialización']],
+   hitosF:'Wowhead (Woah, guía de subida de Restauración, 04-11-2026), Icy Veins (16-11-2026), Mobalytics (22-11-2026) y Blizzard. '+GUIA_F,
    sufijos:['del gorila','de fuerza','del jabalí','del oso','del tigre','de poder'],
-   armadura:'Comprueba que sea cuero o tela (malla desde el nivel 40). Las series «de soldado», «de cadete», «de asaltante» y «de infantería» suelen ser malla.',
+   sufijosNota:'Son sufijos de Mejora, para subir solo; los de sanador (Restauración) están pendientes.',
+   armadura:'Busca cuero hasta el nivel 40 y malla desde el 40. Para curar: arma de una mano y escudo u objeto de mano izquierda con sanación. Las series «de soldado», «de cadete», «de asaltante» y «de infantería» suelen ser malla.',
    hoy:[
-     ['Para subir de nivel','<p>En grupo, el papel de un chamán sanador es la rama Restauración. Para subir en solitario, las guías recomiendan la rama <strong>Mejora</strong>: es la más cómoda.</p>','Method, Warcraft Tavern, Mobalytics · 2026-11-13.'],
-     ['Rotación para subir (Mejora)','<p><strong>Choque de llamas</strong> y reaplicarlo al acabar su efecto.</p>','Method · 2026-11-13.'],
-     ['Mejora rápida','<p>Mejorar el arma es lo que más acelera la subida. Busca sufijos del gorila, de fuerza, del jabalí, del oso, del tigre o de poder.</p>','Mobalytics · 2026-11-13.']
+     ['Tu papel: sanador (Restauración)','<p>En grupo y en mazmorras, <strong>Restauración</strong>: mantener con vida al tanque y, si sobra, a los dos de daño.</p><p>Si un día subes <strong>solo</strong>, las guías coinciden en que <strong>Mejora</strong> va más rápido. Desde el nivel 40 hay doble especialización: se pueden guardar las dos.</p>','Wowhead (24-11-2026), Icy Veins (16-11-2026), Method (24-11-2026), Mobalytics (22-11-2026); doble especialización: Blizzard. '+GUIA_F],
+     ['Antes de cada pelea','<ol><li><strong>Escudo de agua</strong> (antes del 20, Escudo de relámpagos).</li><li><strong>Arma lengua de Fuego</strong> en el arma.</li><li>Tótems: <strong>Fuerza de la tierra</strong> (para Woldrik y Towerbrünnen), <strong>Fuente de maná</strong> desde el 26 (para ti y Mortem) y <strong>abrasador</strong>. Con Llamada de los elementos salen a la vez, pero tarda 3 segundos.</li></ol>','Wowhead (Woah), Icy Veins, Blizzard. '+GUIA_F],
+     ['En mazmorra','<ol><li><strong>Onda de curación</strong> a quien esté herido, casi siempre el tanque.</li><li><strong>Onda inferior de curación</strong> si hay que curar deprisa.</li><li><strong>Choque de tierra</strong> para cortar el hechizo de un enemigo.</li><li><strong>Tótem de marea de maná</strong> (desde el 25) hacia el 80 % de maná.</li></ol>','Wowhead (rotación de Restauración, 01-11-2026, antes del lanzamiento). '+GUIA_F],
+     ['Si subes solo (Mejora)','<p>Lo que más acelera es <strong>mejorar el arma</strong>: una a dos manos lenta. Hasta el 30, <strong>Arma comerrocas</strong>; desde el 30, Arma tótem Viento Furioso. <strong>Golpe de tormenta</strong> al 25.</p>','Method (24-11-2026), Mobalytics (22-11-2026). '+GUIA_F]
    ],
    pj:[
-     ['Rama','<p>En grupo: <strong>Restauración</strong> (sanador). Para subir en solitario, las guías recomiendan <strong>Mejora</strong>, la rama más cómoda para subir niveles.</p><p class="peq">Consejos de Restauración (talentos, qué pulsar, atributos): pendientes; llegarán con la guía «Tu personaje».</p>','Method, Warcraft Tavern, Mobalytics · 2026-11-13.'],
-     ['Rotación básica para subir (Mejora)','<p><strong>Choque de llamas</strong> (hechizo que quema al enemigo) y reaplicarlo justo al acabar su efecto.</p>','Method · 2026-11-13.'],
-     ['Lo que más acelera la subida','<p>Mejorar el arma es lo que más acelera la subida de un chamán Mejora.</p>','Mobalytics · 2026-11-13.'],
-     ['Hitos por nivel','<p>Niveles donde se aprende algo importante: 12, 16, 18, 20, 30, 32, 40.</p><p><span class="pill pill-warn">Aviso: versión anterior de la guía. Sin volver a comprobar uno a uno.</span></p>','Warcraft Tavern.'],
-     ['Armadura','<p>Cuero hasta el nivel 40; malla desde el 40.</p>','Mobalytics (Tiqqle) · 2026-11-13.'],
-     ['Habilidades nuevas de Forever','<ul><li>Rage of the Farseer</li><li>Call of the Elements</li><li>Totemic Projection</li></ul>','WoWTBC.gg · 2026-11-13. Nombres en el cliente español: pendientes de comprobar.']
+     ['Rama','<p>En grupo: <strong>Restauración</strong> (sanador). Para subir en solitario, <strong>Mejora</strong> va más rápido. Los talentos se cambian en el instructor de clase (precio: pendiente). Desde el 40, doble especialización.</p>','Wowhead, Icy Veins, Method, Mobalytics; doble especialización: Blizzard. '+GUIA_F],
+     ['Talentos del 20 al 40 (Restauración)','<ul><li>20: Escudo de agua</li><li>21-23: Enfoque curativo</li><li>24: Onda de curación mejorada</li><li>25: Tótem de marea de maná</li><li>26-29: Maestría de las mareas</li><li>30: Rapidez de la Naturaleza</li><li>31-33: Forma curativa</li><li>35-39: Purificación</li><li>40: Mareas vivas</li></ul><p class="peq">Si ya tienes puntos en otra rama, hay que reiniciarlos en el instructor.</p>','Wowhead (Woah, 04-11-2026); Icy Veins (16-11-2026) da los mismos hitos. '+GUIA_F],
+     ['Atributos','<p>Sanación con hechizos → golpe crítico → celeridad → intelecto → espíritu → maná cada 5 s. El aguante, lo último.</p>','Wowhead (01-11-2026, antes del lanzamiento); Icy Veins (16-11-2026) casi igual. '+GUIA_F],
+     ['Armadura','<p>Cuero hasta el nivel 40; malla desde el 40.</p>','Mobalytics (22-11-2026), Icy Veins. '+GUIA_F],
+     ['Habilidades nuevas de Forever','<ul><li>Llamada de los elementos (20): cuatro tótems a la vez</li><li>Regreso totémico (20): quita tus tótems y devuelve maná</li><li>Llamada totémica (22): mueve tus tótems a donde estás</li><li>Mareas vivas (talento del 40)</li></ul>','Blizzard (beta, 08-10-2026) y Wowhead en español. '+GUIA_F]
    ],
-   equipo:['¿Qué equipo busco para subir?','<p>Sufijos buenos para chamán Mejora: <strong>del gorila</strong> (Fuerza + Intelecto), <strong>de fuerza</strong>, <strong>del jabalí</strong> (Fuerza + Espíritu), <strong>del oso</strong> (Fuerza + Aguante), <strong>del tigre</strong> (Fuerza + Agilidad), <strong>de poder</strong> (poder de ataque).</p><p>Nivel que pide el objeto: entre tu nivel − 4 y tu nivel + 1.</p><p class="peq">Equipo para sanar (Restauración): pendiente.</p>','Tabla propia del asesor sobre sufijos de Classic · 2026-11-13.']
+   equipo:[
+     ['¿Qué equipo busco? (Restauración)','<p>Del 20 al 40: <strong>sanación con hechizos</strong>, intelecto y espíritu. Las recompensas de misión suelen traer poca sanación. Si subes Peletería, lo fabricado es muy bueno hasta el 40.</p><p class="peq">Objetos concretos de Restauración del 20 al 40: pendiente (no hay lista con fuente).</p>','Icy Veins (16-11-2026). '+GUIA_F],
+     ['Si subes solo (Mejora): sufijos','<p>Sufijos buenos para chamán Mejora: <strong>del gorila</strong> (Fuerza + Intelecto), <strong>de fuerza</strong>, <strong>del jabalí</strong> (Fuerza + Espíritu), <strong>del oso</strong> (Fuerza + Aguante), <strong>del tigre</strong> (Fuerza + Agilidad), <strong>de poder</strong> (poder de ataque).</p><p>Nivel que pide el objeto: entre tu nivel − 4 y tu nivel + 1.</p>','Tabla propia del asesor sobre sufijos de Classic · 2026-11-13.']
+   ]
+ },
+ picaro:{
+   guia:'/mmo/wow-forever/tu-personaje/picaro-combate/', guiaT:'Pícaro de Combate',
+   hitos:[[20,'Venenos (misión de clase) y Veneno instantáneo'],[22,'Estocada (talento)'],[24,'Apuñalar y Veneno de aturdimiento mental'],[26,'Golpe bajo'],[30,'Veneno mortal'],[32,'Ráfaga con espada (talento)'],[42,'Subidón de adrenalina (talento)']],
+   hitosF:'Wowhead (guía de subida de Combate, 18-11-2026) y sus fichas en español; Icy Veins (18-11-2026). '+GUIA_F,
+   armadura:'Busca cuero. Armas: espadas, mazas, hachas (nuevas en Forever), armas de puño y dagas; dos a la vez.',
+   hoy:[
+     ['Tu rama: Combate','<p>Las guías coinciden en <strong>Combate</strong> para subir y para mazmorras. Sutileza solo es una alternativa con daga si el grupo sube siempre junto.</p>','Wowhead (18-11-2026), Icy Veins (18-11-2026), Method (14-11-2026). '+GUIA_F],
+     ['Venenos desde el nivel 20','<p>Misión de clase <strong>«Misión: posible, pero no probable»</strong>: empieza en Los Baldíos y se entrega a Shenthul, en Orgrimmar. Pon <strong>Veneno instantáneo</strong> en las dos armas.</p><p>Desde el 25-11-2026 los venenos y el Polvo cegador están, de forma temporal, ligados al recogerlo: no se compran en la subasta, <strong>te los fabricas tú</strong>.</p>','Icy Veins, Wowhead (fichas en español); Blizzard (correcciones en caliente, 25-11-2026). '+GUIA_F],
+     ['Qué pulsar al subir','<ol><li>Empieza escondido con <strong>Sigilo</strong> y la energía llena.</li><li><strong>Estocada</strong> cada vez que se ilumine.</li><li><strong>Golpe siniestro</strong> para sumar puntos de combo.</li><li><strong>Apuñalar</strong> (desde el 24) en cuanto esté listo.</li><li>Con 5 puntos, <strong>Eviscerar</strong>.</li></ol>','Icy Veins y Wowhead. '+GUIA_F],
+     ['En mazmorra con Towerbrünnen','<p>Deja que él coja el aggro antes de pegar y ponte a la <strong>espalda</strong> del enemigo. Antes del pull, <strong>Zapar</strong> deja fuera a un humanoide. <strong>Patada</strong> corta hechizos. Si un enemigo se vuelve contra ti, <strong>Amago</strong>.</p>','Icy Veins, Wowhead. '+GUIA_F]
+   ],
+   pj:[
+     ['Rama','<p><strong>Combate</strong>, para subir y para mazmorras. Para el 60: 16 puntos en Asesinato y 35 en Combate.</p>','Wowhead (18-11 y 24-11-2026), Icy Veins (18-11-2026). '+GUIA_F],
+     ['Talentos del 20 al 40','<ul><li>19-21: Desvío</li><li>22: Estocada (Wowhead aconseja reiniciar talentos al 20 para tenerla ya; precio del reinicio: pendiente)</li><li>23-24: Compostura</li><li>27-28: Experiencia con armas</li><li>29-31: Agresión</li><li>32: Ráfaga con espada</li><li>33-34: Especialización en doble empuñadura</li><li>37-41: Destello de acero</li></ul>','Wowhead (18-11-2026). Icy Veins da el mismo camino con otro orden. '+GUIA_F],
+     ['Atributos','<p>Daño del arma de la mano derecha → probabilidad de golpear (hasta el 8 %) → «Expertise» (nombre en español: pendiente) → agilidad → golpe crítico → fuerza → aguante.</p>','Icy Veins (04-11-2026) y Wowhead (30-10-2026, antes del lanzamiento). '+GUIA_F],
+     ['Armadura y armas','<p><strong>Cuero</strong>. Espadas, mazas, hachas (nuevas para el pícaro en Forever), armas de puño y dagas; dos a la vez desde el nivel 10. Cada tipo de arma se aprende con un maestro de armas.</p><p class="peq">Armas de fuego: pendiente de confirmar en Forever.</p>','Wowhead, Method (14-11-2026), Icy Veins. '+GUIA_F],
+     ['Lo que das al grupo','<p>Daño contra un objetivo, cortes de hechizos (Patada) y Ganzúa para cofres y algunas puertas. Ningún beneficio para el grupo.</p>','Icy Veins, Wowhead. '+GUIA_F]
+   ],
+   equipo:[
+     ['¿Qué equipo busco del 20 al 40?','<ul><li>Misiones de clase: Sello de Piroleña (anillo) y Hoja adornada con rubíes (espada).</li><li>Castillo de Colmillo Oscuro: Rebanadora de carnicero y Cuchilla de carnicero; con «Arugal debe morir», el Lacre de Sylvanas.</li><li>Monasterio Escarlata: con «En el Monasterio Escarlata», la espada «Sword of Omen».</li><li>La Ciudad Sumergida (35-40): el hacha «Bloodslash Axe».</li></ul><p class="peq">Los nombres entre comillas aún no tienen nombre en castellano (pendiente).</p><p>Atributos: agilidad y probabilidad de golpear.</p>','Icy Veins y Wowhead, para la Horda. '+GUIA_F]
+   ]
+ },
+ brujo:{
+   guia:'/mmo/wow-forever/tu-personaje/brujo/', guiaT:'Bruja o brujo',
+   hitos:[[20,'Súcubo o íncubo (misión) y Ritual de invocación'],[26,'Seducción (súcubo)'],[28,'Crear piedra de fuego'],[30,'Manáfago (misión); en Aflicción, Drenar vida como relleno'],[36,'Crear piedra de hechizos'],[40,'Destrucción para mazmorras: Incinerar y Sombras y llamas']],
+   hitosF:'Wowhead (Serenal, 24-11-2026; Zephan, 06 y 11-11-2026) e Icy Veins (16-11-2026). '+GUIA_F,
+   armadura:'Busca tela. Armas: dagas, varitas, espadas de una mano y bastones; ni escudos ni otras armas.',
+   hoy:[
+     ['Tu rama: aún sin decidir','<p>Lo que recomiendan las guías (no es una decisión del grupo):</p><ul><li><strong>Para subir sola: Aflicción</strong>; casi nunca obliga a parar a comer o beber. Desde el 27 se puede pasar a Demonología.</li><li><strong>Para mazmorras: Destrucción</strong>, mejor desde el 40.</li></ul>','Wowhead (Serenal, 24-11-2026; Zephan, 06-11-2026), Icy Veins (16-11-2026). '+GUIA_F],
+     ['Qué pulsar al subir (Aflicción)','<ol><li>Manda primero al demonio.</li><li><strong>Corrupción</strong>; <strong>Terror de agonía</strong> si el enemigo va a durar; <strong>Inmolar</strong> si tiene mucha vida.</li><li>Relleno: la <strong>varita</strong> hasta el 30; desde el 30, <strong>Drenar vida</strong>.</li><li>Con mucha vida y poco maná, <strong>Transfusión de vida</strong>.</li></ol>','Wowhead (Zephan, 11-11-2026). '+GUIA_F],
+     ['Antes de cada mazmorra','<ul><li><strong>Piedra de salud</strong> para cada uno.</li><li><strong>Piedra de alma</strong> a Fissel: si hay un wipe, revive.</li><li><strong>Ritual de invocación</strong> (desde el 20): con tres en la puerta se trae al cuarto. Gasta un fragmento de alma.</li></ul>','Wowhead, Icy Veins. '+GUIA_F],
+     ['Fragmentos de alma','<p>Todos los demonios salvo el diablillo cuestan un fragmento. Para conseguirlos, remata con <strong>Drenar alma</strong> de rango 1: si el enemigo muere mientras lo drenas, da uno seguro.</p>','Wowhead (Serenal, 24-11-2026). '+GUIA_F]
+   ],
+   pj:[
+     ['Rama','<p>Rama de Mortem: <strong>pendiente</strong> (sin decidir). Las guías: Aflicción para subir; Destrucción para mazmorras desde el 40. Cambiar de rama obliga a reiniciar talentos (precio: pendiente).</p>','Wowhead, Icy Veins. '+GUIA_F],
+     ['Talentos del 20 al 40 (Aflicción)','<ul><li>18-22: Poder profano</li><li>23-24: Energías demoníacas</li><li>25-27: Drenajes mejorados</li><li>28: Amplificar maldición</li><li>29-30: Terror de agonía mejorado</li><li>31-32: Supresión 5/5</li><li>33-35: Pandemia</li><li>36-37: Transfusión de vida mejorada y Succionar vida</li><li>38-40: Succión de alma</li></ul>','Wowhead (Zephan, 11-11-2026). La versión de Destrucción para mazmorras está en la guía completa. '+GUIA_F],
+     ['Qué demonio sacar','<ul><li><strong>Abisario</strong> (10): aguantar golpes mientras subes.</li><li><strong>Súcubo o íncubo</strong> (20): el que más daño hace.</li><li><strong>Manáfago</strong> (30): contra lanzadores de hechizos.</li><li><strong>Diablillo</strong>: en mazmorras, Pacto de sangre da aguante al grupo.</li></ul>','Wowhead (Serenal), Icy Veins. '+GUIA_F],
+     ['Atributos','<p>Poder con hechizos → crítico → golpe (para subir basta el 4 % de Supresión) → celeridad → espíritu → intelecto y aguante.</p>','Icy Veins (16-11-2026); Wowhead (03-11-2026, calculado con la beta). '+GUIA_F],
+     ['Armadura y armas','<p><strong>Tela</strong>. Dagas y varitas desde el nivel 1; espadas de una mano y bastones con un maestro de armas. Ni escudos ni otras armas.</p>','Icy Veins, Wowhead (Serenal). '+GUIA_F]
+   ],
+   equipo:[
+     ['¿Qué equipo busco del 20 al 40?','<ul><li>La <strong>varita</strong> es tu arma de verdad hasta el 30: la Varita mágica superior (nivel 13) se compra en la subasta o a un encantador.</li><li>Desde el 28, <strong>Crear piedra de fuego</strong> encanta tu arma; desde el 36, <strong>Crear piedra de hechizos</strong>.</li><li>Con Sastrería: piezas de tela de Sombras para brujo; se ligan al recogerlas (solo las lleva quien las fabrica).</li></ul><p class="peq">Botín para brujo de las mazmorras del 20 al 40: pendiente (sin fuente de Forever).</p>','Wowhead (Serenal, 24-11-2026). '+GUIA_F]
+   ]
+ },
+ guerrero:{
+   guia:'/mmo/wow-forever/tu-personaje/guerrero-proteccion/', guiaT:'Guerrero tanque (Protección)',
+   hitos:[[20,'Ataque de la victoria, Maestro de defensa (talento) y la misión «Habla con Ruga» (escudo)'],[23,'Última posición (talento)'],[25,'Vanguardia (talento): Embestir sin salir de Actitud defensiva'],[30,'Actitud rabiosa (misión) y Golpe de concusión (talento)'],[35,'Bastión (talento, 35-39)'],[40,'Placas y Embate con escudo (talento)']],
+   hitosF:'Wowhead (Riyani, guía de subida de Protección, 06-11-2026), Icy Veins (16-11-2026) y ForeverDB. '+GUIA_F,
+   armadura:'Busca malla hasta el nivel 40 y placas desde el 40. Escudo siempre, con arma a una mano.',
+   hoy:[
+     ['Tu rama: Protección, también para subir','<p>En Forever, <strong>Protección</strong> es la rama más rápida del guerrero para subir y la que tanquea: subes solo y tanqueas las mazmorras sin cambiar nada.</p>','Icy Veins (16-11-2026), Wowhead (Riyani, 06-11-2026). '+GUIA_F],
+     ['Qué pulsar al subir solo','<ol><li>Antes: <strong>Grito de guerra</strong> y <strong>Sanguinario</strong> para entrar con ira.</li><li>Entra con <strong>Embestir</strong> (desde el 25, en Actitud defensiva).</li><li><strong>Bloquear con escudo</strong> y <strong>Revancha</strong> cada vez que se encienda.</li><li><strong>Ataque de la victoria</strong> tras matar.</li><li><strong>Golpe heroico</strong> solo si sobra ira (más de 30).</li></ol>','Icy Veins y Wowhead. '+GUIA_F],
+     ['En mazmorra (varios enemigos)','<ol><li><strong>Trueno</strong> nada más llegar (hasta cuatro enemigos).</li><li><strong>Revancha</strong> (y desde el 40, <strong>Embate con escudo</strong>), cambiando con Tab al que menos amenaza tenga.</li><li>Si un enemigo va a por otro: <strong>Irritar</strong>. Si se escapan varios: <strong>Grito desafiante</strong>.</li><li>Apuros: <strong>Muro de escudo</strong> y <strong>Última posición</strong>.</li></ol>','Icy Veins. '+GUIA_F],
+     ['Con el grupo','<p>Marca objetivos (calavera el primero, cruz el segundo). No empieces el siguiente pull si Fissel está bebiendo o sin maná. Pide al resto que esperen dos o tres golpes tuyos.</p>','Icy Veins. Menú de marcas en el cliente en castellano: pendiente. '+GUIA_F]
+   ],
+   pj:[
+     ['Rama','<p><strong>Protección</strong>, para subir y para tanquear. Para el 60: 2/17/32 en mazmorras (Icy Veins) o 4/15/32 (Wowhead).</p>','Icy Veins (16-11-2026), Wowhead (04 y 06-11-2026). '+GUIA_F],
+     ['Talentos del 20 al 40','<ul><li>20-21: Maestro de defensa</li><li>22: Trueno mejorado</li><li>23: Última posición</li><li>24, 26, 27: Desafío (más amenaza)</li><li>25: Vanguardia</li><li>28-29: Sanguinario mejorado</li><li>30: Golpe de concusión</li><li>31-33: Ira enfocada</li><li>34: Muro de escudo mejorado</li><li>35-39: Bastión</li><li>40: Embate con escudo</li></ul>','Wowhead (Riyani, 06-11-2026); Icy Veins cambia poco el orden. '+GUIA_F],
+     ['Las tres actitudes','<ul><li><strong>Actitud de batalla</strong>: desde el 1.</li><li><strong>Actitud defensiva</strong> (misión del 10): aquí se queda el tanque casi siempre.</li><li><strong>Actitud rabiosa</strong> (misión del 30, «El isleño»): Interceptar e Ira rabiosa, que quita el miedo.</li></ul>','Icy Veins, Wowhead en español. '+GUIA_F],
+     ['Atributos para subir','<p>Daño del arma → golpe (acierto) y pericia → fuerza → agilidad y crítico → armadura y aguante.</p>','Icy Veins (16-11-2026). '+GUIA_F],
+     ['Armadura y armas','<p><strong>Malla</strong> hasta el 40; <strong>placas</strong> desde el 40. El tanque lleva <strong>arma a una mano y escudo</strong>. Si dos armas son parecidas, mejor la rápida.</p>','Icy Veins, ForeverDB, Wowhead. '+GUIA_F]
+   ],
+   equipo:[
+     ['¿Qué equipo busco del 20 al 40?','<ul><li>Misión de clase del 20, «Habla con Ruga»: escudo <strong>Bastión de Ruga</strong>; después, «Armadura brutal»: <strong>Camisote brutal</strong>.</li><li>Cuevas de los Lamentos: Espalda de Kresh (escudo).</li><li>Castillo de Colmillo Oscuro: Emblema de comandante (escudo).</li><li>Monasterio Escarlata (Catedral): Égida del Comandante Escarlata (escudo).</li></ul><p>Atributos: fuerza y aguante; desde el 40, piezas de placas.</p>','Icy Veins (16-11-2026). '+GUIA_F]
+   ]
  }
 };
 function consejosDe(p){ return p?CONSEJOS[p.clase]||null:null; }
 function pendClase(p,que){
- return '<div class="pend"><p><strong>'+esc(que)+' para '+esc(p.claseTxt.toLowerCase())+': pendiente.</strong> El asesor todavía no tiene datos con fuente para esta clase. Llegarán con la guía «Tu personaje» de La Barbarie (en preparación). No se ponen consejos de otra clase.</p></div>';
+ return '<div class="pend"><p><strong>'+esc(que)+' para '+esc(p.claseTxt.toLowerCase())+': pendiente.</strong> El asesor todavía no tiene datos con fuente para esta clase. No se ponen consejos de otra clase.</p></div>';
+}
+/* Enlace a la guía de la clase (web pública, sin JS). */
+function tarjetaGuia(C){
+ return '<div class="card"><h3>Guía completa</h3><p>Talentos, qué pulsar, equipo y fuentes de todo lo de arriba: <a class="btn" href="'+C.guia+'">'+esc(C.guiaT)+'</a></p><p class="fuente">Guías de páginas públicas, no probadas en el juego por el grupo. '+GUIA_F+'</p></div>';
 }
 function tarjeta(c,clase){ return '<div class="card'+(clase?' '+clase:'')+'"><h3>'+c[0]+'</h3>'+c[1]+'<p class="fuente">'+c[2]+'</p></div>'; }
 
@@ -1672,12 +1751,16 @@ function renderHoy(){
  }
  if(!nivel) html+='<div class="card"><h3>Tu nivel</h3><p>Sin apuntar. Apúntalo en Personaje: el asesor lo usa para el equipo y los avisos.</p><p><button class="btn" onclick="showTab(\'pj\')">Ir a Personaje</button></p></div>';
  if(C){
-   var prox=null; if(nivel) C.hitos.forEach(function(h){ if(prox===null&&h>nivel) prox=h; });
+   var prox=null; if(nivel) C.hitos.forEach(function(h){ if(prox===null&&h[0]>nivel) prox=h; });
    if(prox!==null){
-     html+='<div class="card"><h3>Próximo hito</h3><p>Nivel <strong>'+prox+'</strong>: te faltan '+(prox-nivel)+' '+(prox-nivel===1?'nivel':'niveles')+'. Ahí se aprende algo importante.</p>'+
+     html+='<div class="card"><h3>Próximo hito</h3><p>Nivel <strong>'+prox[0]+'</strong>: te faltan '+(prox[0]-nivel)+' '+(prox[0]-nivel===1?'nivel':'niveles')+'. Llega: '+esc(prox[1])+'.</p>'+
+           '<p class="fuente">'+C.hitosF+'</p></div>';
+   }else if(!nivel){
+     html+='<div class="card"><h3>Hitos por nivel</h3><ul>'+C.hitos.map(function(h){ return '<li><strong>'+h[0]+'</strong>: '+esc(h[1])+'</li>'; }).join('')+'</ul>'+
            '<p class="fuente">'+C.hitosF+'</p></div>';
    }
    C.hoy.forEach(function(c){ html+=tarjeta(c); });
+   html+=tarjetaGuia(C);
  }else html+=pendClase(p,'Consejos de subida');
  var txtB=dias>=0?('Faltan <strong>'+dias+' días</strong>.'):('Abrieron hace <strong>'+(-dias)+' días</strong>.');
  html+='<div class="card"><h3>Bandas del 2026-12-09</h3><p>'+txtB+' '+(nivel?'Con nivel '+nivel:'Con el grupo en el nivel '+GRUPO_NIVEL+' (dato del grupo, '+GRUPO_NIVEL_F+')')+' y las tres bandas pidiendo nivel 60, la meta realista son las mazmorras de 5 (falta un quinto jugador).</p><p class="fuente">Blizzard, allthings.how · 2026-11-13. Valoración propia del asesor.</p></div>';
@@ -1713,7 +1796,11 @@ function pintaPj(){
  document.getElementById('pj-nivel-fecha').textContent=textoNivel(f);
  document.getElementById('ficha-salida').value=''; msg('ficha-msg','');
  var C=consejosDe(p), h='';
- if(C) C.pj.forEach(function(c,i){ h+=tarjeta(c,i<3?'aviso':''); });
+ if(C){
+   C.pj.forEach(function(c,i){ h+=tarjeta(c,i<3?'aviso':''); });
+   h+='<div class="card"><h3>Hitos por nivel</h3><ul>'+C.hitos.map(function(x){ return '<li><strong>'+x[0]+'</strong>: '+esc(x[1])+'</li>'; }).join('')+'</ul><p class="fuente">'+C.hitosF+'</p></div>';
+   h+=tarjetaGuia(C);
+ }
  else h=pendClase(p,'Consejos de rama, rotación y armadura');
  document.getElementById('pj-clase').innerHTML=h;
 }
@@ -1743,7 +1830,7 @@ function pintaHuecos(){
  });
  document.getElementById('pj-huecos').innerHTML=h;
  var C=consejosDe(P());
- document.getElementById('equipo-clase').innerHTML=C?(tarjeta(C.equipo,'aviso')+'<div class="card"><h3>Aviso fijo</h3><p class="peq">La exportación de la subasta no dice el tipo de armadura. '+C.armadura+'</p></div>'):pendClase(P(),'Qué equipo buscar');
+ document.getElementById('equipo-clase').innerHTML=C?(C.equipo.map(function(c,i){ return tarjeta(c,i?'':'aviso'); }).join('')+'<div class="card"><h3>Aviso fijo</h3><p class="peq">La exportación de la subasta no dice el tipo de armadura. '+C.armadura+'</p></div>'+tarjetaGuia(C)):pendClase(P(),'Qué equipo buscar');
 }
 function eqSave(sl,v){ var f=F(); if(!f) return; f.eq[sl]=v; save(); renderHoy(); }
 function huecoToggle(sl,v){ var f=F(); if(!f) return; f.huecos[sl]=!!v; save(); }
@@ -1781,7 +1868,7 @@ function profSave(){
 /* El número entre paréntesis del nombre es el nivel que pide el objeto. */
 function nivelPide(nombre){ var m=/\((\d+)\)/.exec(String(nombre)); return m?parseInt(m[1],10):null; }
 function comprasEquipo(ah){
- var C=consejosDe(P()), SUF=C?C.sufijos:[];
+ var C=consejosDe(P()), SUF=(C&&C.sufijos)||[];
  var nivel=num(FD().nivel), lo=Math.max(1,nivel-4), hi=nivel+1, out=[];
  if(!nivel) return out;
  filas(ah).forEach(function(r){
@@ -1800,7 +1887,8 @@ function comprasHTML(ah){
  var nivel=num(FD().nivel), lo=Math.max(1,nivel-4), hi=nivel+1;
  var h='<p class="peq">Para '+esc(p.n)+'. Subida del '+fmtTS(ah.ts)+badgeEdad(ah)+'.'+(nivel?' Nivel pedido entre '+lo+' y '+hi+' (tu nivel: '+nivel+').':'')+'</p>';
  h+='<ul><li><strong>Bolsa de lino</strong>: '+fmtC(precioDe('Bolsa de lino',ah))+'</li></ul>';
- if(!consejosDe(p)) return h+'<p class="peq">Compras por sufijo para '+esc(p.claseTxt.toLowerCase())+': pendiente (el asesor no tiene todavía una tabla de sufijos con fuente para esta clase).</p>';
+ var C=consejosDe(p);
+ if(!C||!C.sufijos) return h+'<p class="peq">Compras por sufijo para '+esc(p.claseTxt.toLowerCase())+': pendiente (el asesor no tiene todavía una tabla de sufijos con fuente para esta clase).</p>';
  if(!nivel) return h+'<p class="peq">Apunta tu nivel en Personaje para ver equipo a tu nivel.</p>';
  if(ah.ext){
    h+='<p class="peq">Extracto de la subida: faltan los objetos de equipo. Sube el CSV completo para ver compras por sufijo.</p>';
@@ -1815,7 +1903,7 @@ function comprasHTML(ah){
  h+='<div class="tscroll" tabindex="0" role="region" aria-label="Tabla: Compras que te sirven"><table><thead><tr><th>Objeto</th><th>Sufijo</th><th>Pide nivel</th><th>Precio</th></tr></thead><tbody>';
  out.forEach(function(o){ h+='<tr><td>'+esc(o.r[1])+'</td><td>'+esc(o.suf)+'</td><td>'+o.np+'</td><td>'+fmtC(o.r[0])+'</td></tr>'; });
  h+='</tbody></table></div>';
- h+='<p class="peq">'+(total>25?'Se muestran los 25 más baratos de '+total+'. ':'')+'Antes de comprar: '+consejosDe(p).armadura+' La exportación no lo dice.</p>';
+ h+='<p class="peq">'+(total>25?'Se muestran los 25 más baratos de '+total+'. ':'')+(C.sufijosNota?C.sufijosNota+' ':'')+'Antes de comprar: '+C.armadura+' La exportación no lo dice.</p>';
  return h;
 }
 function renderEquipo(){

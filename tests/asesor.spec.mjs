@@ -198,6 +198,44 @@ test("migración: un estado de antes del 2026-11-30 no pierde nada y cada dato a
   for (const t of ["Fissel Kasteaya", "Woldrik Wulf", "Mortem Freeman", "Towerbrünnen Hightower", "Nivel: 14", "Nivel: 9", "Nivel: 18", "Nivel: 20"]) expect(her).toContain(t);
 });
 
+// Consejos por clase (de las guías «Tu personaje»): cada clase los suyos, nunca los del chamán.
+const PROPIO = { fissel: "Onda de curación", woldrik: "Misión: posible, pero no probable", mortem: "Aflicción", tower: "Revancha" };
+const DE_CHAMAN = ["Onda de curación", "Escudo de agua", "Restauración", "Mejora", "tótem", "Tótem"];
+const GUIA = { fissel: "chaman-restauracion", woldrik: "picaro-combate", mortem: "brujo", tower: "guerrero-proteccion" };
+const PROPIO_EQ = { fissel: "sanación con hechizos", woldrik: "Lacre de Sylvanas", mortem: "Varita mágica superior", tower: "Bastión de Ruga" };
+
+test("consejos por clase: Hoy, Personaje y Equipo con fuente y enlace a la guía de su clase", async ({ page }) => {
+  for (const k of ["fissel", "woldrik", "mortem", "tower"]) {
+    await page.goto("about:blank");
+    await abrirAsesor(page, `#${k}/hoy`, { pj: null });
+    const href = `/mmo/wow-forever/tu-personaje/${GUIA[k]}/`;
+    for (const [tab, propio] of [["hoy", PROPIO[k]], ["pj", null], ["equipo", PROPIO_EQ[k]]]) {
+      await page.evaluate((t) => showTab(t), tab);
+      const caja = page.locator(tab === "hoy" ? "#hoy-lista" : tab === "pj" ? "#pj-clase" : "#equipo-clase");
+      const txt = await caja.innerText();
+      if (propio) expect(txt, `${k}/${tab}`).toContain(propio);
+      expect(txt, `${k}/${tab}`).not.toContain("pendiente.\n"); // ya no sale el «pendiente» de clase sin datos
+      expect(txt).not.toContain("todavía no tiene datos con fuente");
+      expect(txt, `${k}/${tab}: fuente`).toContain("Consultado el 2026-11-30");
+      await expect(caja.locator(`a[href="${href}"]`), `${k}/${tab}: guía`).toHaveCount(1);
+      if (k !== "fissel") for (const t of DE_CHAMAN) expect(txt, `chamán en ${k}/${tab}`).not.toContain(t);
+    }
+    // Personaje: los hitos por nivel de su clase.
+    await page.evaluate(() => showTab("pj"));
+    await expect(page.locator("#pj-clase")).toContainText("Hitos por nivel");
+  }
+  // Fissel: sanador (Restauración) y Mejora solo para subir solo.
+  await page.goto("about:blank");
+  await abrirAsesor(page, "#fissel/hoy", { pj: null });
+  await expect(page.locator("#hoy-lista")).toContainText("Tu papel: sanador (Restauración)");
+  await expect(page.locator("#hoy-lista")).toContainText("Si subes solo (Mejora)");
+  // Próximo hito con el nivel apuntado: Towerbrünnen 23 → 25, Vanguardia.
+  await page.goto("about:blank");
+  await abrirAsesor(page, "#tower/hoy", { pj: null });
+  await page.evaluate(() => { F().nivel = 23; F().nivelF = "2026-11-30"; save(); renderHoy(); });
+  await expect(page.locator("#hoy-lista")).toContainText("Nivel 25: te faltan 2 niveles. Llega: Vanguardia");
+});
+
 test("¿Quién eres?: las cuatro fichas son iguales y los consejos van por la clase del elegido", async ({ page }) => {
   await page.evaluate(() => localStorage.clear());
   await page.goto("about:blank");
@@ -213,11 +251,8 @@ test("¿Quién eres?: las cuatro fichas son iguales y los consejos van por la cl
     await expect(page.locator("#wp-hoy")).toBeVisible();
     porPj[k] = await ids();
     const hoy = await page.locator("#hoy-lista").innerText();
-    if (k === "fissel") expect(hoy).toContain("Choque de llamas");
-    else {
-      expect(hoy, `consejos de chamán para ${k}`).not.toContain("Choque de llamas");
-      expect(hoy).toContain("pendiente");
-    }
+    expect(hoy, `consejos de ${k}`).toContain(PROPIO[k]);
+    if (k !== "fissel") for (const t of DE_CHAMAN) expect(hoy, `consejos de chamán para ${k}`).not.toContain(t);
   }
   // Mismos campos y botones en las pestañas personales de los cuatro.
   expect(porPj.woldrik).toEqual(porPj.fissel);
