@@ -21,6 +21,7 @@ const profesiones = await getAllGuides();
 const guias = await getAllGuiasWow();
 const deApartado = (id: IdApartadoWow) => guias.filter((g) => g.data.apartado === id);
 const empieza = deApartado("empieza-aqui");
+const calendario = deApartado("calendario");
 
 // Bloques del centro, en el orden del encargo.
 const BLOQUES: IdApartadoWow[] = ["tu-personaje", "subir-de-nivel", "mazmorras-y-bandas", "profesiones-y-oro", "accesorios", "rol-en-azeroth"];
@@ -92,7 +93,7 @@ const mensajes = [
               <ul class="tz-puerta-enlaces" role="list">
                 {lista.map((g) => <li><a href={hrefGuiaWow(g.data.apartado, g.data.slug)}><span class="tz-puerta-nombre">{g.data.titulo}</span><span aria-hidden="true">›</span></a></li>)}
                 <li><a href={hrefApartadoWow(id)}><span class="tz-puerta-nombre">Guías de profesiones<span class="tz-puerta-detalle">Cómo empezar, rangos y ruta para subir</span></span><span class="tz-puerta-cifra">{profesiones.length}</span><span aria-hidden="true">›</span></a></li>
-                <li><a href="/mmo/wow-forever/asesor/"><span class="tz-puerta-nombre">La subasta y el oro, en el asesor<span class="tz-puerta-detalle">Precios de nuestras subidas de la subasta</span></span><span aria-hidden="true">›</span></a></li>
+                <li><a href="/mmo/wow-forever/asesor/#mmo-subasta"><span class="tz-puerta-nombre">La subasta en el asesor<span class="tz-puerta-detalle">Pestaña Comercio: precios de nuestras subidas de la subasta</span></span><span aria-hidden="true">›</span></a></li>
               </ul>
             ) : lista.length > 0 ? (
               <>
@@ -117,13 +118,20 @@ const mensajes = [
     <section class="tz-seccion" aria-labelledby="s-calendario">
       <Titulo id="s-calendario" numero="09">{APARTADOS.calendario.titulo}</Titulo>
       <dl class="tz-datos tz-datos--ancho tz-medida">
+        <div><dt>Del 7 al 13 de diciembre de 2026</dt><dd>Feria de la Luna Negra en Mulgore, cerca de Cima del Trueno: <a class="tz-enlace" href={hrefGuiaWow("calendario", "eventos-del-juego")}>la feria y las festividades</a>.</dd></div>
         <div><dt>9 de diciembre de 2026</dt><dd>Abren las tres primeras bandas, para nivel 60: <a class="tz-enlace" href={hrefGuiaWow("mazmorras-y-bandas", "bandas")}>las bandas del 9 de diciembre</a>.</dd></div>
         <div><dt>Invierno 2026-27</dt><dd>Llega el modo Hardcore (muerte permanente). Sin fecha.</dd></div>
         <div><dt>Primavera de 2027</dt><dd>Dos bandas nuevas (10 y 20 jugadores), dos mazmorras, una zona nueva con misiones y una cadena legendaria. Sin fecha.</dd></div>
         <div><dt>Verano de 2027</dt><dd>Una banda clásica renovada, otra banda, dos mazmorras y cambios en profesiones y en el Legado. Sin fecha.</dd></div>
         <div><dt>Quedadas de la hermandad</dt><dd><Pendiente /></dd></div>
       </dl>
-      <p class="tz-ref" style="margin:var(--e-3) 0 0">Fuentes: Blizzard (artículo de las bandas, 20 de octubre de 2026, y artículo del lanzamiento, 4 de noviembre de 2026) y su hoja de ruta, recogida por Icy Veins y Wowhead. Blizzard avisa de que lo que no tiene fecha puede cambiar. Comprobado el 30 de noviembre de 2026.</p>
+      <p class="tz-ref" style="margin:var(--e-3) 0 0">Fuentes: Blizzard (artículo de las bandas, 20 de octubre de 2026, y artículo del lanzamiento, 4 de noviembre de 2026) y su hoja de ruta, recogida por Icy Veins y Wowhead; la feria, Wowhead. Blizzard avisa de que lo que no tiene fecha puede cambiar. Comprobado el 30 de noviembre de 2026.</p>
+      {calendario.length > 0 && (
+        <ul class="tz-puerta-enlaces" role="list" style="margin-top:var(--e-6)">
+          {calendario.map((g) => <li><a href={hrefGuiaWow(g.data.apartado, g.data.slug)}><span class="tz-puerta-nombre">{g.data.titulo}</span><span aria-hidden="true">›</span></a></li>)}
+          <li><a href={hrefApartadoWow("calendario")}><span class="tz-puerta-nombre">Todo «{APARTADOS.calendario.titulo}»</span><span class="tz-puerta-cifra">{calendario.length}</span><span aria-hidden="true">›</span></a></li>
+        </ul>
+      )}
     </section>
 
     <section class="tz-seccion" aria-labelledby="s-hermandad">

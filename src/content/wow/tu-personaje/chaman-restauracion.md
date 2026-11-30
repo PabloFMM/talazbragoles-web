@@ -65,6 +65,10 @@ fuentes:
     url: "https://www.warcrafttavern.com/forever/guides/shaman-leveling/"
     que: "Mejora como camino más limpio para subir. Sus talentos son de la beta (tope 30)."
     consultado: 2026-11-30
+  - titulo: "Wowhead: Dual Spec Costs 50 Gold at Level 40"
+    url: "https://www.wowhead.com/forever/news/dual-spec-costs-50-gold-at-level-40-unlock-secondary-talent-tree-383835"
+    que: "La doble especialización se compra al nivel 40 por 50 de oro en el instructor de clase (noticia de hacia el 12 de noviembre de 2026)."
+    consultado: 2026-11-30
 videos:
   - titulo: "WoW FOREVER: ¡La MEJOR SPEC para LEVEAR SOLO con CADA CLASE!"
     canal: "Jabo"
@@ -105,7 +109,7 @@ Aquí las fuentes **no coinciden** en una sola rama, y conviene saberlo:
 - **Para subir en solitario: Mejora** (cuerpo a cuerpo con arma grande). Lo dicen Wowhead («si subes solo, juega Mejora», guía del 4-11), Icy Veins («no se recomienda subir solo como Restauración», 16-11), Method («Mejora es la rama más fuerte para subir», 24-11), Mobalytics (22-11) y Warcraft Tavern (con talentos de la beta). Restauración, sola, hace poco daño y gasta mucho maná.
 - **Para mazmorras y para subir en grupo: Restauración.** Wowhead (24-11) usa los mismos talentos para [mazmorra](/mmo/wow-forever/empieza-aqui/glosario/#mazmorra) que para banda, y dice que como sanador lo ideal es subir en grupo.
 
-Cómo encajarlo: mientras La Barbarie suba junta, Fissel puede ir de Restauración. Si un día sube solo, Mejora va más rápido. Los [talentos](/mmo/wow-forever/empieza-aqui/glosario/#talentos) se cambian en el [instructor](/mmo/wow-forever/empieza-aqui/glosario/#instructor) de clase de una capital (pendiente: precio). Según Blizzard, desde el **nivel 40** hay **doble especialización**: dos juegos de talentos guardados (por ejemplo, Mejora y Restauración).
+Cómo encajarlo: mientras La Barbarie suba junta, Fissel puede ir de Restauración. Si un día sube solo, Mejora va más rápido. Los [talentos](/mmo/wow-forever/empieza-aqui/glosario/#talentos) se cambian en el [instructor](/mmo/wow-forever/empieza-aqui/glosario/#instructor) de clase de una capital (pendiente: precio). Según Blizzard, desde el **nivel 40** hay **doble especialización**: dos juegos de talentos guardados (por ejemplo, Mejora y Restauración). Cuesta 50 de oro en el instructor de clase, según Wowhead.
 
 Si sube solo con Mejora, lo básico según Method y Mobalytics:
 
@@ -253,7 +257,7 @@ Correcciones en caliente (hilo oficial):
 
 ## Lo que falta por confirmar
 
-- Precio de cambiar talentos en el instructor antes del 40, y de la doble especialización.
+- Precio de cambiar talentos en el instructor antes del 40 (la doble especialización cuesta 50 de oro, según Wowhead).
 - Objetos concretos de Restauración entre el 20 y el 40.
 - Qué juego de tótems llega al 30 y cuál al 40.
 - Las guías de rotación y atributos de Wowhead son del 1-11, anteriores al lanzamiento. Su texto sobre Mareas vivas no coincide con la ficha actual del hechizo.

@@ -3,11 +3,11 @@
 Última revisión: 2026-11-15.
 
 ## Reglas de la subasta de Forever
-- Comisión al vender: 5 %. Fuente: EpicCarry. Comprobado: 2026-11-13.
-- Depósito al publicar: 1 de plata como mínimo por anuncio. Fuentes: EpicCarry, Icy Veins. Comprobado: 2026-11-13.
-- El depósito se devuelve si se vende.
-- Si no se vende: las fuentes no coinciden. La web cuenta que se pierde (criterio prudente).
-- Blizzard estudia bajar el mínimo a 1 de cobre. Sin fecha. Fuente: Icy Veins.
+- Comisión al vender: 5 % en la subasta de la Horda, 15 % en la neutral (Blackwater). Fuente: ForeverDB, tabla del cliente del lanzamiento (2026-11-03); ni Blizzard ni Wowhead dan cifra. Antes: EpicCarry. Comprobado: 2026-11-30.
+- **Depósito (corregido el 2026-11-30, MMO 5/6):** al salir el juego el mínimo era 1 de plata (Wowhead, Icy Veins 8-11). Blizzard anunció 1 cobre el 10-11 y lo pasó al mantenimiento del 17-11 (18-11 en Europa); Wowhead (Squishei, 18-11) lo da en el juego: **mínimo 1 cobre**. Depósito en subasta de facción: 5 %, 20 % o 60 % del precio de venta al vendedor para 2, 8 o 24 h (Wowhead 18-11). Lo de que Blizzard «What's New» hablara de 1 cobre era falso: ese artículo no habla de la subasta.
+- El depósito se devuelve si se vende; se pierde si caduca o se cancela (Wowhead, ~7-11).
+- **Pendiente en el asesor:** sigue con 1 de plata por defecto en «Las reglas de la subasta» y en el texto de «Oportunidades» (`web/index.html`). Tarjeta aparte; el usuario puede cambiar el valor en la página.
+- Guía publicada: `/mmo/wow-forever/profesiones-y-oro/usar-la-subasta/`.
 - Los dos valores se pueden cambiar en la página («Las reglas de la subasta»).
 
 ## Precio usado en los cálculos
@@ -151,7 +151,7 @@
 ## Almacén, libro y montura (cálculos)
 - Almacén: valor = cantidad × precio más bajo de la última subida. Total con y sin comisión. Sin precio: «pendiente».
 - Libro: compras, ventas, ventas sin comisión y balance. No cuenta depósitos perdidos ni ventas al vendedor.
-- Montura: último apunte de plata frente a 100 de oro (dato de beta, EpicCarry).
+- Montura: último apunte de plata frente a 100 de oro (antes «dato de beta, EpicCarry»; confirmado tras el lanzamiento por Wowhead, «Learning to Ride», 21-11: Aprendiz jinete 100 oro, la primera montura gratis, 10 % menos con Honorable; brujos por misión de clase. Doble especialización: 50 oro al 40, Wowhead ~12-11). El texto del asesor aún dice «dato de beta»: pendiente de tarjeta aparte.
 
 ## Buscador
 - Orden: de más barato a más caro. Máximo 25; si hay más, se dice cuántos.
