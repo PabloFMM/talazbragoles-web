@@ -33,7 +33,7 @@ export const APARTADOS: Record<IdApartadoWow, ApartadoWow> = {
     id: "empieza-aqui",
     titulo: "Empieza aquí",
     texto: "Para quien llega nuevo o vuelve después de años: qué es WoW Forever, cómo se entra y las palabras que usa todo el mundo.",
-    previsto: ["Qué es WoW Forever", "Instalar y entrar", "Crear un personaje de la Horda", "La pantalla y los controles", "Chat, canales y hermandad", "Glosario"],
+    previsto: [],
   },
   "tu-personaje": {
     id: "tu-personaje",
