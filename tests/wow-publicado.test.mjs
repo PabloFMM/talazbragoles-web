@@ -96,6 +96,11 @@ test("las anclas internas de las guías existen (glosario: un ancla por término
   const rutas = ["/mmo/wow-forever/", ...guias().map((g) => `/mmo/wow-forever/${g.apartado}/${g.slug}/`)];
   for (const r of rutas) {
     for (const [, destino, ancla] of main(pagina(r)).matchAll(/href="(\/mmo\/[^"#?]*)#([^"]+)"/g)) {
+      const pj = /^(fissel|woldrik|mortem|tower)\/([a-z]+)$/.exec(ancla);
+      if (destino === "/mmo/wow-forever/asesor/" && pj) { // el asesor enruta con «#<personaje>/<pestaña>»
+        assert.ok(ids(pagina(destino)).has(`wp-${pj[2]}`), `${r} enlaza a la pestaña «${pj[2]}» del asesor, que no existe`);
+        continue;
+      }
       assert.ok(ids(pagina(destino)).has(decodeURIComponent(ancla)), `${r} enlaza a ${destino}#${ancla}, ancla que no existe`);
     }
   }

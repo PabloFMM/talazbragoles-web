@@ -118,6 +118,16 @@ videos:                           # opcional; SOLO enlaces (el esquema rechaza /
 - Vídeos usados (trayectoria comprobada el 2026-11-30): Jabo (canal desde 2016, 1206 vídeos, 43,9 mil suscriptores, WoW desde antes de Forever), NorgannonHH (desde 2008, 23,8 mil, todo WoW en castellano), Icy Veins Gaming (canal de la web). LunaInerte (1,09 mil) y Soek (157 suscriptores) NO se usan: sin trayectoria.
 - Pendientes que deja: conjunto de reglas y Discord de La Barbarie; lista de raciales de Forever; capital de los cielonatos; nombre de «debuff» en el cliente; desde qué nivel hay talentos en Forever; cómo funciona la tirada de botín en Forever (lo publicado es de Classic/2012); botones de la aplicación de Battle.net en castellano.
 
+### Hecho en MMO 3/6 (2026-11-30, rama `hermes/mmo-3-personaje`)
+
+- Apartado **Tu personaje**: 4 guías en `src/content/wow/tu-personaje/` (`chaman-restauracion`, `picaro-combate`, `brujo` con título «Bruja o brujo», `guerrero-proteccion`), mismo esquema de 9 apartados (papel, rama para subir/para grupo, talentos 20-40 y 40-60, qué pulsar, atributos, equipo, jugar con los otros tres, novedades de Forever, lo que falta). Su lista `previsto` quedó vacía. Cada guía enlaza la ficha del personaje en el asesor (`/mmo/wow-forever/asesor/#<pj>/pj`); los tests de enlaces aceptan `#<fissel|woldrik|mortem|tower>/<pestaña>` si la pestaña `wp-<pestaña>` existe.
+- La portada: cada miembro de «La hermandad» enlaza su guía; el bloque de un apartado con guías ya no pinta «En preparación: .» si `previsto` está vacío.
+- Ramas según las fuentes (2026-11-30): chamán = Mejora para subir solo, Restauración en grupo y mazmorras (doble especialización desde el 40, Blizzard); pícaro = Combate para todo (Method: Sutileza si se sube siempre en grupo); brujo = Aflicción para subir, Destrucción en mazmorras desde el 40 (sin afirmar la de Mortem); guerrero = **Protección también para subir** (Icy Veins y Wowhead: en Forever Armas/Furia suben peor).
+- Nombres del cliente: las posturas del guerrero son «Actitud de batalla / defensiva / rabiosa»; la rama del pícaro sigue siendo «Combate»; Razorfen Kraul = Horado Rajacieno.
+- Corrección del 25-11: venenos del pícaro y Polvo cegador pasan temporalmente a «se liga al recogerlo» (Woldrik se los fabrica).
+- Vídeos (trayectoria comprobada): Jabo (es), NorgannonHH (es), Dehiven (es, 556 vídeos desde 2016, canal pequeño), Mobalytics (en), Kunen (es, desde 2024, acompañado de Crix Forever), Crix Forever (en, desde 2015), Kargoz (en, desde 2007). Descartados por canal nacido con Forever: Anton WoW, WoW Forever Esp, WoW Forever Insider, Don Huevo, Fhergan PLAY; Grindilow (patrocinado por venta de oro).
+- Pendientes que deja: precio de reiniciar talentos y de la doble especialización; objetos de Restauración y de brujo del 20-40; nombres en español de objetos nuevos y de «Expertise»; si el pícaro usa armas de fuego; menú de marcas en el cliente; qué juego de tótems llega al 30 y al 40; contradicciones anotadas en cada guía («Lo que falta por confirmar»). Asesor: sus «pendiente» de pícaro, bruja y guerrero pueden enlazar a estas guías (tarjeta aparte).
+
 ## 6. Decisiones nuevas del grupo
 
 - 2026-11-30: nombres completos: Fissel Kasteaya, Woldrik Wulf, Mortem Freeman, Towerbrünnen **Hightower**.

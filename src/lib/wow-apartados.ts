@@ -39,7 +39,7 @@ export const APARTADOS: Record<IdApartadoWow, ApartadoWow> = {
     id: "tu-personaje",
     titulo: "Tu personaje",
     texto: "Una guía corta por clase de los miembros: talentos, qué pulsar y en qué orden, atributos y equipo por tramos.",
-    previsto: ["Chamán sanador (Restauración)", "Pícaro de Combate", "Brujo", "Guerrero tanque (Protección)"],
+    previsto: [],
   },
   "subir-de-nivel": {
     id: "subir-de-nivel",

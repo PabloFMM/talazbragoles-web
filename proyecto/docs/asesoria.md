@@ -83,3 +83,6 @@ Formato: dato · fuente · fecha de comprobación. Última revisión: 2026-11-13
 ## Asesor: consejos por clase (2026-11-30)
 - Cada consejo de clase sale solo para esa clase (`CONSEJOS` en `web/index.html`). Con datos: chamán (los de «Chamán», arriba). Pícaro, bruja/brujo y guerrero: «pendiente» en Hoy, Personaje, Equipo y compras por sufijo, hasta que haya fuentes (guía «Tu personaje», MMO 3/6). Nunca consejos de chamán para otra clase.
 - Fissel: en grupo, sanador (Restauración). Los consejos de subida del chamán son de Mejora (con su fuente) y se presentan así: «para subir en solitario, las guías recomiendan Mejora».
+
+## Guías por clase (MMO 3/6, 2026-11-30)
+- Publicadas en `/mmo/wow-forever/tu-personaje/`: chamán sanador, pícaro de Combate, bruja o brujo, guerrero tanque. Fuentes y fechas en el frontmatter de cada `.md` (`repo-mmo/src/content/wow/tu-personaje/`). Mejora sigue siendo la rama para subir en solitario del chamán (Wowhead 4-11, Icy Veins 16-11, Method 24-11); en grupo, Restauración.
