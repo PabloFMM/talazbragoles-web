@@ -4,4 +4,4 @@ nombreCorto: "Cerrada"
 tipo: "cerrada"
 ---
 
-Sin licencia abierta: copiar, adaptar o publicar algo basado en el juego pide permiso del titular. En cada juego se cita la fuente que lo dice.
+Sin licencia abierta. Copiar, traducir o adaptar el texto, el arte, los nombres o la marca del juego pide permiso del titular. Las ideas y las mecánicas no están protegidas por sí solas. Algunas editoriales tienen programas o políticas para terceros: se citan en cada juego, con la fuente que lo dice.

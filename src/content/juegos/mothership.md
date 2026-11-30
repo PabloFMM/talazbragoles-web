@@ -20,13 +20,18 @@ ediciones:
         url: "https://tuesdayknightgames.zendesk.com/hc/en-us/articles/4412576594843-How-can-I-create-third-party-licensed-content-for-Mothership"
         afirma: "Para publicar material de terceros hay que firmar un acuerdo y que la editorial apruebe el manuscrito."
         consultado: 2026-11-23
+      - datos:
+          - "licencia"
+        url: "https://tuesdayknightgames.zendesk.com/hc/en-us/article_attachments/4412561453979"
+        afirma: "Acuerdo de terceros de Tuesday Knight Games (2020): licencia no exclusiva y sin regalías del uso de la marca para productos derivados que la editorial aprueba; pone como ejemplos el Player's Survival Guide y Dead Planet."
+        consultado: 2026-11-30
   - nombre: "1.ª edición (1e)"
     ano: 2024
     editorial: "tuesday-knight-games"
     licencia: "mothership-terceros"
     descarga:
       url: "https://www.tuesdayknightgames.com/products/mothership-players-survival-guide"
-      formato: "PDF gratuito del Player's Survival Guide (reglas para jugar), en la tienda oficial"
+      formato: "PDF gratuito del Player's Survival Guide (todas las reglas para jugar), en la tienda oficial; gratis, pero no es de licencia abierta"
       licencia: "todos-los-derechos-reservados"
     fuentes:
       - datos:
@@ -40,19 +45,29 @@ ediciones:
           - "descarga"
         url: "https://www.tuesdayknightgames.com/products/mothership-players-survival-guide"
         afirma: "Tuesday Knight Games vende el Player's Survival Guide de la 1.ª edición impreso por 15 dólares y ofrece el PDF gratis (0 dólares); tiene todas las reglas para jugar."
-        consultado: 2026-11-23
+        consultado: 2026-11-30
+      - datos:
+          - "descarga"
+        url: "https://tuesdayknightgames.zendesk.com/hc/en-us/article_attachments/4412561453979"
+        afirma: "El acuerdo de terceros dice que Mothership RPG sigue siendo propiedad intelectual de Tuesday Knight Games, y el aviso obligatorio termina con «All rights reserved»: gratis no es abierto."
+        consultado: 2026-11-30
       - datos:
           - "licencia"
         url: "https://tuesdayknightgames.zendesk.com/hc/en-us/articles/4412576594843-How-can-I-create-third-party-licensed-content-for-Mothership"
         afirma: "Para publicar material de terceros hay que firmar un acuerdo y que la editorial apruebe el manuscrito."
         consultado: 2026-11-23
+      - datos:
+          - "licencia"
+        url: "https://tuesdayknightgames.zendesk.com/hc/en-us/article_attachments/4412561453979"
+        afirma: "Acuerdo de terceros de Tuesday Knight Games (2020): licencia no exclusiva y sin regalías del uso de la marca para productos derivados que la editorial aprueba; pone como ejemplos el Player's Survival Guide y Dead Planet."
+        consultado: 2026-11-30
 autoria:
   - "sean-mccoy"
 editorial:
   - "tuesday-knight-games"
 licenciaJuego:
   - licencia: "mothership-terceros"
-    alcance: "Se puede publicar material propio para Mothership solo tras firmar el acuerdo y con el manuscrito aprobado por la editorial."
+    alcance: "Para publicar material de Mothership usando su nombre, la frase de compatibilidad y el logo «Compatible with Mothership» hay que firmar el acuerdo de terceros con Tuesday Knight Games, que aprueba cada producto a su criterio. Es gratis y el material se puede vender, pero no permite copiar texto del juego."
 generos:
   - "ciencia-ficcion"
   - "terror"
@@ -99,6 +114,16 @@ fuentes:
     url: "https://tuesdayknightgames.zendesk.com/hc/en-us/articles/4412576594843-How-can-I-create-third-party-licensed-content-for-Mothership"
     afirma: "Para publicar material de terceros hay que rellenar el acuerdo de licencia y enviar el manuscrito a la editorial, que lo revisa y lo aprueba o no."
     consultado: 2026-11-23
+  - datos:
+      - "licenciaJuego"
+    url: "https://tuesdayknightgames.zendesk.com/hc/en-us/article_attachments/4412561453979"
+    afirma: "El acuerdo de terceros de Tuesday Knight Games licencia sin regalías el uso de la marca y el logo de compatibilidad para productos que la editorial aprueba; no permite reimprimir texto del juego sin un permiso aparte."
+    consultado: 2026-11-30
+  - datos:
+      - "licenciaJuego"
+    url: "https://tuesdayknightgames.zendesk.com/hc/en-us/articles/4855213157019-Can-I-reference-first-party-content-in-my-3pp-module"
+    afirma: "Por ahora la editorial no aprueba módulos de terceros que sean continuaciones o secuelas directas de material oficial."
+    consultado: 2026-11-30
   - datos:
       - "portada"
     url: "https://www.tuesdayknightgames.com/products/mothership-players-survival-guide"
