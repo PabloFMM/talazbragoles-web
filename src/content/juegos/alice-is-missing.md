@@ -61,7 +61,7 @@ enlaces:
     url: "https://devir.es/alice-ha-desaparecido"
 dudas:
   - "Sistema: el juego tiene reglas propias (mensajes de texto en silencio y cartas); no consta como sistema con nombre."
-  - "Licencia: no aparece en las webs de Hunters Entertainment ni de Renegade Game Studios."
+  - "Licencia: ni Hunters Entertainment ni Renegade Game Studios publican licencia ni política para material de terceros o de fans; solo ofrecen gratis ayudas de juego para imprimir."
 fuentes:
   - datos:
       - "autoria"

@@ -13,8 +13,8 @@ fuentes:
       - "url"
       - "permite"
     url: "https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es"
-    afirma: "Permite compartir y adaptar con atribución; prohíbe el uso con fines comerciales y obliga a publicar las obras derivadas con la misma licencia."
-    consultado: 2026-11-23
+    afirma: "Permite compartir y adaptar con atribución; prohíbe el uso con propósitos comerciales y obliga a distribuir las obras derivadas con la misma licencia del original."
+    consultado: 2026-11-30
 ---
 
-Puedes copiar y adaptar, pero sin cobrar por ello, citando la autoría y publicando lo que hagas con esta misma licencia.
+Puedes copiar y adaptar el material citando la autoría, pero no con fines comerciales: ni para venderlo ni para sacar beneficio de otra forma. Lo que hagas a partir de él tiene que llevar esta misma licencia.

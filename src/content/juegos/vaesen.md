@@ -19,6 +19,11 @@ ediciones:
         url: "https://freeleaguepublishing.com/community-content/free-tabletop-licenses/"
         afirma: "Las licencias abiertas de Free League para terceros cubren solo Dragonbane, Drakar och Demoner, Forbidden Lands, Symbaroum y los dos Coriolis; los demás juegos no entran en el programa."
         consultado: 2026-11-23
+      - datos:
+          - "licencia"
+        url: "https://help.drivethrurpg.com/hc/en-us/articles/12723258160919-Free-League-Free-League-Workshop"
+        afirma: "Texto legal obligatorio del Free League Workshop: Vaesen y su logo son marcas de Fria Ligan AB y Johan Egerkrans; el material se usa con permiso bajo el acuerdo de contenido comunitario del Workshop."
+        consultado: 2026-11-30
   - nombre: "Libro básico en castellano"
     editorial: "devir"
     idioma: "es"
@@ -46,7 +51,7 @@ editorialCastellano:
 sistema: "year-zero-engine"
 licenciaJuego:
   - licencia: "todos-los-derechos-reservados"
-    alcance: "Free League no incluye Vaesen en sus licencias abiertas para terceros; su motor, el Year Zero Engine, sí tiene SRD abierto."
+    alcance: "Fuera de las licencias abiertas de terceros de Free League. Para vender suplementos con su mundo está el programa Free League Workshop (solo en DriveThruRPG, mitad de los ingresos para quien crea; sin arte de Free League, ni cómics, ni micromecenazgo). Su motor, el Year Zero Engine, tiene SRD con la Free Tabletop License, que no cubre el mundo de Vaesen."
 generos:
   - "terror"
   - "misterio"
@@ -108,10 +113,14 @@ fuentes:
     consultado: 2026-11-23
   - datos:
       - "licenciaJuego"
-    url: "https://www.geeknative.com/230469/free-league-expands-open-roleplaying-game-licenses-to-five-core-titles/"
-    afirma: "Free League amplió en 2026 sus licencias abiertas a cinco juegos y dejó fuera Vaesen y Tales from the Loop."
-    consultado: 2026-11-23
-    secundaria: true
+    url: "https://freeleaguepublishing.com/community-content/free-league-workshop/"
+    afirma: "El Free League Workshop deja crear, publicar y vender en DriveThruRPG contenido para juegos de Free League, entre ellos Vaesen; quien crea fija el precio y cobra la mitad de los ingresos."
+    consultado: 2026-11-30
+  - datos:
+      - "licenciaJuego"
+    url: "https://help.drivethrurpg.com/hc/en-us/articles/12723258160919-Free-League-Free-League-Workshop"
+    afirma: "Normas del Free League Workshop: se puede usar el mundo de Vaesen; prohíbe cómics, ficción, música, software y apps y contenido de micromecenazgo, y no se puede usar arte de productos de Free League."
+    consultado: 2026-11-30
   - datos:
       - "tituloCastellano"
       - "editorialCastellano"

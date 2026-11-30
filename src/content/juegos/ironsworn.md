@@ -9,7 +9,7 @@ ediciones:
     licencia: "cc-by-nc-sa-4.0"
     descarga:
       url: "https://tomkinpress.com/products/ironsworn-digital-edition"
-      formato: "PDF de la edición digital, gratuito (0 dólares) en la tienda oficial"
+      formato: "PDF de la edición digital, gratuito (0 dólares) en la tienda oficial; también por archivos sueltos en la página de descargas gratuitas"
       licencia: "cc-by-nc-sa-4.0"
     fuentes:
       - datos:
@@ -29,6 +29,11 @@ ediciones:
         url: "https://tomkinpress.com/products/ironsworn-digital-edition"
         afirma: "Tomkin Press ofrece «Ironsworn - Digital Edition» por 0,00 dólares."
         consultado: 2026-11-23
+      - datos:
+          - "descarga"
+        url: "https://tomkinpress.com/collections/free-downloads"
+        afirma: "Descargas gratuitas de Tomkin Press: reglamento de la edición digital, playkit y cartas de recursos para imprimir, entre otras."
+        consultado: 2026-11-30
   - nombre: "Ironsworn en castellano"
     editorial: "the-hills-press"
     idioma: "es"
@@ -49,7 +54,9 @@ editorialCastellano:
 sistema: "ironsworn"
 licenciaJuego:
   - licencia: "cc-by-nc-sa-4.0"
-    alcance: "Todo el texto del juego (reglas, cartas de recursos y ayudas); no las imágenes, iconos ni diseño de Tomkin Press."
+    alcance: "Todo el texto del juego (reglas, cartas de recursos y ayudas), para obras sin fines comerciales; no las imágenes, iconos ni diseño de Tomkin Press."
+  - licencia: "cc-by-4.0"
+    alcance: "Para obras comerciales: el SRD de Ironsworn (casi todos los capítulos 1 a 3: lo básico, el personaje y los movimientos) y, desde enero de 2023, el texto de todas las cartas de recursos y de todas las tablas de oráculos. Solo texto (más las ilustraciones del propio SRD)."
 generos:
   - "fantasia"
 modo:
@@ -72,6 +79,7 @@ enlaces:
     url: "https://www.thehillspress.es/producto/ironsworn/"
 dudas:
   - "Número de jugadores: la editorial no da un mínimo y un máximo."
+  - "Licencia de la edición en castellano: pendiente de comprobar en los créditos del libro (una copia no oficial dice CC BY-NC-SA 4.0)."
 fuentes:
   - datos:
       - "generos"
@@ -85,8 +93,18 @@ fuentes:
       - "licenciaJuego"
       - "sistema"
     url: "https://tomkinpress.com/pages/licensing"
-    afirma: "El texto completo de Ironsworn, creado por Shawn Tomkin, está bajo CC BY-NC-SA 4.0 y su sistema tiene un SRD propio (CC BY 4.0); las licencias se limitan al texto."
-    consultado: 2026-11-23
+    afirma: "El texto completo de Ironsworn, creado por Shawn Tomkin, está bajo CC BY-NC-SA 4.0. Para obras comerciales, el SRD de Ironsworn y el texto de las cartas de recursos y de las tablas de oráculos están bajo CC BY 4.0. Las licencias se limitan al texto: no imágenes, iconos ni diseño de Tomkin Press."
+    consultado: 2026-11-30
+  - datos:
+      - "licenciaJuego"
+    url: "https://tomkinpress.com/blogs/news/lets-talk-about-ironsworn-licensing"
+    afirma: "Tomkin Press amplía la licencia CC BY 4.0 al texto de todas las cartas de recursos de Ironsworn y Starforged y de todas las tablas de oráculos de Ironsworn y Delve."
+    consultado: 2026-11-30
+  - datos:
+      - "licenciaJuego"
+    url: "https://docs.google.com/document/d/11ypqt6GfLuBhGDJuBGWKlHa-Ru48Tf3G_6zbrYKmXgY/edit"
+    afirma: "SRD de Ironsworn, versión .09 (actualizado el 14-01-2023), bajo CC BY 4.0; la licencia cubre el texto y las imágenes del propio SRD."
+    consultado: 2026-11-30
   - datos:
       - "ano"
     url: "https://en.wikipedia.org/wiki/Ironsworn"

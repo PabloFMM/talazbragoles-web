@@ -66,7 +66,7 @@ editorialCastellano:
 sistema: "2d20"
 licenciaJuego:
   - licencia: "todos-los-derechos-reservados"
-    alcance: "Juego con licencia de la marca Star Trek (CBS Studios y Paramount)."
+    alcance: "Marca Star Trek de CBS Studios y Paramount, con licencia a Modiphius. Sin licencia para terceros: el programa 2d20 World Builders prohíbe escenarios o reglas nuevas para Star Trek Adventures (solo se pueden reescribir sus reglas para un mundo propio)."
 generos:
   - "ciencia-ficcion"
 modo:
@@ -115,6 +115,11 @@ fuentes:
     afirma: "Holocubierta Ediciones lo tradujo y publicó en 2017."
     consultado: 2026-11-23
     secundaria: true
+  - datos:
+      - "licenciaJuego"
+    url: "https://help.drivethrurpg.com/hc/en-us/articles/12723219550871-Modiphius-World-Builders-Guidelines"
+    afirma: "Las normas de 2d20 World Builders prohíben crear escenarios o reglas nuevas para Star Trek Adventures; sí se pueden reescribir sus reglas de creación de personajes para un mundo propio."
+    consultado: 2026-11-30
   - datos:
       - "portada"
     url: "https://modiphius.us/products/star-trek-adventures-the-roleplaying-game-second-edition-core-rulebook"

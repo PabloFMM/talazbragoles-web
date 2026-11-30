@@ -6,7 +6,13 @@ ediciones:
   - nombre: "Root: The Roleplaying Game"
     ano: 2021
     editorial: "magpie-games"
+    licencia: "todos-los-derechos-reservados"
     fuentes:
+      - datos:
+          - "licencia"
+        url: "https://rootrpgkeeper.magpiegames.com/"
+        afirma: "Aviso de Magpie Games: «Text and design TM & © 2021 MagpieGames. All rights reserved»; Root, el logo de Leder Games y el arte clave, © 2017 Leder Games."
+        consultado: 2026-11-30
       - datos:
           - "ano"
         url: "https://magpiegames.com/blogs/news/root-the-rpg-now-available-for-pdf-and-preorder"
@@ -36,6 +42,9 @@ editorial:
 editorialCastellano:
   - "shadowlands-ediciones"
 sistema: "powered-by-the-apocalypse"
+licenciaJuego:
+  - licencia: "todos-los-derechos-reservados"
+    alcance: "Texto y diseño © 2021 Magpie Games; Root, el logo de Leder Games y el arte clave © 2017 Leder Games. No hay SRD ni licencia para terceros publicada."
 generos:
   - "fantasia"
 modo:
@@ -57,7 +66,7 @@ enlaces:
   - etiqueta: "Edición en castellano (Shadowlands)"
     url: "https://shadowlands.es/root/"
 dudas:
-  - "Licencia del texto: es un juego con licencia oficial del juego de mesa Root (Leder Games); no se ha encontrado licencia abierta ni el aviso de derechos del libro."
+  - "Edición en castellano: no se ha encontrado su aviso de derechos."
 fuentes:
   - datos:
       - "ano"
@@ -93,6 +102,11 @@ fuentes:
     url: "https://shadowlands.es/root/"
     afirma: "Shadowlands publica Root: El Juego de Rol, adaptación oficial del juego de mesa."
     consultado: 2026-11-23
+  - datos:
+      - "licenciaJuego"
+    url: "https://rootrpgkeeper.magpiegames.com/"
+    afirma: "Aviso de Magpie Games: «Text and design TM & © 2021 MagpieGames. All rights reserved»; Root, el logo de Leder Games y el arte clave, © 2017 Leder Games."
+    consultado: 2026-11-30
   - datos:
       - "modo"
     url: "https://shadowlands.es/edicion-deluxe-de-root-el-juego-de-rol.html"

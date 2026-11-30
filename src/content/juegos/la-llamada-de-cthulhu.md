@@ -18,8 +18,8 @@ ediciones:
       - datos:
           - "licencia"
         url: "https://www.chaosium.com/fan-material-policy/"
-        afirma: "Chaosium permite material de fans de sus juegos solo si no se vende ni se cobra."
-        consultado: 2026-11-23
+        afirma: "Chaosium permite material de fans de sus juegos sin cobrar y fuera de tiendas (ni DriveThruRPG ni Amazon, aunque sea gratis)."
+        consultado: 2026-11-30
   - nombre: "2.ª edición"
     ano: 1983
     editorial: "chaosium"
@@ -64,8 +64,8 @@ ediciones:
       - datos:
           - "licencia"
         url: "https://www.chaosium.com/fan-material-policy/"
-        afirma: "Chaosium permite material de fans de sus juegos solo si no se vende ni se cobra."
-        consultado: 2026-11-23
+        afirma: "Chaosium permite material de fans de sus juegos sin cobrar y fuera de tiendas (ni DriveThruRPG ni Amazon, aunque sea gratis)."
+        consultado: 2026-11-30
   - nombre: "7.ª edición en castellano"
     editorial: "edge-studio"
     idioma: "es"
@@ -82,8 +82,8 @@ ediciones:
       - datos:
           - "licencia"
         url: "https://www.chaosium.com/fan-material-policy/"
-        afirma: "Chaosium permite material de fans de sus juegos solo si no se vende ni se cobra."
-        consultado: 2026-11-23
+        afirma: "Chaosium permite material de fans de sus juegos sin cobrar y fuera de tiendas (ni DriveThruRPG ni Amazon, aunque sea gratis)."
+        consultado: 2026-11-30
 autoria:
   - "sandy-petersen"
 editorial:
@@ -93,7 +93,7 @@ editorialCastellano:
 sistema: "basic-roleplaying"
 licenciaJuego:
   - licencia: "chaosium-material-fans"
-    alcance: "Material de fans no comercial; para vender, el programa Miskatonic Repository. La marca Call of Cthulhu queda fuera de la licencia ORC del sistema."
+    alcance: "Sin licencia abierta. Material de fans gratis y fuera de tiendas (sin micromecenazgo, apps ni logotipos). Para vender material de la 7.ª edición: Miskatonic Repository en DriveThruRPG (sin licencia aparte, 50 % para el autor). Otros usos comerciales, con licencia comercial de Chaosium. Call of Cthulhu queda fuera de las licencias abiertas de BRP (ORC y BRP-OGL), y esta última prohíbe también copiar sus reglas de cordura y de forzar tiradas."
 generos:
   - "terror"
   - "misterio"
@@ -145,13 +145,28 @@ fuentes:
   - datos:
       - "licenciaJuego"
     url: "https://www.chaosium.com/fan-material-policy/"
-    afirma: "El material de fans no puede venderse ni cobrarse."
-    consultado: 2026-11-23
+    afirma: "El material de fans no puede venderse ni cobrarse, ni distribuirse en tiendas como DriveThruRPG o Amazon aunque sea gratis; no admite micromecenazgo ni logotipos de Chaosium."
+    consultado: 2026-11-30
   - datos:
       - "licenciaJuego"
     url: "https://www.chaosium.com/orc-license/"
     afirma: "Call of Cthulhu es una marca reservada: no entra en la licencia ORC de Basic Roleplaying."
     consultado: 2026-11-23
+  - datos:
+      - "licenciaJuego"
+    url: "https://www.chaosium.com/miskatonic-repository/"
+    afirma: "El Miskatonic Repository deja vender en DriveThruRPG aventuras, criaturas, lugares y más para la 7.ª edición de Call of Cthulhu, sin licencia aparte; el 50 % del beneficio es para quien lo crea."
+    consultado: 2026-11-30
+  - datos:
+      - "licenciaJuego"
+    url: "https://www.chaosium.com/brp-system-reference-document/"
+    afirma: "La BRP-OGL excluye la línea de Call of Cthulhu y todo lo relacionado con los Mitos de Cthulhu, y prohíbe reglas de cordura y de forzar tiradas muy parecidas a las de Call of Cthulhu."
+    consultado: 2026-11-30
+  - datos:
+      - "licenciaJuego"
+    url: "https://www.chaosium.com/fan-use-and-licensing/"
+    afirma: "Chaosium tiene, además de sus programas de contenido comunitario, una licencia comercial."
+    consultado: 2026-11-30
   - datos:
       - "portada"
     url: "https://es.edge-studio.net/games/cthulhu7-manual-del-guardian/"

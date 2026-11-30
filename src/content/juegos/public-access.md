@@ -59,7 +59,7 @@ enlaces:
   - etiqueta: "Edición en castellano (The Hills Press)"
     url: "https://www.thehillspress.es/producto/public-access/"
 dudas:
-  - "Licencia del juego: no se ha encontrado en las páginas oficiales."
+  - "Licencia del juego: ni The Gauntlet ni las tiendas oficiales publican licencia ni aviso de copyright consultable; el sistema (Carved from Brindlewood) tampoco tiene texto de licencia oficial."
   - "Número de jugadores: la editorial no lo dice en las páginas consultadas."
 fuentes:
   - datos:

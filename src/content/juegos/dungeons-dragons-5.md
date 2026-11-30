@@ -61,8 +61,10 @@ editorialCastellano:
   - "wizards-of-the-coast"
 sistema: "srd-5e"
 licenciaJuego:
+  - licencia: "cc-by-4.0"
+    alcance: "Solo el SRD: el 5.1 (reglas de 2014, también bajo OGL 1.0a) y el 5.2/5.2.1 (reglas de 2024). Permite publicar y vender obra propia con atribución. Fuera: Reinos Olvidados, marcas y lo que no está en el SRD."
   - licencia: "wizards-contenido-fans"
-    alcance: "El contenido de fans se rige por la Fan Content Policy; solo el SRD (reglas base) está bajo CC BY 4.0."
+    alcance: "Resto del contenido de fans (partidas emitidas, dibujos, webs): gratis y sin logotipos. Vender con material de Wizards fuera del SRD solo por DMsGuild."
 generos:
   - "fantasia"
 modo:
@@ -107,6 +109,16 @@ fuentes:
     url: "https://www.dndbeyond.com/srd"
     afirma: "El SRD y Creative Commons no se aplican al contenido de fans, que se rige por la Fan Content Policy de Wizards."
     consultado: 2026-11-23
+  - datos:
+      - "licenciaJuego"
+    url: "https://www.dndbeyond.com/srd"
+    afirma: "El SRD 5.1 salió bajo OGL 1.0a y Creative Commons; las versiones nuevas del SRD salen solo bajo CC BY 4.0. Para publicar con Reinos Olvidados u otro material de D&D fuera del SRD, la tabla de la página remite a DMsGuild."
+    consultado: 2026-11-30
+  - datos:
+      - "licenciaJuego"
+    url: "https://company.wizards.com/en/legal/fancontentpolicy"
+    afirma: "El contenido de fans debe ser gratis (se admiten anuncios, donaciones y patrocinios) y no puede usar logotipos ni marcas de Wizards."
+    consultado: 2026-11-30
   - datos:
       - "generos"
       - "modo"
