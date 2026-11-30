@@ -450,7 +450,8 @@
     text-wrap: balance;
   }
   @media (min-width: 48rem) { .tz-ficha-titulo { font-size: 1.625rem; } }
-  .tz-ficha-titulo a { color: inherit; text-decoration: none; }
+  /* Título-enlace de ficha: 48 px de toque sin mover la línea (relleno y margen negativo iguales, como .tz-datos dd a) */
+  .tz-ficha-titulo a { display: inline-block; min-width: var(--toque); padding-block: var(--e-3); margin-block: calc(-1 * var(--e-3)); color: inherit; text-decoration: none; }
   .tz-ficha-titulo a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
   .tz-datos { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); }
   .tz-datos > div { padding-block: var(--e-3); border-top: var(--f-fino) solid var(--filete); }
