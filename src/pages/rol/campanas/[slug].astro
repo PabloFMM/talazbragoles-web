@@ -35,6 +35,8 @@ const juego = await getEntry(d.juego);
 const mesa = await getEntry(d.mesa);
 const modulo = d.modulo ? await getEntry(d.modulo) : undefined;
 const licencia = await getEntry("licencias", d.licencia);
+// Las aportaciones al mundo del juego (Tesaurum Verba, Corpus Numiniense) solo existen en Numinia.
+const esNuminia = d.juego.id === "numinia";
 
 const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
 const mes = (f?: string) => {
@@ -191,18 +193,24 @@ const datosAportacion = (a: (typeof d.aportaciones)[number]): Dato[] => [
     </section>
 
     <section class="tz-seccion" aria-labelledby="s-aportaciones">
-      <Titulo id="s-aportaciones" numero="05">Lo que esta aventura aportó a Numinia</Titulo>
+      <Titulo id="s-aportaciones" numero="05">{esNuminia ? "Lo que esta aventura aportó a Numinia" : "Lo que puso la mesa"}</Titulo>
       <div class="tz-medida" style="margin:0 0 var(--e-6)">
-        <p style="margin:0">
-          Lo que propone la mesa puede llegar al mundo del juego. Primero es una aportación; si la aventura la hace verdad, queda consolidada;
-          cuando entra en el manual, está inscrita en el Corpus Numiniense. Cada una tiene su ficha del Tesaurum Verba.
-        </p>
+        {esNuminia ? (
+          <p style="margin:0">
+            Lo que propone la mesa puede llegar al mundo del juego. Primero es una aportación; si la aventura la hace verdad, queda consolidada;
+            cuando entra en el manual, está inscrita en el Corpus Numiniense. Cada una tiene su ficha del Tesaurum Verba.
+          </p>
+        ) : (
+          <p style="margin:0">
+            Lo que no estaba en el módulo y la mesa convirtió en verdad de la partida: respuestas a las preguntas del DJ, pactos con el diablo aceptados y cartas del tarot interpretadas.
+          </p>
+        )}
       </div>
       {d.aportaciones.length > 0 ? (
         <div class="tz-fichas">
           {d.aportaciones.map((a, i) => (
             <article class="tz-ficha tz-registro-tv" id={anclaAportacion(a.nombre)}>
-              <div class="tz-ficha-cabeza"><span class="tz-num">{dosCifras(i + 1)}</span><span class="tz-rotulo">Registro del Tesaurum Verba</span></div>
+              <div class="tz-ficha-cabeza"><span class="tz-num">{dosCifras(i + 1)}</span><span class="tz-rotulo">{esNuminia ? "Registro del Tesaurum Verba" : "Aportación de la mesa"}</span></div>
               <div class="tz-ficha-cuerpo">
                 <h3 class="tz-ficha-titulo">{a.nombre}</h3>
                 <Datos datos={datosAportacion(a)} />
