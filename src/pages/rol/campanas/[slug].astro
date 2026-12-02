@@ -143,8 +143,11 @@ const datosAportacion = (a: (typeof d.aportaciones)[number]): Dato[] => [
                 <h3 class="tz-ficha-titulo">{r.personaje}</h3>
                 <Datos datos={[
                   { etiqueta: "Posición", valor: r.posicion },
-                  { etiqueta: "Especie", valor: r.especie },
-                  { etiqueta: "Escena de presentación", valor: r.escena },
+                  // Especie y escena de presentación son de Numinia; en otros juegos no existen.
+                  ...(esNuminia ? [
+                    { etiqueta: "Especie", valor: r.especie },
+                    { etiqueta: "Escena de presentación", valor: r.escena },
+                  ] : []),
                 ]} />
                 {r.concepto && <p class="tz-ficha-texto">{r.concepto}</p>}
                 {r.nota && <p class="tz-ref tz-ficha-texto">{r.nota}</p>}
