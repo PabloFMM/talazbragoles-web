@@ -2,8 +2,8 @@
 titulo: "La belleza perdura"
 juego: "trophy-gold"
 mesa: "el-club-de-los-miercoles"
-estado: "en-curso"
-estadoNota: "Faltan por contar las sesiones 10 y 11."
+estado: "terminada"
+estadoNota: "La sesión 11 fue la última."
 fechas:
   inicio: "2025-12"
   nota: "Fecha de inicio deducida: en la sesión 2 la mesa comenta que el miércoles siguiente cae en 24 (diciembre) y en la 3 se desean feliz año."
@@ -71,11 +71,13 @@ sesiones:
     estado: "documentado"
     quePaso: "Magira, separada de Nima y Wieland, entró en la cocina: hollín, ganchos de carnicero con carne que parecía humana y un caldero de cobre sobre un fuego verdoso que quemaba huesos. Allí trabajaba Gastón, un cocinero con cuerpo de duelas de barril, delantal de rostros cosidos y cuatro brazos de madera armados con cuchillos, que gritaba a unos pinches inexistentes: «¡La salsa se está cortando!». Cuando fue a por carne a la cámara fría, Magira lo empujó dentro, cerró y con un ritual le ocultó el tirador. Luego aceptó un pacto con el diablo: probar el guiso. Pescó un ojo con la cuchara, se lo tragó y se quedó muda. Allí encontró también un juego de trinchado de plata.\n\nEn la biblioteca, el bibliotecario de moho ofreció a Klaus una pluma de hueso para escribir un secreto en el libro del atril. Klaus la mojó en la sangre de su pierna herida y escribió los nombres de quienes había matado, empezando por Johannes. Cada nombre se borraba del papel y de su memoria: al terminar ya no sabía bien por qué lo perseguían. A cambio, el bibliotecario le prestó una lupa con la que leyó la fórmula del disolvente: azufre, bilis y savia oscura, destilados en un alambique. Klaus devolvió la lupa, dejó a Kael inconsciente de otro puñetazo y encontró el diario de una niña, Madeleine, con un mapa: «Por aquí me escapo». Tras una estantería suelta bajaba un túnel estrecho.\n\nEn el laboratorio, Wieland y Nima habían recuperado el oído y la vista. A Marek, que solo repetía «ella es la llave, ella es el corazón», le brotaban raíces de las heridas. Nima, que lo conocía del ejército, le dijo «Marek, tú también volverás a bailar» y guio la muñeca de Wieland para que la espada le abriera la garganta. Siguieron el pasillo central hasta una sala con jaulas llenas de híbridos de carne y planta, láminas anatómicas de una mujer llamada Madeleine y un cuaderno: «El tercer injerto de pulmón ha brotado hojas». No tenía salida. Al volver, Marek, fundido con la criatura de raíces, les cerraba el paso; Nima lo ensartó y Wieland le cortó la cabeza. El suelo se tragó los restos.\n\nEl túnel de Klaus acababa en la cocina. Al ver a Magira sin voz, creyó que se ahogaba; ella lo apartó de un codazo y, cuando él quiso meterle sus gusanos luminosos en la boca, se lo quitó de encima. El ritual se rompió y Gastón salió de la cámara: «Aquí estáis, pinches, a trabajar». Magira lo enganchó con la lanza y lo acercó a Klaus, que le lanzó una onda de calor. El cocinero reventó y parte de él cayó al caldero, donde aún dijo: «¡Está exquisita!»."
   - n: 10
-    estado: "pendiente"
-    quePaso: "pendiente (falta la transcripción de la sesión)"
+    titulo: "Te amaré en la maleza"
+    estado: "documentado"
+    quePaso: "En la cocina, Magira, todavía ronca, hizo sitio para el juego de trinchado y dejó atrás la piedra de afilar y la piel de lobo; desde entonces su cuchillo quedó romo. Klaus rebuscó en los estantes y dio con un tarro de miel con un dedo humano dentro que apuntaba hacia la despensa. Llevaba un anillo repujado con una gema. Al sacarlo se le pegaron las manos, y luego un cuchillo, una cuchara y un trapo. Mientras Magira lo ayudaba, algo pequeño con cola de roedor salió del pasadizo de la estantería, le robó la palanqueta y se metió en la despensa. Magira rompió el cuello de una botella de vino de los Bane y se la vació en las manos: el vino, espeso como aceite, deshizo la melaza. Desde la despensa llegaban golpes.\n\nAbajo, Nima y Wieland tomaron el último camino del cruce y llegaron a una bodega de ladrillo con estantes de botellas polvorientas y dos barriles enormes, uno reventado. Los golpes venían de una trampilla del techo, cerrada con un candado y rodeada de raíces. Wieland cambió su vieja botella por una de los Bane y, detrás del barril roto, encontró un cadáver de mujer medio comido por las raíces. Era Madeleine, y aún sujetaba una carta.\n\nLa firmaba Tomás, su confesor. Le advertía de que Lord Bane, su padre, ya no buscaba curarla, sino anclar su belleza a la tierra: el invernadero no era lugar para flores, sino un altar del que ella sería el latido. «Madeleine, huye», le rogaba, y le confesaba su amor. Si llegaba tarde, debía buscar su rostro en los retratos del pasillo. Terminaba: «Te amé en la luz y te amaré en la maleza». Al dorso, con letra apresurada, apuntaba que, según Marek, el disolvente necesitaba el ácido de la cocina o la apertura sería «una carnicería».\n\n«¡Vamos, tenemos que salir de aquí!», apremió Nima. La llave pequeña de Wieland no servía. Nima aceptó subir aunque quedara en mala posición, cortó las raíces y reventó el candado con la lanza.\n\nArriba, Klaus había entrado en la despensa: tarros con etiquetas como «Hígado de Marta» u «Ojos de Alfred» y sacos con el sello real que goteaban rojo. Una rata de unos cuarenta centímetros, con partes de madera y una raíz por cola, golpeaba la trampilla con la palanqueta. Magira cargó con un grito ronco y la ensartó justo cuando la trampilla saltó y asomó Nima. Del susto tropezó con una estantería, y los frascos se le volcaron encima. Su cuerpo empezó a volverse de madera, más fuerte y más grande; los colores y los olores cambiaron. La casa la aceptaba: ya no era una intrusa, los intrusos eran los otros. Magira se perdió, la primera del grupo, y empezó a susurrar lo que habían escrito los cubiertos: «Tenemos hambre». Klaus la miraba desde atrás y Wieland subía por la escalera."
   - n: 11
-    estado: "pendiente"
-    quePaso: "pendiente (falta la transcripción de la sesión)"
+    titulo: "Volverás a bailar"
+    estado: "documentado"
+    quePaso: "En la despensa, Magira acabó de fundirse con la madera: las ramas se hincharon, se tragaron lo que quedaba de ella y el hueco quedó vacío. Dejó tres monedas de oro y la palanqueta de Klaus, recuperada de la rata de raíces que había ensartado. Desde todas las paredes llegó un susurro, «buscadme», y un aviso: «El padre Tomás os espera en el salón. Hay un banquete preparado y Madeleine tiene muchas ganas de conoceros».\n\nVerra aporreaba la puerta de la cocina. Nima, con el brazo izquierdo casi inútil y los ojos enrojecidos, se puso la máscara de madera y empuñó el martillo de Torben. Wieland abrió y Verra entró rodando, perseguida por el león de seto del laberinto. Wieland quiso cerrar, tropezó y dejó al león dentro, y la puerta quedó atrancada para siempre. Klaus aspiró las esporas y, con la voz del micelio, pidió a la casa que se volviera contra la bestia: el león se encogió hasta ser un cachorro de raíces y se hundió en el suelo. Pero Klaus tampoco estaba ya; solo quedaban su bote de gusanos y una moneda. Verra huyó por la trampilla y de la despensa salieron moscas que susurraban: «Madeleine nos espera».\n\nVolvieron por el pasadizo de la estantería hasta la biblioteca. En el pasillo los esperaba el enjambre de abejas-ojo; bajaron por la escala de Wieland lo que quedaba de la escalera arterial, acribillados a picaduras, mientras las abejas se juntaban en la figura del padre Tomás, que señaló el invernadero y se metió entre sus espinas. Nima quería irse y le lanzó a Wieland su bolsa de oro: «Paga tu vida y vámonos». Pero la luz roja se apagó, las raíces soltaron la cerradura y Magira, asomada a una pared, les preguntó si de verdad iban a meterse en el Kalduhr de noche. La llave de cristal negro encajó.\n\nBajo la cúpula, un árbol de cuatro metros latía como el corazón de un mamut. En sus nudos gritaban sin voz las caras de dos niños y dos adultos, y de sus ramas colgaban las orquídeas de sangre. A sus pies montaba guardia Torben, cubierto de raíces, con un martillo de madera. Magira y Klaus salieron del tronco hechos de raíces, «debéis formar parte de la belleza»; el enjambre volvió a ser el padre Tomás y las hojas del suelo formaron una mujer hermosa, Madeleine. Avanzaron de la mano: «Si solo faltáis vosotros, si ya estamos todos». Nima invocó a su propio padre Tomás; Madeleine gritó, el otro estalló en abejas y Nima resbaló al pie del árbol, donde una cara de niño susurraba: «Sácanos, libéranos». Wieland se hundió bajo tierra con todo el oro y no volvió a salir. Unas esporas dieron a Nima una visión: Lord Bane, desesperado por que la belleza perdurase, pidió ayuda al bosque, y el bosque pidió a Madeleine, la flor de los Bane. Lady Elara lloró, los gemelos se aferraron a él y él cedió. Luego vio el árbol resplandeciente, con las caras de todos, y en la copa a Madeleine, que la alzó con sus brazos de rama y la besó.\n\nDespertó en el patio, helada bajo la lluvia, con la casa a oscuras y cerrada y una orquídea a su lado. Recordó los besos de Alina. Dejó el martillo y la máscara y cruzó el laberinto sin que nada la estorbara. Junto a la verja, Verra yacía muerta contra el muro, destrozada, con una botella de vino de los Bane en la mano. Nima le cerró los ojos, tomó la botella, le dijo «volverás a bailar» y siguió andando."
 aportaciones:
   - nombre: "La casa que pactó con el bosque"
     tipo: "verdad de la casa"
@@ -117,15 +119,13 @@ aportaciones:
     grado: "consolidada"
     personaje: "Klaus"
     sesion: 4
-    comoSeConsolido: "Al fallar su posesión, la carta que salió para Klaus se interpretó en la mesa y quedó como contrato: cuando encuentre el tesoro, decidirá protegerlo para él."
-    pendiente: "se cumplirá, o no, al final de la incursión."
+    comoSeConsolido: "Al fallar su posesión, la carta que salió para Klaus se interpretó en la mesa y quedó como contrato: cuando encuentre el tesoro, decidirá protegerlo para él. Se cumplió en la sesión 11: la casa se lo llevó y reapareció hecho de raíces ante el árbol del invernadero, vigilándolo."
   - nombre: "El padre Tomás en el retrato"
     tipo: "giro de la historia"
     grado: "consolidada"
     personaje: "Magira"
     sesion: 5
-    comoSeConsolido: "El DJ preguntó a quién recordaba el retrato del comedor y Magira respondió que al cura. La idea creció: Tomás aparece en un retrato de familia en la biblioteca, conoce la casa y estalla en pétalos de rosa en el laboratorio."
-    pendiente: "qué relación tiene con los Bane y con Madeleine."
+    comoSeConsolido: "El DJ preguntó a quién recordaba el retrato del comedor y Magira respondió que al cura. La idea creció: Tomás aparece en un retrato de familia en la biblioteca, conoce la casa y estalla en pétalos de rosa en el laboratorio. En la sesión 10, su carta a Madeleine lo descubrió como confesor de la familia y enamorado de ella."
   - nombre: "El viaje al otro lado del espejo"
     tipo: "ritual"
     grado: "consolidada"
@@ -144,11 +144,33 @@ aportaciones:
     personaje: "Wieland"
     sesion: 9
     comoSeConsolido: "Cuando el bibliotecario de moho pidió un secreto, la mesa decidió cuál: Klaus escribió con su sangre los nombres de los que había matado, empezando por Johannes, y los olvidó."
+  - nombre: "La carta de Tomás a Madeleine"
+    tipo: "giro de la historia"
+    grado: "consolidada"
+    sesion: 10
+    comoSeConsolido: "La mesa había pedido al DJ que contara la historia de Tomás y Madeleine. Él la metió en la bodega: el cadáver que encuentra Wieland lo identificó la mesa como el de Madeleine, y en su mano estaba la carta de Tomás, su confesor."
+  - nombre: "Magira, del lado de la casa"
+    tipo: "destino de un personaje"
+    grado: "consolidada"
+    personaje: "Magira"
+    sesion: 10
+    comoSeConsolido: "Cuando Magira cayó en la ruina, la mesa acordó que no moría: su jugador siguió llevándola desde la casa, como su protectora, con el trasfondo de los Bane que le contó el DJ. Al transformarse retomó el «HAMBRE» de los cubiertos de la sesión 5: «Tenemos hambre»."
+  - nombre: "El enjambre con forma del padre Tomás"
+    tipo: "pacto con el diablo"
+    grado: "consolidada"
+    sesion: 11
+    comoSeConsolido: "Lo propuso como pacto un jugador cuyo personaje ya estaba fuera de juego y lo aceptaron Nima y Wieland: las abejas-ojo del pasillo se juntaron en la figura del padre Tomás, que los guio hasta el invernadero."
+  - nombre: "El oro enterrado"
+    tipo: "pacto con el diablo"
+    grado: "consolidada"
+    personaje: "Wieland"
+    sesion: 11
+    comoSeConsolido: "Nima propuso a Wieland que, al pasar bajo tierra con su ritual, todo lo de valor que llevaba se quedara enterrado. Lo aceptó, porque o salían con las flores o no salían; se hundió con todo el oro del grupo y no volvió a salir."
 ---
 
 ## La verdad de nuestra mesa
 
-Esto es lo que la mesa ha dado por cierto hasta la sesión 9. No es la respuesta del módulo: buena parte la propusieron los jugadores y el DJ la hizo verdad. La incursión no ha terminado, así que el final está por escribir.
+Esto es lo que la mesa dio por cierto en las once sesiones. No es la respuesta del módulo: buena parte la propusieron los jugadores y el DJ la hizo verdad.
 
 ### El contrato
 
@@ -160,8 +182,12 @@ El Kalduhr deja entrar y no deja salir. La mansión Bane pactó con él para no 
 
 ### Lo que hay bajo la casa
 
-En los subterráneos, alguien de la familia injertaba carne humana con madera y corteza. Las láminas llevan el nombre de Madeleine y un cuaderno dice que «el tercer injerto de pulmón ha brotado hojas». Madeleine, de niña, escribió un diario y se escapaba por un pasadizo de la biblioteca a la cocina. El padre Tomás la buscaba a gritos (pendiente: quién es Madeleine y qué fue de ella).
+En los subterráneos, alguien de la familia injertaba carne humana con madera y corteza. Las láminas llevan el nombre de Madeleine y un cuaderno dice que «el tercer injerto de pulmón ha brotado hojas». Madeleine, de niña, escribió un diario y se escapaba por un pasadizo de la biblioteca a la cocina. El padre Tomás la buscaba a gritos. Su cadáver estaba en la bodega, con una carta de Tomás, confesor de la familia y enamorado de ella: Lord Bane, su padre, ya no quería curarla, sino anclar su belleza a la tierra, y el invernadero sería un altar del que ella sería el latido.
 
 ### El corazón
 
-Tras la puerta de la orquídea, cubierta de espinas, late una luz roja. Su inscripción dice que «la savia abre el hierro y la esencia libera la espina», y el libro de los Bane guarda la fórmula del disolvente: azufre, bilis y savia oscura. Kael y Marek creían que Nima es «la llave» del corazón de la casa (pendiente: lo que hay detrás de la puerta y si la llave es ella).
+Tras la puerta de la orquídea, cubierta de espinas, late una luz roja. Su inscripción dice que «la savia abre el hierro y la esencia libera la espina», y el libro de los Bane guarda la fórmula del disolvente: azufre, bilis y savia oscura. Kael y Marek creían que Nima es «la llave» del corazón de la casa. Detrás de la puerta, que se abrió con la llave de cristal negro, hay un invernadero con un árbol que late como un corazón; en sus nudos gritan las caras de dos niños y dos adultos, y de sus ramas cuelgan las orquídeas de sangre. En la visión de Nima, Lord Bane pidió al bosque que la belleza perdurara y el bosque le pidió a Madeleine, la flor de los Bane, que reina en la copa del árbol.
+
+### El final
+
+La casa se quedó con casi todos. Magira se fundió con ella en la despensa y Klaus desapareció tras su último ritual; los dos reaparecieron hechos de raíces junto al árbol. Wieland se hundió bajo el suelo del invernadero con todo el oro y no volvió a salir. Solo Nima salió: después del beso de Madeleine despertó en el patio, bajo la lluvia, con una orquídea de sangre a su lado. Dejó el martillo de Torben y su máscara, cruzó el laberinto sin que nada la estorbara y, junto a la verja, cerró los ojos de Verra, muerta, con un «volverás a bailar».
