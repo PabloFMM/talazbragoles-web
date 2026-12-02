@@ -14,7 +14,6 @@ import Pendiente from "../../components/sistema/Pendiente.astro";
 import PortadaJuego from "../../components/sistema/PortadaJuego.astro";
 import CreditoPortada from "../../components/sistema/CreditoPortada.astro";
 import { getAllJuegos, getSistemasRol, getAllLicencias, getAllAutoria, getAllEditoriales, resuelveJuego, getAllModulos, getAllCampanas, getAllMesas } from "../../lib/collections";
-import { hrefCampana, hrefMesa, hrefModulo } from "../../lib/rol-rutas";
 import { estadoJuego } from "../../lib/formato";
 import { numeroSeccion } from "../../lib/nav";
 import { Picture } from "astro:assets";
@@ -28,6 +27,8 @@ const nLicencias = (await getAllLicencias()).length;
 const modulos = await getAllModulos();
 const campanas = await getAllCampanas();
 const mesas = await getAllMesas();
+// «A», «A y B», «A, B y C»: los títulos que hay detrás de cada enlace de «Crónicas».
+const lista = (t: string[]) => t.length < 2 ? (t[0] ?? "") : `${t.slice(0, -1).join(", ")} y ${t.at(-1)}`;
 const nAutoria = (await getAllAutoria()).length;
 const nEditoriales = (await getAllEditoriales()).length;
 const plural = (n: number, uno: string, varios: string) => `${n} ${n === 1 ? uno : varios}`;
@@ -71,11 +72,9 @@ const corto = (s: (typeof jugados)[number]["sistema"]) => s?.data.nombreCorto ??
         <h2 id="s-cronicas" class="tz-puerta-titulo">Crónicas</h2>
         <p class="tz-puerta-texto">Lo que pasa alrededor de nuestra mesa: las aventuras que jugamos, contadas, y los módulos que salen de ellas, abiertos para que los juegue cualquiera.</p>
         <ul class="tz-puerta-enlaces" role="list">
-          {modulos.map((m) => <li><a href={hrefModulo(m.id)}><span class="tz-puerta-nombre">Módulo «{m.data.titulo}»<span class="tz-puerta-detalle">Para jugarlo en tu mesa · CC0</span></span><span aria-hidden="true">›</span></a></li>)}
-          {campanas.map((c) => <li><a href={hrefCampana(c.id)}><span class="tz-puerta-nombre">Campaña «{c.data.titulo}»<span class="tz-puerta-detalle">Cómo la jugamos · desvela el misterio</span></span><span aria-hidden="true">›</span></a></li>)}
-          {mesas.map((m) => <li><a href={hrefMesa(m.id)}><span class="tz-puerta-nombre">{m.data.nombre}<span class="tz-puerta-detalle">La mesa</span></span><span aria-hidden="true">›</span></a></li>)}
-          <li><a href="/rol/modulos"><span class="tz-puerta-nombre">Todos los módulos</span><span class="tz-puerta-cifra">{modulos.length}</span><span aria-hidden="true">›</span></a></li>
-          <li><a href="/rol/campanas"><span class="tz-puerta-nombre">Todas las campañas</span><span class="tz-puerta-cifra">{campanas.length}</span><span aria-hidden="true">›</span></a></li>
+          <li><a href="/rol/modulos"><span class="tz-puerta-nombre">Módulos<span class="tz-puerta-detalle">Abiertos, para jugarlos en tu mesa: {lista(modulos.map((m) => m.data.titulo))}</span></span><span class="tz-puerta-cifra">{modulos.length}</span><span aria-hidden="true">›</span></a></li>
+          <li><a href="/rol/campanas"><span class="tz-puerta-nombre">Campañas<span class="tz-puerta-detalle">Cómo las jugamos, sesión a sesión: {lista(campanas.map((c) => c.data.titulo))}</span></span><span class="tz-puerta-cifra">{campanas.length}</span><span aria-hidden="true">›</span></a></li>
+          <li><a href="/rol/mesas"><span class="tz-puerta-nombre">Mesas<span class="tz-puerta-detalle">Quiénes juegan: {lista(mesas.map((m) => m.data.nombre))}</span></span><span class="tz-puerta-cifra">{mesas.length}</span><span aria-hidden="true">›</span></a></li>
         </ul>
       </section>
     </div>

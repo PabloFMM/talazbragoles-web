@@ -85,7 +85,11 @@ test("la campaña: aviso de destripe, licencia CC BY, DJ, reparto, sesiones y fi
 test("/rol/ y la ficha de Numinia enlazan las crónicas", () => {
   const rol = pagina("/rol/");
   assert.doesNotMatch(rol, /En preparación/);
-  for (const h of [`/rol/modulos/${MODULO}/`, `/rol/campanas/${MODULO}/`, "/rol/mesas/el-club-de-los-miercoles/"]) assert.ok(rol.includes(`href="${h}"`), `/rol/ no enlaza ${h}`);
+  // «Crónicas» enlaza los tres listados (Módulos, Campañas, Mesas), que crecen solos; cada listado enlaza sus fichas.
+  for (const h of ["/rol/modulos", "/rol/campanas", "/rol/mesas"]) assert.ok(rol.includes(`href="${h}"`), `/rol/ no enlaza ${h}`);
+  for (const [lista, h] of [["/rol/modulos/", `/rol/modulos/${MODULO}/`], ["/rol/campanas/", `/rol/campanas/${MODULO}/`], ["/rol/campanas/", "/rol/campanas/la-belleza-perdura/"], ["/rol/mesas/", "/rol/mesas/el-club-de-los-miercoles/"]]) {
+    assert.ok(pagina(lista).includes(`href="${h}"`), `${lista} no enlaza ${h}`);
+  }
   const numinia = pagina("/rol/juegos/numinia/");
   assert.match(numinia, /Aportaciones al Corpus Numiniense/);
   const campana = pagina(`/rol/campanas/${MODULO}/`);
